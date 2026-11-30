@@ -1,0 +1,237 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12. トラブルシューティングとまとめ &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 A サンプル一覧" href="appendix_a_examples.html" />
+    <link rel="prev" title="11. 実践的な運用" href="ch11_practice.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">12. トラブルシューティングとまとめ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">12.1. よくある問題と対処</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#marp">12.2. Marp の限界</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">12.3. まとめと次に学ぶこと</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">12. </span>トラブルシューティングとまとめ</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">12. </span>トラブルシューティングとまとめ<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2><span class="section-number">12.1. </span>よくある問題と対処<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>Marp を使い始めたころにつまずきやすい問題と、その対処を表にまとめる。</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">表 12.1 </span><span class="caption-text">よくある問題</span><a class="headerlink" href="#id4" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>症状</p></th>
+<th class="head"><p>主な原因</p></th>
+<th class="head"><p>対処</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VS Code のプレビューがスライドにならない</p></td>
+<td><p>フロントマターに <code class="docutils literal notranslate"><span class="pre">marp:</span> <span class="pre">true</span></code> が無い。</p></td>
+<td><p>ファイルの先頭に <code class="docutils literal notranslate"><span class="pre">marp:</span> <span class="pre">true</span></code> を含むフロントマターを書く。</p></td>
+</tr>
+<tr class="row-odd"><td><p>スライドが区切られず、見出しが増える</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">---</span></code> の直前に空行が無く、Setext 形式の見出しとして解釈された。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">---</span></code> の直前に空行を入れる（<a class="reference internal" href="ch04_basics.html"><span class="doc">基本の書き方</span></a>）。</p></td>
+</tr>
+<tr class="row-even"><td><p>PDF・画像で画像が表示されない</p></td>
+<td><p>ローカルのファイルの読み込みが禁止されている。</p></td>
+<td><p>画像を Web 上に置くか、自分の原稿であれば <code class="docutils literal notranslate"><span class="pre">--allow-local-files</span></code> を付ける（<a class="reference internal" href="ch06_images.html"><span class="doc">画像と背景</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>HTML で画像が表示されない</p></td>
+<td><p>HTML を別の場所に出力し、画像の相対パスがずれた。</p></td>
+<td><p>原稿と同じ構成で画像を出力先にも置くか、出力先を原稿と同じディレクトリにする。</p></td>
+</tr>
+<tr class="row-even"><td><p>HTML の要素が文字として表示される</p></td>
+<td><p>その要素が Marp Core の許可リストに無い。</p></td>
+<td><p>許可された要素で書き直すか、信頼できる原稿であれば <code class="docutils literal notranslate"><span class="pre">--html</span></code> を付ける（<a class="reference internal" href="ch04_basics.html"><span class="doc">基本の書き方</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>文字がスライドからはみ出す</p></td>
+<td><p>1 枚に書く量が多い。自動縮小はコードブロックと数式にしか働かない。</p></td>
+<td><p>スライドを分ける。<code class="docutils literal notranslate"><span class="pre">&lt;style</span> <span class="pre">scoped&gt;</span></code> で文字を小さくすることもできるが、読みにくくなるので最後の手段とする。</p></td>
+</tr>
+<tr class="row-even"><td><p>テーマが適用されない</p></td>
+<td><p>テーマの CSS が読み込まれていない、または <code class="docutils literal notranslate"><span class="pre">&#64;theme</span></code> の名前と <code class="docutils literal notranslate"><span class="pre">theme</span></code> ディレクティブの値が違う。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--theme-set</span></code> や VS Code の <code class="docutils literal notranslate"><span class="pre">markdown.marp.themes</span></code> を確認する。名前の一致も確認する。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--theme-set</span></code> を付けたら、変換されずに使い方（Usage）が表示される</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--theme-set</span></code> が入力ファイルをテーマとして取り込んだ。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--theme-set</span></code> を入力ファイルより後に書く（<a class="reference internal" href="ch08_custom_theme.html"><span class="doc">独自テーマの作成</span></a>）。</p></td>
+</tr>
+<tr class="row-even"><td><p>別のコンピュータで変換すると PDF のフォントが変わる</p></td>
+<td><p>変換に使ったコンピュータに、指定したフォントが無い。</p></td>
+<td><p>フォントを全員の環境にそろえるか、Docker などで変換する環境を固定する（<a class="reference internal" href="ch07_style.html"><span class="doc">テーマとスタイル</span></a>、<a class="reference internal" href="ch11_practice.html"><span class="doc">実践的な運用</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>絵文字や KaTeX の数式が表示されない</p></td>
+<td><p>画像やフォントを CDN から読み込めない（オフライン環境など）。</p></td>
+<td><p>ネットワークに接続して変換・表示する。数式は <code class="docutils literal notranslate"><span class="pre">math:</span> <span class="pre">mathjax</span></code> にすると CDN が不要になる。</p></td>
+</tr>
+<tr class="row-even"><td><p>スクリプトから実行すると marp-cli が終わらない</p></td>
+<td><p>標準入力からの入力を待っている。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--no-stdin</span></code> を付ける（<a class="reference internal" href="ch10_cli.html"><span class="doc">Marp CLI を使いこなす</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transition</span></code> を指定しても切り替え効果が出ない</p></td>
+<td><p>ブラウザが View Transition API に対応していない、または効果を指定したスライドを間違えている。</p></td>
+<td><p>対応したブラウザで表示する。効果は切り替える前のスライドに指定する（<a class="reference internal" href="ch10_cli.html"><span class="doc">Marp CLI を使いこなす</span></a>）。</p></td>
+</tr>
+</tbody>
+</table>
+<p>原因を切り分けるには、次の順に確かめるとよい。</p>
+<ol class="arabic simple">
+<li><p>最小の原稿（見出し 1 行だけなど）で同じ問題が起きるかを確かめ、原稿の問題か環境の問題かを分ける。</p></li>
+<li><p>HTML に変換して問題が起きるかを確かめる。HTML で正しく表示されて PDF だけがおかしい場合は、ブラウザやローカルファイルの扱いが原因である。</p></li>
+<li><p>組み込みテーマ（<code class="docutils literal notranslate"><span class="pre">default</span></code>）に切り替えて問題が消えるかを確かめ、独自テーマが原因かどうかを分ける。</p></li>
+<li><p>marp-cli に <code class="docutils literal notranslate"><span class="pre">-d</span></code>（<code class="docutils literal notranslate"><span class="pre">--debug</span></code>）を付けて実行し、詳しいログを読む。</p></li>
+</ol>
+</section>
+<section id="marp">
+<h2><span class="section-number">12.2. </span>Marp の限界<a class="headerlink" href="#marp" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="ch02_what_is_marp.html"><span class="doc">Marp とは</span></a>の「向いている用途と向いていない用途」で述べたとおり、Marp はアニメーション、自由な配置、同時の共同編集、編集可能な PPTX を苦手とする。本書で扱った範囲で補足すると、次のとおりである。</p>
+<ul class="simple">
+<li><p><strong>段階的な表示</strong>：HTML 出力では、<a class="reference internal" href="ch10_cli.html"><span class="doc">Marp CLI を使いこなす</span></a>で述べたフラグメントで項目を 1 つずつ表示できるが、表現の幅は限られ、PDF や PPTX には反映されない。</p></li>
+<li><p><strong>編集可能な PPTX</strong>：<code class="docutils literal notranslate"><span class="pre">--pptx-editable</span></code> は実験的な機能で、LibreOffice が必要である。</p></li>
+<li><p><strong>自由な配置</strong>：CSS の段組みや <code class="docutils literal notranslate"><span class="pre">&lt;style</span> <span class="pre">scoped&gt;</span></code> で調整はできるが、図形を描くなら画像として用意するのが現実的である。</p></li>
+</ul>
+<p>これらが必要なスライドでは、ほかのツールを使うか、Marp で作った部分を画像として持ち込むなど、使い分けを考える。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">12.3. </span>まとめと次に学ぶこと<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>本書では、次のことを説明した。</p>
+<ul class="simple">
+<li><p>Marp は Marpit・Marp Core・Marp CLI・Marp for VS Code からなり、機能ごとに提供する層が異なる。</p></li>
+<li><p>原稿は普通の Markdown で書き、<code class="docutils literal notranslate"><span class="pre">---</span></code> でスライドを区切り、ディレクティブで設定を加える。</p></li>
+<li><p>画像の記法を拡張したキーワードで、大きさ・フィルタ・背景・分割背景を指定できる。</p></li>
+<li><p>見た目はテーマの CSS で決まり、原稿の中の <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> や独自テーマで調整できる。</p></li>
+<li><p>marp-cli で HTML・PDF・PPTX・画像に変換でき、設定ファイル、CI、Docker で変換を自動化できる。</p></li>
+</ul>
+<p>次の一歩としては、次のことに取り組むとよい。</p>
+<ul class="simple">
+<li><p>自分の組織や用途に合ったテーマを作り、<code class="docutils literal notranslate"><span class="pre">examples/template</span></code> のようなひな形として整える。</p></li>
+<li><p>普段の発表資料を Marp で作り、Git で管理し、CI で PDF を作る流れを作る。</p></li>
+<li><p>公式の文書（<a class="reference internal" href="references.html"><span class="doc">付録 E 参考文献</span></a>）で、本書で扱わなかったオプションや、Marpit の API を調べる。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch11_practice.html" class="btn btn-neutral float-left" title="11. 実践的な運用" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_a_examples.html" class="btn btn-neutral float-right" title="付録 A サンプル一覧" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

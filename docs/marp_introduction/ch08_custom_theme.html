@@ -1,0 +1,457 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. 独自テーマの作成 &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="9. Marp Core の拡張機能" href="ch09_extensions.html" />
+    <link rel="prev" title="7. テーマとスタイル" href="ch07_style.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">8. 独自テーマの作成</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#css">8.1. テーマ CSS の基本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">8.2. 既存のテーマを継承する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">8.3. テーマのメタデータ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#marp">8.4. Marp がテーマに施す処理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">8.5. テーマを読み込ませる方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">8.6. テーマを配布する</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">8. </span>独自テーマの作成</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">8. </span>独自テーマの作成<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">style</span></code> ディレクティブや <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> による調整は、1 つの原稿の中でしか使えない。複数のスライドで同じ見た目を使いたい場合は、独自のテーマ CSS を作る。テーマは普通の CSS ファイルで、先頭のコメントにテーマの名前を書くだけで Marp のテーマになる。</p>
+<section id="css">
+<h2><span class="section-number">8.1. </span>テーマ CSS の基本<a class="headerlink" href="#css" title="Link to this heading"></a></h2>
+<p>最小のテーマを示す。</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">リスト 8.1 </span><span class="caption-text">examples/06_theme/themes/minimal.css</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c">/* @theme minimal */</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="c">/* section 要素が 1 枚のスライドに対応する */</span>
+<span class="linenos"> 4</span><span class="nt">section</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 5</span><span class="w">  </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">1280</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 6</span><span class="w">  </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">720</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 7</span><span class="w">  </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="kt">px</span><span class="w"> </span><span class="mi">80</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 9</span><span class="w">  </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;Yu Gothic UI&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Meiryo&#39;</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span>
+<span class="linenos">10</span><span class="w">  </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">11</span><span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffffff</span><span class="p">;</span>
+<span class="linenos">12</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#222222</span><span class="p">;</span>
+<span class="linenos">13</span><span class="p">}</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">16</span><span class="w">  </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">17</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#1a4d8f</span><span class="p">;</span>
+<span class="linenos">18</span><span class="p">}</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="nt">h2</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">21</span><span class="w">  </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">44</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">22</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#1a4d8f</span><span class="p">;</span>
+<span class="linenos">23</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>1 行目のコメント <code class="docutils literal notranslate"><span class="pre">/*</span> <span class="pre">&#64;theme</span> <span class="pre">minimal</span> <span class="pre">*/</span></code> がテーマの名前を宣言している。原稿では <code class="docutils literal notranslate"><span class="pre">theme:</span> <span class="pre">minimal</span></code> と書いてこのテーマを選ぶ。<code class="docutils literal notranslate"><span class="pre">&#64;theme</span></code> が無い CSS はテーマとして登録されない。</p>
+<p>4〜13 行目の <code class="docutils literal notranslate"><span class="pre">section</span></code> がスライド 1 枚の見た目である。<code class="docutils literal notranslate"><span class="pre">width</span></code> と <code class="docutils literal notranslate"><span class="pre">height</span></code> で指定した値がスライドの大きさになる。</p>
+<p>このテーマを使った原稿と変換結果を示す。</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">リスト 8.2 </span><span class="caption-text">examples/06_theme/minimal.md</span><a class="headerlink" href="#id7" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span>marp: true
+<span class="linenos"> 3</span><span class="gu">theme: minimal</span>
+<span class="linenos"> 4</span><span class="gu">---</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="gh"># 最小のテーマ</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sb">`section`</span> の大きさと文字の設定だけを書いた
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>---
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="gu">## 本文のスライド</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="k">-</span><span class="w"> </span>書いていない要素はブラウザの既定の見た目になる
+<span class="linenos">15</span><span class="k">-</span><span class="w"> </span>箇条書きの記号や余白も既定のまま
+</pre></div>
+</div>
+</div>
+<figure class="align-default" id="id8">
+<a class="slide-image reference internal image-reference" href="_images/minimal.002.png"><img alt="白地に青い見出しと黒い箇条書きのスライド。余白は狭く、装飾は無い。" class="slide-image" src="_images/minimal.002.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.1 </span><span class="caption-text">最小のテーマ（minimal.md の 2 枚目）</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>テーマを読み込ませる方法は後の節で説明する。ここでは、次のように <code class="docutils literal notranslate"><span class="pre">--theme-set</span></code> でテーマのディレクトリを指定して変換する。</p>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-number">リスト 8.3 </span><span class="caption-text">独自テーマを使った変換</span><a class="headerlink" href="#id9" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>marp minimal.md --theme-set themes
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--theme-set</span></code> は複数の値を取るオプションなので、入力ファイルより後に書く。前に書くと、入力ファイルもテーマとして解釈されてしまう。</p>
+<p>最小のテーマでは、書いていない要素（箇条書きの記号、コードブロック、表など）はブラウザの既定の見た目になる。すべての要素を一から作るのは手間がかかるので、実際には組み込みテーマを土台にすることが多い。</p>
+</section>
+<section id="id2">
+<h2><span class="section-number">8.2. </span>既存のテーマを継承する<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">&#64;import</span></code> で既存のテーマを読み込むと、その上に差分だけを書ける。<code class="docutils literal notranslate"><span class="pre">default</span></code> テーマを継承したテーマを示す。</p>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-number">リスト 8.4 </span><span class="caption-text">examples/06_theme/themes/my-theme.css</span><a class="headerlink" href="#id10" title="Link to this code"></a></div>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c">/*</span>
+<span class="linenos"> 2</span><span class="c"> * @theme my-theme</span>
+<span class="linenos"> 3</span><span class="c"> * @auto-scaling true</span>
+<span class="linenos"> 4</span><span class="c"> * @size 16:9 1280px 720px</span>
+<span class="linenos"> 5</span><span class="c"> * @size 4:3 960px 720px</span>
+<span class="linenos"> 6</span><span class="c"> */</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="c">/* 組み込みの default テーマを土台にして、差分だけを書く */</span>
+<span class="linenos"> 9</span><span class="p">@</span><span class="k">import</span><span class="w"> </span><span class="s1">&#39;default&#39;</span><span class="p">;</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="nt">section</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">12</span><span class="w">  </span><span class="nv">--main-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#1a4d8f</span><span class="p">;</span>
+<span class="linenos">13</span><span class="w">  </span><span class="nv">--accent-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#e07b00</span><span class="p">;</span>
+<span class="linenos">14</span><span class="w">  </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;Yu Gothic UI&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Meiryo&#39;</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span>
+<span class="linenos">15</span><span class="w">  </span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">flex-start</span><span class="p">;</span>
+<span class="linenos">16</span><span class="w">  </span><span class="k">padding-top</span><span class="p">:</span><span class="w"> </span><span class="mi">90</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">17</span><span class="p">}</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="nt">h1</span><span class="o">,</span>
+<span class="linenos">20</span><span class="nt">h2</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">21</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--main-color</span><span class="p">);</span>
+<span class="linenos">22</span><span class="p">}</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span><span class="nt">h2</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">25</span><span class="w">  </span><span class="k">border-left</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--accent-color</span><span class="p">);</span>
+<span class="linenos">26</span><span class="w">  </span><span class="k">padding-left</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="kt">em</span><span class="p">;</span>
+<span class="linenos">27</span><span class="p">}</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span><span class="c">/* ページ番号を「現在 / 総数」の形にする */</span>
+<span class="linenos">30</span><span class="nt">section</span><span class="p">::</span><span class="nd">after</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">31</span><span class="w">  </span><span class="k">content</span><span class="p">:</span><span class="w"> </span><span class="nb">attr</span><span class="p">(</span><span class="n">data</span><span class="nv">-marpit-pagination</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39; / &#39;</span><span class="w"> </span><span class="nb">attr</span><span class="p">(</span><span class="n">data</span><span class="nv">-marpit-pagination-total</span><span class="p">);</span>
+<span class="linenos">32</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--main-color</span><span class="p">);</span>
+<span class="linenos">33</span><span class="p">}</span>
+<span class="linenos">34</span>
+<span class="linenos">35</span><span class="nt">header</span><span class="o">,</span>
+<span class="linenos">36</span><span class="nt">footer</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">37</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--main-color</span><span class="p">);</span>
+<span class="linenos">38</span><span class="p">}</span>
+<span class="linenos">39</span>
+<span class="linenos">40</span><span class="c">/* 表紙：&lt;!-- _class: title --&gt; で使う */</span>
+<span class="linenos">41</span><span class="nt">section</span><span class="p">.</span><span class="nc">title</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">42</span><span class="w">  </span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="linenos">43</span><span class="w">  </span><span class="k">padding-top</span><span class="p">:</span><span class="w"> </span><span class="mi">70</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">44</span><span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--main-color</span><span class="p">);</span>
+<span class="linenos">45</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffffff</span><span class="p">;</span>
+<span class="linenos">46</span><span class="p">}</span>
+<span class="linenos">47</span>
+<span class="linenos">48</span><span class="nt">section</span><span class="p">.</span><span class="nc">title</span><span class="w"> </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">49</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffffff</span><span class="p">;</span>
+<span class="linenos">50</span><span class="w">  </span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--accent-color</span><span class="p">);</span>
+<span class="linenos">51</span><span class="p">}</span>
+<span class="linenos">52</span>
+<span class="linenos">53</span><span class="c">/* 章扉：&lt;!-- _class: chapter --&gt; で使う */</span>
+<span class="linenos">54</span><span class="nt">section</span><span class="p">.</span><span class="nc">chapter</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">55</span><span class="w">  </span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="linenos">56</span><span class="w">  </span><span class="k">padding-top</span><span class="p">:</span><span class="w"> </span><span class="mi">70</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">57</span><span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nb">linear-gradient</span><span class="p">(</span><span class="mi">90</span><span class="kt">deg</span><span class="p">,</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--accent-color</span><span class="p">)</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="mh">#ffffff</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="p">);</span>
+<span class="linenos">58</span><span class="p">}</span>
+<span class="linenos">59</span>
+<span class="linenos">60</span><span class="nt">section</span><span class="p">.</span><span class="nc">chapter</span><span class="w"> </span><span class="nt">h2</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">61</span><span class="w">  </span><span class="k">border-left</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="linenos">62</span><span class="w">  </span><span class="k">padding-left</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">63</span><span class="w">  </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">64</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>各部分の働きは次のとおりである。</p>
+<ul class="simple">
+<li><p>1〜6 行目：テーマのメタデータ。<code class="docutils literal notranslate"><span class="pre">&#64;theme</span></code> のほかに、<code class="docutils literal notranslate"><span class="pre">&#64;auto-scaling</span></code> と <code class="docutils literal notranslate"><span class="pre">&#64;size</span></code> を書いている（後述）。</p></li>
+<li><p>9 行目：<code class="docutils literal notranslate"><span class="pre">default</span></code> テーマを読み込む。組み込みテーマや、同時に読み込んだ独自テーマの名前を書ける。</p></li>
+<li><p>11〜17 行目：色を CSS 変数（カスタムプロパティ）にまとめている。色を変えたくなったら、ここだけを直せばよい。<code class="docutils literal notranslate"><span class="pre">default</span></code> テーマはスライドの内容を上下中央に配置するので、<code class="docutils literal notranslate"><span class="pre">justify-content</span></code> で上寄せに変えている。</p></li>
+<li><p>30〜33 行目：ページ番号を「現在 / 総数」の形式にしている。</p></li>
+<li><p>40〜64 行目：表紙用の <code class="docutils literal notranslate"><span class="pre">title</span></code> クラスと、章扉用の <code class="docutils literal notranslate"><span class="pre">chapter</span></code> クラスを定義している。原稿ではスポットディレクティブ <code class="docutils literal notranslate"><span class="pre">&lt;!--</span> <span class="pre">_class:</span> <span class="pre">title</span> <span class="pre">--&gt;</span></code> で使う。</p></li>
+</ul>
+<p>このテーマを使った原稿を示す。</p>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-number">リスト 8.5 </span><span class="caption-text">examples/06_theme/my_theme.md</span><a class="headerlink" href="#id11" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span>marp: true
+<span class="linenos"> 3</span>theme: my-theme
+<span class="linenos"> 4</span>paginate: true
+<span class="linenos"> 5</span><span class="gu">footer: 独自テーマの例</span>
+<span class="linenos"> 6</span><span class="gu">---</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span>&lt;!-- _class: title --&gt;
+<span class="linenos"> 9</span>&lt;!-- _paginate: skip --&gt;
+<span class="linenos">10</span>&lt;!-- _footer: &#39;&#39; --&gt;
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="gh"># 独自テーマの作り方</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span>default テーマを継承して差分を書く
+<span class="linenos">15</span>
+<span class="linenos">16</span>---
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="gu">## 本文のスライド</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="k">-</span><span class="w"> </span>見出し 2 の左にアクセントの線を引く
+<span class="linenos">21</span><span class="k">-</span><span class="w"> </span>ページ番号は「現在 / 総数」で表示する
+<span class="linenos">22</span><span class="k">-</span><span class="w"> </span>色は CSS 変数にまとめてある
+<span class="linenos">23</span>
+<span class="linenos">24</span>---
+<span class="linenos">25</span>
+<span class="linenos">26</span>&lt;!-- _class: chapter --&gt;
+<span class="linenos">27</span>
+<span class="linenos">28</span><span class="gu">## 第 2 章 応用</span>
+<span class="linenos">29</span>
+<span class="linenos">30</span>---
+<span class="linenos">31</span>
+<span class="linenos">32</span><span class="gu">## 4:3 にも対応する</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span>テーマで <span class="sb">`@size`</span> を定義すると、`size` ディレクティブで選べる。
+</pre></div>
+</div>
+</div>
+<div class="slide-frame"><iframe src="examples/06_theme/my_theme.html" title="my_theme.md を HTML に変換したスライド" loading="lazy"></iframe></div><p><a class="reference external" href="examples/06_theme/my_theme.html">HTML</a> と <a class="reference external" href="examples/06_theme/my_theme.pdf">PDF</a> でも確認できる。</p>
+<figure class="align-default" id="id12">
+<a class="slide-image reference internal image-reference" href="_images/my_theme.001.png"><img alt="濃い青の背景に白い見出しと橙色の下線がある表紙。" class="slide-image" src="_images/my_theme.001.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.2 </span><span class="caption-text">title クラスの表紙（1 枚目）</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id13">
+<a class="slide-image reference internal image-reference" href="_images/my_theme.002.png"><img alt="見出しの左に橙色の線があるスライド。右下に「1 / 3」、左下にフッタが表示されている。" class="slide-image" src="_images/my_theme.002.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.3 </span><span class="caption-text">本文のスライド（2 枚目）</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id14">
+<a class="slide-image reference internal image-reference" href="_images/my_theme.003.png"><img alt="左端に橙色の帯がある章扉のスライド。" class="slide-image" src="_images/my_theme.003.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.4 </span><span class="caption-text">chapter クラスの章扉（3 枚目）</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id3">
+<h2><span class="section-number">8.3. </span>テーマのメタデータ<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>テーマ CSS の先頭のコメントには、<code class="docutils literal notranslate"><span class="pre">&#64;</span></code> で始まるメタデータを書ける。</p>
+<table class="docutils align-default" id="id15">
+<caption><span class="caption-number">表 8.1 </span><span class="caption-text">テーマのメタデータ</span><a class="headerlink" href="#id15" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 15.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>メタデータ</p></th>
+<th class="head"><p>提供元</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;theme</span> <span class="pre">名前</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>テーマの名前（必須）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;size</span> <span class="pre">名前</span> <span class="pre">幅</span> <span class="pre">高さ</span></code></p></td>
+<td><p>Marp Core</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">size</span></code> ディレクティブで選べる大きさを定義する。複数書ける。<code class="docutils literal notranslate"><span class="pre">size</span></code> を指定しない原稿では、<code class="docutils literal notranslate"><span class="pre">section</span></code> の <code class="docutils literal notranslate"><span class="pre">width</span></code> と <code class="docutils literal notranslate"><span class="pre">height</span></code> の大きさになる。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;auto-scaling</span> <span class="pre">値</span></code></p></td>
+<td><p>Marp Core</p></td>
+<td><p>自動で拡大・縮小する機能を有効にする。<code class="docutils literal notranslate"><span class="pre">true</span></code> ですべて有効になる。<code class="docutils literal notranslate"><span class="pre">fittingHeader</span></code>、<code class="docutils literal notranslate"><span class="pre">math</span></code>、<code class="docutils literal notranslate"><span class="pre">code</span></code> をコンマで区切って、個別に有効にすることもできる。</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">&#64;auto-scaling</span></code> を書かないと、<a class="reference internal" href="ch09_extensions.html"><span class="doc">Marp Core の拡張機能</span></a>で説明する見出しの自動拡大（<code class="docutils literal notranslate"><span class="pre">&lt;!--</span> <span class="pre">fit</span> <span class="pre">--&gt;</span></code>）やコードブロックの自動縮小が、そのテーマでは働かない。</p>
+<p><code class="docutils literal notranslate"><span class="pre">&#64;auto-scaling</span></code> と <code class="docutils literal notranslate"><span class="pre">&#64;size</span></code> は <code class="docutils literal notranslate"><span class="pre">&#64;import</span></code> したテーマから引き継がれるので、組み込みテーマを継承する <code class="docutils literal notranslate"><span class="pre">my-theme.css</span></code> では 3〜5 行目を省略しても動作は変わらない。ただし、テーマの機能と使える大きさが一目で分かるよう、明示しておくのがよい。</p>
+</section>
+<section id="marp">
+<h2><span class="section-number">8.4. </span>Marp がテーマに施す処理<a class="headerlink" href="#marp" title="Link to this heading"></a></h2>
+<p>テーマ CSS は、そのままページに読み込まれるのではなく、Marpit によって次のように加工される。</p>
+<ul class="simple">
+<li><p>セレクタがスライドの中だけに効くように書き換えられる（<a class="reference internal" href="ch07_style.html"><span class="doc">テーマとスタイル</span></a>で述べた <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> と同じ）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">section</span></code> の <code class="docutils literal notranslate"><span class="pre">width</span></code> と <code class="docutils literal notranslate"><span class="pre">height</span></code> からスライドの大きさが決まる。</p></li>
+<li><p>ページ番号の <code class="docutils literal notranslate"><span class="pre">section::after</span></code> の <code class="docutils literal notranslate"><span class="pre">content</span></code> は、<code class="docutils literal notranslate"><span class="pre">attr(data-marpit-pagination)</span></code> を含む場合だけ有効になる。それ以外の値を書いても無視される。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">header</span></code> と <code class="docutils literal notranslate"><span class="pre">footer</span></code> は、<code class="docutils literal notranslate"><span class="pre">section</span></code> の中で絶対位置に配置される（組み込みテーマの場合）。位置を変えたい場合は <code class="docutils literal notranslate"><span class="pre">top</span></code>・<code class="docutils literal notranslate"><span class="pre">bottom</span></code>・<code class="docutils literal notranslate"><span class="pre">left</span></code> などを上書きする。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2><span class="section-number">8.5. </span>テーマを読み込ませる方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>作ったテーマを使うには、変換するツールにテーマの場所を教える。</p>
+<table class="docutils align-default" id="id16">
+<caption><span class="caption-number">表 8.2 </span><span class="caption-text">テーマの読み込み方</span><a class="headerlink" href="#id16" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ツール</p></th>
+<th class="head"><p>方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>marp-cli</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--theme-set</span></code> にテーマ CSS のファイルかディレクトリを指定する。設定ファイルでは <code class="docutils literal notranslate"><span class="pre">themeSet</span></code> に書く（<a class="reference internal" href="ch10_cli.html"><span class="doc">Marp CLI を使いこなす</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>marp-cli（強制）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--theme</span></code> にテーマの名前か CSS ファイルを指定すると、原稿の <code class="docutils literal notranslate"><span class="pre">theme</span></code> ディレクティブより優先して、そのテーマで変換する。</p></td>
+</tr>
+<tr class="row-even"><td><p>Marp for VS Code</p></td>
+<td><p>設定 <code class="docutils literal notranslate"><span class="pre">markdown.marp.themes</span></code> に、テーマ CSS のパス（ワークスペースからの相対パス）か URL を配列で書く。</p></td>
+</tr>
+</tbody>
+</table>
+<p>VS Code の設定は、ワークスペースの <code class="docutils literal notranslate"><span class="pre">.vscode/settings.json</span></code> に書くと、リポジトリと一緒に共有できる。</p>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">リスト 8.6 </span><span class="caption-text">.vscode/settings.json の例</span><a class="headerlink" href="#id17" title="Link to this code"></a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="p">{</span>
+<span class="linenos">2</span><span class="w">  </span><span class="nt">&quot;markdown.marp.themes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="linenos">3</span><span class="w">    </span><span class="s2">&quot;./themes/my-theme.css&quot;</span>
+<span class="linenos">4</span><span class="w">  </span><span class="p">]</span>
+<span class="linenos">5</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id5">
+<h2><span class="section-number">8.6. </span>テーマを配布する<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>社内や組織で同じテーマを使う場合は、テーマ CSS と、それを使ったひな形の原稿と設定ファイルを 1 つのディレクトリにまとめて配布するとよい。サンプルの <code class="docutils literal notranslate"><span class="pre">examples/template</span></code> がその例である。</p>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">リスト 8.7 </span><span class="caption-text">examples/template の構成</span><a class="headerlink" href="#id18" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>template/
+<span class="linenos">2</span>  marp.config.mjs        marp-cli の設定ファイル（themeSet を指定）
+<span class="linenos">3</span>  themes/template.css    テーマ（my-theme.css に 2 段組みとまとめのクラスを加えたもの）
+<span class="linenos">4</span>  slides/template.md     ひな形の原稿（表紙、目次、章扉、本文、2 段組み、まとめ）
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">template</span></code> ディレクトリで <code class="docutils literal notranslate"><span class="pre">marp</span> <span class="pre">--input-dir</span> <span class="pre">slides</span> <span class="pre">--output</span> <span class="pre">dist</span></code> を実行すると、<code class="docutils literal notranslate"><span class="pre">slides</span></code> のすべての原稿が <code class="docutils literal notranslate"><span class="pre">dist</span></code> に変換される。ひな形の変換結果は <a class="reference external" href="examples/template/slides/template.html">HTML</a> と <a class="reference external" href="examples/template/slides/template.pdf">PDF</a> で確認できる。</p>
+<figure class="align-default" id="id19">
+<a class="slide-image reference internal image-reference" href="_images/template.005.png"><img alt="「従来の方法」と「提案する方法」が左右に並んだ 2 段組みのスライド。" class="slide-image" src="_images/template.005.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.5 </span><span class="caption-text">ひな形の 2 段組みのスライド（template.md の 5 枚目）</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>テーマで定義したクラスの一覧と使い方を、ひな形の原稿の中に書いておくと、利用者がテーマの CSS を読まずに済む。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch07_style.html" class="btn btn-neutral float-left" title="7. テーマとスタイル" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch09_extensions.html" class="btn btn-neutral float-right" title="9. Marp Core の拡張機能" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

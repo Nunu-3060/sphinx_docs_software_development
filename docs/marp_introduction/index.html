@@ -1,0 +1,245 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marp 入門 &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="1. はじめに" href="ch01_introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Marp 入門</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="marp">
+<h1>Marp 入門<a class="headerlink" href="#marp" title="Link to this heading"></a></h1>
+<p>Marp（マープ）は、Markdown で書いた原稿からスライドを作るツール群である。本書では、Marp の仕組みを理解し、書き方・テーマ・変換ツールを使いこなせるようになることを目指す。本文中のスライドの画像は、すべて本書のサンプルを marp-cli で変換して作ったものである。</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#id2">1.1. 本書の目的</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#id3">1.2. 対象読者と前提知識</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#id4">1.3. 対象バージョンと動作環境</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#id5">1.4. サンプルの使い方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#id6">1.5. 本書の構成</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch02_what_is_marp.html#markdown">2.1. Markdown でスライドを書くという考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_what_is_marp.html#id1">2.2. Marp の構成要素</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_what_is_marp.html#id2">2.3. 他の手段との比較</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_what_is_marp.html#id3">2.4. 向いている用途と向いていない用途</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch03_setup.html#marp-for-vs-code">3.1. Marp for VS Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch03_setup.html#marp-cli">3.2. marp-cli の導入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch03_setup.html#id2">3.3. ブラウザが必要な理由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch03_setup.html#first-slide">3.4. 最初のスライド</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch04_basics.html#id2">4.1. フロントマター</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_basics.html#id3">4.2. スライドの区切り</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_basics.html#id4">4.3. 段落と改行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_basics.html#id5">4.4. リスト・表・コードブロック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_basics.html#id6">4.5. 発表者ノート</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_basics.html#html">4.6. HTML の扱い</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch05_directives.html#id2">5.1. ディレクティブの書き方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_directives.html#id3">5.2. グローバルディレクティブとローカルディレクティブ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_directives.html#id7">5.3. サンプルで確かめる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_directives.html#id8">5.4. ページ番号の制御</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_directives.html#headingdivider">5.5. headingDivider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_directives.html#id9">5.6. スライドの大きさ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch06_images.html#id2">6.1. 画像の大きさ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_images.html#css">6.2. CSS フィルタ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_images.html#id3">6.3. 背景画像</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_images.html#id4">6.4. 複数の背景画像</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_images.html#id5">6.5. 分割背景</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_images.html#id6">6.6. 背景色と文字色</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_images.html#id7">6.7. 画像のパス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch07_style.html#id2">7.1. 組み込みテーマ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_style.html#css">7.2. 原稿の中で CSS を追加する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_style.html#dom">7.3. スライドの DOM 構造</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_style.html#id3">7.4. 段組み</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_style.html#id4">7.5. フォントの指定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch08_custom_theme.html#css">8.1. テーマ CSS の基本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_custom_theme.html#id2">8.2. 既存のテーマを継承する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_custom_theme.html#id3">8.3. テーマのメタデータ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_custom_theme.html#marp">8.4. Marp がテーマに施す処理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_custom_theme.html#id4">8.5. テーマを読み込ませる方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_custom_theme.html#id5">8.6. テーマを配布する</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch09_extensions.html#id1">9.1. 数式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_extensions.html#id2">9.2. 絵文字</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_extensions.html#id3">9.3. 見出しの自動拡大</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_extensions.html#id4">9.4. コードブロックの自動縮小</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_extensions.html#id5">9.5. コードの色分け</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_extensions.html#id6">9.6. 図を入れる</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch10_cli.html#id1">10.1. 出力形式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_cli.html#id2">10.2. 作業を助ける機能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_cli.html#id7">10.3. 設定ファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_cli.html#html">10.4. HTML 出力の機能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_cli.html#id10">10.5. スクリプトから使うときの注意</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_cli.html#id11">10.6. ブラウザの指定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch11_practice.html#git">11.1. Git での管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_practice.html#id2">11.2. ディレクトリ構成の例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_practice.html#github-actions">11.3. GitHub Actions による変換と公開</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_practice.html#docker">11.4. Docker の利用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_practice.html#id3">11.5. エンジンの拡張</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_practice.html#markdown-it">11.6. markdown-it だけでプラグインを確かめる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_practice.html#id4">11.7. 文書と原稿を共有する</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch12_troubleshooting.html#id2">12.1. よくある問題と対処</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_troubleshooting.html#marp">12.2. Marp の限界</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_troubleshooting.html#id3">12.3. まとめと次に学ぶこと</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch01_introduction.html" class="btn btn-neutral float-right" title="1. はじめに" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

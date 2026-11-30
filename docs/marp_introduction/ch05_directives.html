@@ -1,0 +1,472 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. ディレクティブ &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="6. 画像と背景" href="ch06_images.html" />
+    <link rel="prev" title="4. 基本の書き方" href="ch04_basics.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. ディレクティブ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">5.1. ディレクティブの書き方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">5.2. グローバルディレクティブとローカルディレクティブ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">5.2.1. グローバルディレクティブ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">5.2.2. ローカルディレクティブ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">5.2.3. スポットディレクティブ</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">5.3. サンプルで確かめる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">5.4. ページ番号の制御</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#headingdivider">5.5. headingDivider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">5.6. スライドの大きさ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>ディレクティブ</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">5. </span>ディレクティブ<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>ディレクティブは、テーマ、ページ番号、ヘッダ、背景色など、スライドの設定を書くための Marp の記法である。Markdown の本文とは別に書くので、原稿の内容と設定を分けて管理できる。ディレクティブの文法は Marpit が定めており、一部のディレクティブは Marp Core や Marp CLI が追加している。</p>
+<section id="id2">
+<h2><span class="section-number">5.1. </span>ディレクティブの書き方<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>ディレクティブは 2 通りの場所に書ける。</p>
+<ol class="arabic simple">
+<li><p><strong>フロントマター</strong>：ファイル先頭の YAML に書く。</p></li>
+<li><p><strong>HTML コメント</strong>：本文中に <code class="docutils literal notranslate"><span class="pre">&lt;!--</span> <span class="pre">名前:</span> <span class="pre">値</span> <span class="pre">--&gt;</span></code> の形で書く。</p></li>
+</ol>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-number">リスト 5.1 </span><span class="caption-text">ディレクティブの 2 通りの書き方</span><a class="headerlink" href="#id10" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span>marp: true
+<span class="linenos"> 3</span>theme: gaia
+<span class="linenos"> 4</span><span class="gu">paginate: true</span>
+<span class="linenos"> 5</span><span class="gu">---</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="gh"># 1 枚目</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span>---
+<span class="linenos">10</span>
+<span class="linenos">11</span>&lt;!-- backgroundColor: aliceblue --&gt;
+<span class="linenos">12</span>&lt;!--
+<span class="linenos">13</span>header: 第 2 章
+<span class="linenos">14</span>footer: Marp 入門
+<span class="linenos">15</span>--&gt;
+<span class="linenos">16</span>
+<span class="linenos">17</span><span class="gh"># 2 枚目</span>
+</pre></div>
+</div>
+</div>
+<p>HTML コメントの中身も YAML として解釈されるので、12〜15 行目のように 1 つのコメントに複数のディレクティブを書ける。ディレクティブとして解釈できないコメントは、<a class="reference internal" href="ch04_basics.html"><span class="doc">基本の書き方</span></a>で述べた発表者ノートになる。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">5.2. </span>グローバルディレクティブとローカルディレクティブ<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>ディレクティブには、スライド全体に効くグローバルディレクティブと、スライドごとに効くローカルディレクティブがある。</p>
+<section id="id4">
+<h3><span class="section-number">5.2.1. </span>グローバルディレクティブ<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>グローバルディレクティブは、どこに書いてもスライド全体に適用される。同じディレクティブを複数回書いた場合は、最後に書いた値が使われる。</p>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表 5.1 </span><span class="caption-text">主なグローバルディレクティブ</span><a class="headerlink" href="#id11" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>提供元</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">theme</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>使うテーマの名前。組み込みテーマは <code class="docutils literal notranslate"><span class="pre">default</span></code>・<code class="docutils literal notranslate"><span class="pre">gaia</span></code>・<code class="docutils literal notranslate"><span class="pre">uncover</span></code>。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">style</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>テーマに追加する CSS。<a class="reference internal" href="ch07_style.html"><span class="doc">テーマとスタイル</span></a>で説明する。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">headingDivider</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>指定した階層以下の見出しの前で、自動的にスライドを区切る。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lang</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>スライドの言語（<code class="docutils literal notranslate"><span class="pre">lang</span></code> 属性）。日本語の原稿では <code class="docutils literal notranslate"><span class="pre">ja</span></code> を指定するとよい。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
+<td><p>Marp Core</p></td>
+<td><p>スライドの大きさ。組み込みテーマでは <code class="docutils literal notranslate"><span class="pre">16:9</span></code>（既定）と <code class="docutils literal notranslate"><span class="pre">4:3</span></code> を選べる。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">math</span></code></p></td>
+<td><p>Marp Core</p></td>
+<td><p>数式の描画に使うライブラリ（<code class="docutils literal notranslate"><span class="pre">mathjax</span></code> または <code class="docutils literal notranslate"><span class="pre">katex</span></code>）。<a class="reference internal" href="ch09_extensions.html"><span class="doc">Marp Core の拡張機能</span></a>で説明する。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">title</span></code>、<code class="docutils literal notranslate"><span class="pre">description</span></code>、<code class="docutils literal notranslate"><span class="pre">author</span></code>、<code class="docutils literal notranslate"><span class="pre">keywords</span></code>、<code class="docutils literal notranslate"><span class="pre">url</span></code>、<code class="docutils literal notranslate"><span class="pre">image</span></code></p></td>
+<td><p>Marp CLI</p></td>
+<td><p>HTML・PDF などに埋め込むメタデータ（題名、説明、作者など）。</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">lang</span></code> を省略すると、marp-cli は OS のロケール（環境変数 <code class="docutils literal notranslate"><span class="pre">LANG</span></code> など）から言語を決め、決められない場合は <code class="docutils literal notranslate"><span class="pre">en-US</span></code> を使う。変換する環境によって結果が変わり、日本語の原稿が英語として扱われると、読み上げソフトや、ブラウザの単語の区切りに影響する。日本語のスライドでは <code class="docutils literal notranslate"><span class="pre">lang:</span> <span class="pre">ja</span></code> を書いておくとよい。</p>
+</section>
+<section id="id5">
+<h3><span class="section-number">5.2.2. </span>ローカルディレクティブ<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>ローカルディレクティブは、書いたスライドと、それ以降のすべてのスライドに適用される。フロントマターに書いた場合は、最初のスライドから適用される。</p>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 5.2 </span><span class="caption-text">ローカルディレクティブ</span><a class="headerlink" href="#id12" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paginate</span></code></p></td>
+<td><p>ページ番号の表示。<code class="docutils literal notranslate"><span class="pre">true</span></code>・<code class="docutils literal notranslate"><span class="pre">false</span></code>・<code class="docutils literal notranslate"><span class="pre">hold</span></code>・<code class="docutils literal notranslate"><span class="pre">skip</span></code> を指定できる（後述）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">header</span></code></p></td>
+<td><p>スライドの上部に表示する文字列。Markdown の強調や画像も書ける。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">footer</span></code></p></td>
+<td><p>スライドの下部に表示する文字列。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">class</span></code></p></td>
+<td><p>スライド（<code class="docutils literal notranslate"><span class="pre">section</span></code> 要素）に付ける HTML のクラス。空白で区切って複数指定できる。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">backgroundColor</span></code></p></td>
+<td><p>背景色（CSS の <code class="docutils literal notranslate"><span class="pre">background-color</span></code>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">backgroundImage</span></code></p></td>
+<td><p>背景画像（CSS の <code class="docutils literal notranslate"><span class="pre">background-image</span></code>。<code class="docutils literal notranslate"><span class="pre">url(...)</span></code> やグラデーションを書く）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">backgroundPosition</span></code>、<code class="docutils literal notranslate"><span class="pre">backgroundRepeat</span></code>、<code class="docutils literal notranslate"><span class="pre">backgroundSize</span></code></p></td>
+<td><p>背景画像の位置・繰り返し・大きさ。<code class="docutils literal notranslate"><span class="pre">backgroundImage</span></code> を指定したときの既定値はそれぞれ <code class="docutils literal notranslate"><span class="pre">center</span></code>、<code class="docutils literal notranslate"><span class="pre">no-repeat</span></code>、<code class="docutils literal notranslate"><span class="pre">cover</span></code>。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p>文字の色（CSS の <code class="docutils literal notranslate"><span class="pre">color</span></code>）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transition</span></code></p></td>
+<td><p>HTML 出力でのページの切り替え効果（Marp CLI が提供）。<a class="reference internal" href="ch10_cli.html"><span class="doc">Marp CLI を使いこなす</span></a>で説明する。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h3><span class="section-number">5.2.3. </span>スポットディレクティブ<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>ローカルディレクティブの名前の前に <code class="docutils literal notranslate"><span class="pre">_</span></code>（アンダースコア）を付けると、そのスライドだけに適用され、以降のスライドには引き継がれない。これを<a class="reference internal" href="glossary.html#term-4"><span class="xref std std-term">スポットディレクティブ</span></a>と呼ぶ。表紙だけクラスを変える、特定のスライドだけページ番号を消す、といった用途によく使う。</p>
+</section>
+</section>
+<section id="id7">
+<h2><span class="section-number">5.3. </span>サンプルで確かめる<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>ここまでの規則を、サンプル <code class="docutils literal notranslate"><span class="pre">directives.md</span></code> で確かめる。</p>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">リスト 5.2 </span><span class="caption-text">examples/03_directives/directives.md</span><a class="headerlink" href="#id13" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span>marp: true
+<span class="linenos"> 3</span>theme: default
+<span class="linenos"> 4</span>lang: ja
+<span class="linenos"> 5</span>paginate: true
+<span class="linenos"> 6</span>header: Marp 入門
+<span class="linenos"> 7</span><span class="gu">footer: 第 5 章 ディレクティブ</span>
+<span class="linenos"> 8</span><span class="gu">---</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>&lt;!-- _paginate: skip --&gt;
+<span class="linenos">11</span>&lt;!-- _header: &#39;&#39; --&gt;
+<span class="linenos">12</span>&lt;!-- _footer: &#39;&#39; --&gt;
+<span class="linenos">13</span>&lt;!-- _class: invert --&gt;
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="gh"># ディレクティブ</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>フロントマターと HTML コメントで見た目を制御する
+<span class="linenos">18</span>
+<span class="linenos">19</span>---
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="gu">## グローバルとローカル</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span><span class="k">-</span><span class="w"> </span>フロントマターの <span class="sb">`theme`</span> はグローバルディレクティブ
+<span class="linenos">24</span><span class="k">-</span><span class="w"> </span><span class="sb">`paginate`</span>・<span class="sb">`header`</span>・<span class="sb">`footer`</span> はローカルディレクティブ
+<span class="linenos">25</span><span class="k">-</span><span class="w"> </span>ローカルディレクティブをフロントマターに書くと、最初のスライドから適用される
+<span class="linenos">26</span>
+<span class="linenos">27</span>---
+<span class="linenos">28</span>
+<span class="linenos">29</span>&lt;!-- backgroundColor: aliceblue --&gt;
+<span class="linenos">30</span>
+<span class="linenos">31</span><span class="gu">## ローカルディレクティブは引き継がれる</span>
+<span class="linenos">32</span>
+<span class="linenos">33</span>このスライドで <span class="sb">`backgroundColor`</span> を指定した。
+<span class="linenos">34</span>
+<span class="linenos">35</span>---
+<span class="linenos">36</span>
+<span class="linenos">37</span><span class="gu">## 引き継がれた背景色</span>
+<span class="linenos">38</span>
+<span class="linenos">39</span>次のスライド以降にも同じ背景色が付く。
+<span class="linenos">40</span>
+<span class="linenos">41</span>---
+<span class="linenos">42</span>
+<span class="linenos">43</span>&lt;!-- _backgroundColor: lightyellow --&gt;
+<span class="linenos">44</span>&lt;!-- _color: saddlebrown --&gt;
+<span class="linenos">45</span>
+<span class="linenos">46</span><span class="gu">## スポットディレクティブ</span>
+<span class="linenos">47</span>
+<span class="linenos">48</span>名前の前に <span class="sb">`_`</span> を付けると、このスライドだけに適用される。
+<span class="linenos">49</span>
+<span class="linenos">50</span>---
+<span class="linenos">51</span>
+<span class="linenos">52</span><span class="gu">## 元に戻った</span>
+<span class="linenos">53</span>
+<span class="linenos">54</span>前のスライドの <span class="sb">`_backgroundColor`</span> はここには効かない。
+<span class="linenos">55</span>
+<span class="linenos">56</span>---
+<span class="linenos">57</span>
+<span class="linenos">58</span>&lt;!-- _paginate: hold --&gt;
+<span class="linenos">59</span>
+<span class="linenos">60</span><span class="gu">## ページ番号を進めない</span>
+<span class="linenos">61</span>
+<span class="linenos">62</span><span class="sb">`paginate: hold`</span> のスライドでは番号を進めず、前のスライドと同じ番号を表示する。
+</pre></div>
+</div>
+</div>
+<p>変換したスライドを次に埋め込む。ページを送りながら、背景色やページ番号の変化を確認してほしい。</p>
+<div class="slide-frame"><iframe src="examples/03_directives/directives.html" title="directives.md を HTML に変換したスライド" loading="lazy"></iframe></div><p><a class="reference external" href="examples/03_directives/directives.html">HTML</a> と <a class="reference external" href="examples/03_directives/directives.pdf">PDF</a> でも確認できる。各行の働きは次のとおりである。</p>
+<ul class="simple">
+<li><p>2〜8 行目：フロントマターでテーマ・言語（グローバル）と、ページ番号・ヘッダ・フッタ（ローカル）を指定している。ローカルディレクティブなので、最初のスライドから適用される。</p></li>
+<li><p>10〜13 行目：表紙だけ、ページ番号・ヘッダ・フッタを消し、<code class="docutils literal notranslate"><span class="pre">invert</span></code> クラスで配色を反転している。すべてスポットディレクティブなので、2 枚目以降には影響しない。</p></li>
+<li><p>29 行目：3 枚目のスライドで <code class="docutils literal notranslate"><span class="pre">backgroundColor</span></code> を指定している。ローカルディレクティブなので、3 枚目以降のすべてのスライドの背景が水色になる（<a class="reference internal" href="#fig-directives-inherit"><span class="std std-numref">図 5.1</span></a>）。</p></li>
+<li><p>43〜44 行目：スポットディレクティブで、このスライドだけ背景色と文字色を変えている（<a class="reference internal" href="#fig-directives-spot"><span class="std std-numref">図 5.2</span></a>）。次のスライドでは水色の背景に戻る。</p></li>
+<li><p>58 行目：<code class="docutils literal notranslate"><span class="pre">hold</span></code> で、このスライドのページ番号を進めない（後述）。</p></li>
+</ul>
+<figure class="align-default" id="id14">
+<span id="fig-directives-inherit"></span><a class="slide-image reference internal image-reference" href="_images/directives.004.png"><img alt="水色の背景のスライド。前のスライドで指定した背景色が引き継がれている。" class="slide-image" src="_images/directives.004.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.1 </span><span class="caption-text">引き継がれた背景色（directives.md の 4 枚目）</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id15">
+<span id="fig-directives-spot"></span><a class="slide-image reference internal image-reference" href="_images/directives.005.png"><img alt="薄い黄色の背景に茶色の文字のスライド。" class="slide-image" src="_images/directives.005.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.2 </span><span class="caption-text">スポットディレクティブで変えた背景色と文字色（directives.md の 5 枚目）</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id8">
+<h2><span class="section-number">5.4. </span>ページ番号の制御<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">paginate</span></code> に指定できる値の意味を表にまとめる。</p>
+<table class="docutils align-default" id="id16">
+<caption><span class="caption-number">表 5.3 </span><span class="caption-text">paginate の値</span><a class="headerlink" href="#id16" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 25.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>値</p></th>
+<th class="head"><p>ページ番号の表示</p></th>
+<th class="head"><p>ページ番号を進めるか</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>表示する</p></td>
+<td><p>進める</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>表示しない</p></td>
+<td><p>進める</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hold</span></code></p></td>
+<td><p>表示する</p></td>
+<td><p>進めない（前のスライドと同じ番号になる）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">skip</span></code></p></td>
+<td><p>表示しない</p></td>
+<td><p>進めない</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">directives.md</span></code> では、表紙に <code class="docutils literal notranslate"><span class="pre">_paginate:</span> <span class="pre">skip</span></code> を指定しているので、表紙は番号に数えられず、2 枚目のスライドが 1 ページ目になる。<code class="docutils literal notranslate"><span class="pre">false</span></code> を指定した場合は、表紙は表示しないだけで数えられるため、2 枚目は 2 ページ目になる。また、7 枚目は <code class="docutils literal notranslate"><span class="pre">_paginate:</span> <span class="pre">hold</span></code> なので、6 枚目と同じ「5」が表示される。</p>
+<p>ページ番号の見た目（位置や「現在 / 総数」の形式）はテーマの CSS で決まる。変え方は<a class="reference internal" href="ch07_style.html"><span class="doc">テーマとスタイル</span></a>と<a class="reference internal" href="ch08_custom_theme.html"><span class="doc">独自テーマの作成</span></a>で説明する。</p>
+</section>
+<section id="headingdivider">
+<h2><span class="section-number">5.5. </span>headingDivider<a class="headerlink" href="#headingdivider" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">headingDivider</span></code> を指定すると、<code class="docutils literal notranslate"><span class="pre">---</span></code> を書かなくても、見出しの前で自動的にスライドが区切られる。値に 2 を指定すると、見出し 1 と見出し 2 の前で区切られる。</p>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">リスト 5.3 </span><span class="caption-text">examples/03_directives/heading_divider.md</span><a class="headerlink" href="#id17" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span>marp: true
+<span class="linenos"> 3</span><span class="gu">headingDivider: 2</span>
+<span class="linenos"> 4</span><span class="gu">---</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="gh"># headingDivider</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sb">`---`</span> を書かずにスライドを区切る
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="gu">## 第 1 節</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span>見出し 2 の前で自動的にスライドが区切られる。
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="gu">## 第 2 節</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span>見出し 1 の前でも区切られる（指定した数以下の階層の見出しが対象）。
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="gu">### 小見出し</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>見出し 3 の前では区切られない。
+</pre></div>
+</div>
+</div>
+<p>この原稿は 3 枚のスライドになる（<a class="reference internal" href="#fig-heading-divider"><span class="std std-numref">図 5.3</span></a>）。見出し 3（18 行目）の前では区切られないので、「第 2 節」と同じスライドに入る。</p>
+<figure class="align-default" id="id18">
+<span id="fig-heading-divider"></span><a class="slide-image reference internal image-reference" href="_images/heading_divider.003.png"><img alt="「第 2 節」の見出しと「小見出し」が同じスライドに表示されている。" class="slide-image" src="_images/heading_divider.003.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.3 </span><span class="caption-text">見出し 3 は同じスライドに入る（heading_divider.md の 3 枚目）</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>文書として書いた Markdown をスライドに転用するときに便利である。値には <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">3]</span></code> のように配列も指定でき、その場合は指定した階層の見出しの前だけで区切られる。</p>
+</section>
+<section id="id9">
+<h2><span class="section-number">5.6. </span>スライドの大きさ<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">size</span></code> ディレクティブでスライドの縦横比を選べる。組み込みテーマは <code class="docutils literal notranslate"><span class="pre">16:9</span></code>（1280 × 720 ピクセル、既定）と <code class="docutils literal notranslate"><span class="pre">4:3</span></code>（960 × 720 ピクセル）を用意している。</p>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">リスト 5.4 </span><span class="caption-text">examples/03_directives/size_4x3.md</span><a class="headerlink" href="#id19" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>---
+<span class="linenos">2</span>marp: true
+<span class="linenos">3</span><span class="gu">size: 4:3</span>
+<span class="linenos">4</span><span class="gu">---</span>
+<span class="linenos">5</span>
+<span class="linenos">6</span><span class="gh"># 4:3 のスライド</span>
+<span class="linenos">7</span>
+<span class="linenos">8</span>組み込みテーマは <span class="sb">`16:9`</span>（既定）と <span class="sb">`4:3`</span> を用意している。
+</pre></div>
+</div>
+</div>
+<figure class="align-default" id="id20">
+<a class="slide-image reference internal image-reference" href="_images/size_4x3.001.png"><img alt="縦横比 4:3 のスライド。" class="slide-image" src="_images/size_4x3.001.png" style="width: 360px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.4 </span><span class="caption-text">4:3 のスライド</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">size</span></code> で選べる大きさはテーマが定義する。独自テーマで大きさを追加する方法は<a class="reference internal" href="ch08_custom_theme.html"><span class="doc">独自テーマの作成</span></a>で説明する。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch04_basics.html" class="btn btn-neutral float-left" title="4. 基本の書き方" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch06_images.html" class="btn btn-neutral float-right" title="6. 画像と背景" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

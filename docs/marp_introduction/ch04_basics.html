@@ -1,0 +1,296 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. 基本の書き方 &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="5. ディレクティブ" href="ch05_directives.html" />
+    <link rel="prev" title="3. 環境構築と最初のスライド" href="ch03_setup.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. 基本の書き方</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">4.1. フロントマター</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">4.2. スライドの区切り</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">4.3. 段落と改行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">4.4. リスト・表・コードブロック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">4.5. 発表者ノート</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#html">4.6. HTML の扱い</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4. </span>基本の書き方</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">4. </span>基本の書き方<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>この章では、Marp の原稿の基本的な書き方を説明する。サンプル <code class="docutils literal notranslate"><span class="pre">basics.md</span></code> の全体を示し、要素ごとに見ていく。</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">リスト 4.1 </span><span class="caption-text">examples/02_basics/basics.md</span><a class="headerlink" href="#id7" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span><span class="gu">marp: true</span>
+<span class="linenos"> 3</span><span class="gu">---</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="gh"># 基本の書き方</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span>Marp で使える Markdown の要素
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span>&lt;!-- これは発表者ノートになる。スライドには表示されない。 --&gt;
+<span class="linenos">10</span>
+<span class="linenos">11</span>---
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="gu">## 段落と改行</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>Marp では、行末で改行すると
+<span class="linenos">16</span>そのままスライド上でも改行される。
+<span class="linenos">17</span>
+<span class="linenos">18</span>空行を挟むと、新しい段落になる。
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="gs">**太字**</span>、<span class="ge">*斜体*</span>、<span class="gd">~~取り消し線~~</span>、<span class="sb">`インラインコード`</span>、[リンク](https://marp.app/) も使える。
+<span class="linenos">21</span>
+<span class="linenos">22</span>---
+<span class="linenos">23</span>
+<span class="linenos">24</span><span class="gu">## リスト</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="k">-</span><span class="w"> </span>箇条書きは <span class="sb">`-`</span> で始める
+<span class="linenos">27</span><span class="w">  </span><span class="k">-</span><span class="w"> </span>字下げすると入れ子になる
+<span class="linenos">28</span><span class="k">-</span><span class="w"> </span>2 つ目の項目
+<span class="linenos">29</span>
+<span class="linenos">30</span><span class="k">1.</span> 番号付きリストは <span class="sb">`1.`</span> で始める
+<span class="linenos">31</span><span class="k">2.</span> 番号は自動で振られる
+<span class="linenos">32</span>
+<span class="linenos">33</span>---
+<span class="linenos">34</span>
+<span class="linenos">35</span><span class="gu">## 表</span>
+<span class="linenos">36</span>
+<span class="linenos">37</span>| 形式 | 用途 |
+<span class="linenos">38</span>| --- | --- |
+<span class="linenos">39</span>| HTML | ブラウザで発表する |
+<span class="linenos">40</span>| PDF | 配布する |
+<span class="linenos">41</span>| PPTX | PowerPoint で開く |
+<span class="linenos">42</span>
+<span class="linenos">43</span>---
+<span class="linenos">44</span>
+<span class="linenos">45</span><span class="gu">## コードブロック</span>
+<span class="linenos">46</span>
+<span class="linenos">47</span>言語名を書くと色分けされる。
+<span class="linenos">48</span>
+<span class="linenos">49</span><span class="sb">```python</span>
+<span class="linenos">50</span><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="linenos">51</span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span>
+<span class="linenos">52</span><span class="sb">```</span>
+<span class="linenos">53</span>
+<span class="linenos">54</span>---
+<span class="linenos">55</span>
+<span class="linenos">56</span><span class="gu">## 引用と HTML</span>
+<span class="linenos">57</span>
+<span class="linenos">58</span><span class="k">&gt; </span><span class="ge">引用は `&gt;` で始める。</span>
+<span class="linenos">59</span>
+<span class="linenos">60</span>一部の HTML 要素は既定でも使える。
+<span class="linenos">61</span>&lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt; で保存し、&lt;mark&gt;強調したい語&lt;/mark&gt;に印を付ける。
+<span class="linenos">62</span>
+<span class="linenos">63</span>&lt;!--
+<span class="linenos">64</span>発表者ノートは複数行でもよい。
+<span class="linenos">65</span>発表者ビューや、PDF の注釈として出力できる。
+<span class="linenos">66</span>--&gt;
+</pre></div>
+</div>
+</div>
+<p>変換結果は <a class="reference external" href="examples/02_basics/basics.html">HTML</a> と <a class="reference external" href="examples/02_basics/basics.pdf">PDF</a> で確認できる。</p>
+<section id="id2">
+<h2><span class="section-number">4.1. </span>フロントマター<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="ch03_setup.html"><span class="doc">環境構築と最初のスライド</span></a>で触れた<a class="reference internal" href="glossary.html#term-0"><span class="xref std std-term">フロントマター</span></a>には、<code class="docutils literal notranslate"><span class="pre">marp:</span> <span class="pre">true</span></code> のほかに、テーマやページ番号などの設定（ディレクティブ）を書ける。ディレクティブは<a class="reference internal" href="ch05_directives.html"><span class="doc">ディレクティブ</span></a>で詳しく説明する。</p>
+<p>Marp の YAML の解釈は少し緩く、<code class="docutils literal notranslate"><span class="pre">header:</span> <span class="pre">第</span> <span class="pre">1</span> <span class="pre">章:</span> <span class="pre">概要</span></code> のように値にコロンを含む文字列も、引用符で囲まずに書ける。ただし、引用符で囲んでおくほうが誤解が無い。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">4.2. </span>スライドの区切り<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>スライドは、<code class="docutils literal notranslate"><span class="pre">---</span></code> だけの行で区切る。Markdown では本来「水平線」を表す記法で、<code class="docutils literal notranslate"><span class="pre">***</span></code> や <code class="docutils literal notranslate"><span class="pre">___</span></code> でも同じように区切れる。</p>
+<p>区切りの <code class="docutils literal notranslate"><span class="pre">---</span></code> の前には、必ず空行を入れる。段落の直後に <code class="docutils literal notranslate"><span class="pre">---</span></code> を書くと、Markdown の規則によって直前の行が見出し 2 として解釈されてしまう（<a class="reference internal" href="glossary.html#term-Setext"><span class="xref std std-term">Setext 形式の見出し</span></a>）。</p>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">リスト 4.2 </span><span class="caption-text">区切りの前に空行が無い誤った例</span><a class="headerlink" href="#id8" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gu">ここまでが 1 枚目の本文である。</span>
+<span class="linenos">2</span><span class="gu">---</span>
+<span class="linenos">3</span>
+<span class="linenos">4</span><span class="gu">## 2 枚目</span>
+</pre></div>
+</div>
+</div>
+<p>この例では 1 行目と 2 行目が「ここまでが 1 枚目の本文である。」という見出し 2 になり、スライドは区切られない。見出しを境にスライドを区切りたい場合は、<a class="reference internal" href="ch05_directives.html"><span class="doc">ディレクティブ</span></a>の <code class="docutils literal notranslate"><span class="pre">headingDivider</span></code> を使う方法もある。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">4.3. </span>段落と改行<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>段落、強調、リンク、インラインコードは普通の Markdown と同じである。<a class="reference internal" href="#fig-basics-paragraph"><span class="std std-numref">図 4.1</span></a> に表示を示す。</p>
+<figure class="align-default" id="id9">
+<span id="fig-basics-paragraph"></span><a class="slide-image reference internal image-reference" href="_images/basics.002.png"><img alt="段落と改行のスライド。原稿の改行がそのまま改行として表示されている。" class="slide-image" src="_images/basics.002.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.1 </span><span class="caption-text">段落と改行（basics.md の 2 枚目）</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>注意が必要なのは改行の扱いである。CommonMark では、段落の途中の改行は空白として扱われ、表示上は 1 行につながる。Marp Core は <code class="docutils literal notranslate"><span class="pre">breaks</span></code> という設定を有効にしているため、原稿の改行がそのまま改行（<code class="docutils literal notranslate"><span class="pre">&lt;br&gt;</span></code>）になる。スライドでは行の区切りを書き手が決めたいことが多いので、この既定値は理にかなっている。</p>
+<p>また、Marp Core では <code class="docutils literal notranslate"><span class="pre">linkify</span></code> も有効なので、<code class="docutils literal notranslate"><span class="pre">https://marp.app/</span></code> のような URL を書くだけでリンクになる。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">4.4. </span>リスト・表・コードブロック<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>箇条書き、番号付きリスト、表、コードブロックも普通の Markdown と同じ記法で書ける（<a class="reference internal" href="#fig-basics-list"><span class="std std-numref">図 4.2</span></a>、<a class="reference internal" href="#fig-basics-code"><span class="std std-numref">図 4.3</span></a>）。</p>
+<figure class="align-default" id="id10">
+<span id="fig-basics-list"></span><a class="slide-image reference internal image-reference" href="_images/basics.003.png"><img alt="リストのスライド。入れ子の箇条書きと番号付きリストが表示されている。" class="slide-image" src="_images/basics.003.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.2 </span><span class="caption-text">リスト（basics.md の 3 枚目）</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id11">
+<span id="fig-basics-code"></span><a class="slide-image reference internal image-reference" href="_images/basics.005.png"><img alt="コードブロックのスライド。Python のコードが色分けされて表示されている。" class="slide-image" src="_images/basics.005.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.3 </span><span class="caption-text">コードブロック（basics.md の 5 枚目）</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>コードブロックに言語名（<code class="docutils literal notranslate"><span class="pre">python</span></code> など）を書くと、highlight.js によって色分けされる。</p>
+<p>1 枚のスライドに収まらない量を書くと、はみ出した部分は表示されない。Marp はページを自動で分けないので、内容を減らすかスライドを分ける。長いコードブロックについては、文字を自動で縮小する機能がある（<a class="reference internal" href="ch09_extensions.html"><span class="doc">Marp Core の拡張機能</span></a>）。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">4.5. </span>発表者ノート<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>HTML コメント <code class="docutils literal notranslate"><span class="pre">&lt;!--</span> <span class="pre">...</span> <span class="pre">--&gt;</span></code> のうち、ディレクティブでないものは<a class="reference internal" href="glossary.html#term-5"><span class="xref std std-term">発表者ノート</span></a>になる。発表者ノートはスライドには表示されず、次の場所で使われる。</p>
+<ul class="simple">
+<li><p>HTML 出力の発表者ビュー（<a class="reference internal" href="ch10_cli.html"><span class="doc">Marp CLI を使いこなす</span></a>）</p></li>
+<li><p>PDF の注釈（<code class="docutils literal notranslate"><span class="pre">--pdf-notes</span></code> を指定した場合）</p></li>
+<li><p>PPTX のノート</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--notes</span></code> で出力するテキストファイル</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">basics.md</span></code> では 9 行目と 63〜66 行目が発表者ノートである。<code class="docutils literal notranslate"><span class="pre">marp</span> <span class="pre">basics.md</span> <span class="pre">--notes</span></code> を実行すると、<a class="reference external" href="examples/02_basics/basics.txt">basics.txt</a> のように、スライドごとのノートを <code class="docutils literal notranslate"><span class="pre">---</span></code> で区切ったテキストが出力される。</p>
+</section>
+<section id="html">
+<h2><span class="section-number">4.6. </span>HTML の扱い<a class="headerlink" href="#html" title="Link to this heading"></a></h2>
+<p>Markdown の中には HTML を書ける。ただし、Marp Core は安全のため、既定では許可リストに載った HTML 要素だけを通し、それ以外の要素は文字として表示する。</p>
+<p>許可されている主な要素は次のとおりである。</p>
+<ul class="simple">
+<li><p>文字の装飾：<code class="docutils literal notranslate"><span class="pre">&lt;b&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;i&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;u&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;s&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;mark&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;small&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;sub&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;sup&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;kbd&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;ruby&gt;</span></code> など</p></li>
+<li><p>構造：<code class="docutils literal notranslate"><span class="pre">&lt;div&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;span&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;br&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;section&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;article&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;details&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;summary&gt;</span></code> など</p></li>
+<li><p>表やリスト：<code class="docutils literal notranslate"><span class="pre">&lt;table&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;tr&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;td&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;ul&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;ol&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;dl&gt;</span></code> など</p></li>
+<li><p>メディア：<code class="docutils literal notranslate"><span class="pre">&lt;img&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;picture&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;video&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;audio&gt;</span></code> など</p></li>
+</ul>
+<p>許可された要素でも、使える属性は限られる。多くの要素で使えるのは <code class="docutils literal notranslate"><span class="pre">class</span></code> と <code class="docutils literal notranslate"><span class="pre">dir</span></code> で、<code class="docutils literal notranslate"><span class="pre">style</span></code> 属性は使えない。また、<code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> や <code class="docutils literal notranslate"><span class="pre">&lt;iframe&gt;</span></code> は許可されていない。</p>
+<p>すべての HTML を有効にするには、marp-cli では <code class="docutils literal notranslate"><span class="pre">--html</span></code> オプションを、設定ファイルでは <code class="docutils literal notranslate"><span class="pre">html:</span> <span class="pre">true</span></code> を指定する。HTML を有効にした原稿を変換すると、その原稿に書かれたスクリプトも実行される。自分で書いた、信頼できる原稿に限って有効にする。</p>
+<figure class="align-default" id="id12">
+<a class="slide-image reference internal image-reference" href="_images/basics.006.png"><img alt="引用と HTML のスライド。kbd 要素と mark 要素が装飾されて表示されている。" class="slide-image" src="_images/basics.006.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.4 </span><span class="caption-text">許可された HTML 要素の表示（basics.md の 6 枚目）</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;div&gt;</span></code> に <code class="docutils literal notranslate"><span class="pre">class</span></code> を付けて CSS で配置を整える方法は、<a class="reference internal" href="ch07_style.html"><span class="doc">テーマとスタイル</span></a>の 2 段組みの例で使う。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch03_setup.html" class="btn btn-neutral float-left" title="3. 環境構築と最初のスライド" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch05_directives.html" class="btn btn-neutral float-right" title="5. ディレクティブ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

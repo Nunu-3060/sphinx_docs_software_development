@@ -1,0 +1,387 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11. 実践的な運用 &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="12. トラブルシューティングとまとめ" href="ch12_troubleshooting.html" />
+    <link rel="prev" title="10. Marp CLI を使いこなす" href="ch10_cli.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">11. 実践的な運用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#git">11.1. Git での管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">11.2. ディレクトリ構成の例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#github-actions">11.3. GitHub Actions による変換と公開</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#docker">11.4. Docker の利用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">11.5. エンジンの拡張</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#markdown-it">11.6. markdown-it だけでプラグインを確かめる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">11.7. 文書と原稿を共有する</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">11. </span>実践的な運用</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">11. </span>実践的な運用<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>この章では、Marp のスライドを継続的に作り、管理し、公開するための方法を説明する。</p>
+<section id="git">
+<h2><span class="section-number">11.1. </span>Git での管理<a class="headerlink" href="#git" title="Link to this heading"></a></h2>
+<p>Marp の原稿はテキストなので、Git で管理すると次の利点がある。</p>
+<ul class="simple">
+<li><p>変更の差分が行単位で読めるので、レビューで「どのスライドの何を変えたか」が分かる。</p></li>
+<li><p>発表ごとにタグやブランチを作れば、過去の版をいつでも取り出せる。</p></li>
+<li><p>テーマを別のリポジトリにしておけば、複数の発表で同じテーマを共有できる。</p></li>
+</ul>
+<p>差分を読みやすくするには、1 つの文を 1 行に書くとよい。ただし<a class="reference internal" href="ch04_basics.html"><span class="doc">基本の書き方</span></a>で述べたように、Marp では原稿の改行がそのままスライドの改行になるので、行の分け方はスライドの見た目と合わせて決める。</p>
+<p>変換した HTML・PDF は原稿から作り直せるので、リポジトリには含めず、<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> で除外するのが基本である。配布用の成果物は、次の節のように CI で作る。</p>
+</section>
+<section id="id2">
+<h2><span class="section-number">11.2. </span>ディレクトリ構成の例<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>発表の数が増えてきたら、次のような構成にしておくと管理しやすい。</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">リスト 11.1 </span><span class="caption-text">スライドを管理するリポジトリの構成の例</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>slides-repo/
+<span class="linenos"> 2</span>  marp.config.mjs        変換の設定（themeSet、出力の設定など）
+<span class="linenos"> 3</span>  package.json           marp-cli の版を固定する
+<span class="linenos"> 4</span>  .vscode/
+<span class="linenos"> 5</span>    settings.json        VS Code にテーマの場所を教える
+<span class="linenos"> 6</span>  themes/
+<span class="linenos"> 7</span>    company.css          組織のテーマ
+<span class="linenos"> 8</span>  slides/
+<span class="linenos"> 9</span>    2026-04-kickoff.md
+<span class="linenos">10</span>    2026-10-review.md
+<span class="linenos">11</span>    images/              スライドで使う画像
+<span class="linenos">12</span>  .github/
+<span class="linenos">13</span>    workflows/
+<span class="linenos">14</span>      marp-pages.yml     変換と公開を行うワークフロー
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">package.json</span></code> で marp-cli の版を固定しておくと、版の違いによって見た目が変わるのを防げる。画像はスライドからの相対パスで参照し、原稿と一緒に管理する。</p>
+</section>
+<section id="github-actions">
+<h2><span class="section-number">11.3. </span>GitHub Actions による変換と公開<a class="headerlink" href="#github-actions" title="Link to this heading"></a></h2>
+<p>GitHub Actions を使うと、原稿をプッシュするたびに HTML と PDF を作り、GitHub Pages で公開できる。ワークフローの例を示す。</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">リスト 11.2 </span><span class="caption-text">examples/09_ci/marp-pages.yml</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># GitHub Actions のワークフローの例。</span>
+<span class="linenos"> 2</span><span class="c1"># リポジトリの .github/workflows/ に置くと、main ブランチへのプッシュのたびに</span>
+<span class="linenos"> 3</span><span class="c1"># slides/ の Markdown を HTML と PDF に変換し、GitHub Pages に公開する。</span>
+<span class="linenos"> 4</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Publish slides</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="nt">on</span><span class="p">:</span>
+<span class="linenos"> 7</span><span class="w">  </span><span class="nt">push</span><span class="p">:</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="nt">branches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">main</span><span class="p p-Indicator">]</span>
+<span class="linenos"> 9</span><span class="w">  </span><span class="nt">workflow_dispatch</span><span class="p">:</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="nt">permissions</span><span class="p">:</span>
+<span class="linenos">12</span><span class="w">  </span><span class="nt">contents</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">read</span>
+<span class="linenos">13</span><span class="w">  </span><span class="nt">pages</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">write</span>
+<span class="linenos">14</span><span class="w">  </span><span class="nt">id-token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">write</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="nt">jobs</span><span class="p">:</span>
+<span class="linenos">17</span><span class="w">  </span><span class="nt">build</span><span class="p">:</span>
+<span class="linenos">18</span><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="linenos">19</span><span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="linenos">20</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-node@v4</span>
+<span class="linenos">23</span><span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="linenos">24</span><span class="w">          </span><span class="nt">node-version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">22</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Convert slides to HTML</span>
+<span class="linenos">27</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npx @marp-team/marp-cli@4.5.1 --no-stdin --input-dir slides --output dist</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Convert slides to PDF</span>
+<span class="linenos">30</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npx @marp-team/marp-cli@4.5.1 --no-stdin --input-dir slides --output dist --pdf</span>
+<span class="linenos">31</span>
+<span class="linenos">32</span><span class="w">      </span><span class="c1"># HTML は画像を相対パスで参照するので、画像も出力先にコピーする</span>
+<span class="linenos">33</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Copy images</span>
+<span class="linenos">34</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cp -r slides/images dist/</span>
+<span class="linenos">35</span>
+<span class="linenos">36</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/upload-pages-artifact@v3</span>
+<span class="linenos">37</span><span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="linenos">38</span><span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dist</span>
+<span class="linenos">39</span>
+<span class="linenos">40</span><span class="w">  </span><span class="nt">deploy</span><span class="p">:</span>
+<span class="linenos">41</span><span class="w">    </span><span class="nt">needs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build</span>
+<span class="linenos">42</span><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="linenos">43</span><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="linenos">44</span><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">github-pages</span>
+<span class="linenos">45</span><span class="w">      </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ steps.deployment.outputs.page_url }}</span>
+<span class="linenos">46</span><span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="linenos">47</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deployment</span>
+<span class="linenos">48</span><span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/deploy-pages@v4</span>
+</pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p>26〜30 行目：<code class="docutils literal notranslate"><span class="pre">npx</span></code> で marp-cli を実行し、<code class="docutils literal notranslate"><span class="pre">slides</span></code> の原稿を <code class="docutils literal notranslate"><span class="pre">dist</span></code> に HTML と PDF として出力する。版を <code class="docutils literal notranslate"><span class="pre">4.5.1</span></code> に固定している。GitHub が用意する Ubuntu の実行環境には Chrome が入っているので、PDF への変換もそのまま行える。</p></li>
+<li><p>32〜34 行目：HTML から相対パスで参照する画像（<code class="docutils literal notranslate"><span class="pre">slides/images</span></code>）を <code class="docutils literal notranslate"><span class="pre">dist</span></code> にコピーする。<code class="docutils literal notranslate"><span class="pre">--input-dir</span></code> は Markdown 以外のファイルをコピーしないので、この手順が無いと公開した HTML で画像が表示されない。</p></li>
+<li><p>36〜38 行目：<code class="docutils literal notranslate"><span class="pre">dist</span></code> を GitHub Pages に公開するための成果物としてアップロードする。</p></li>
+<li><p>40〜48 行目：アップロードした成果物を GitHub Pages に公開する。</p></li>
+</ul>
+<p>このワークフローを使うには、リポジトリの設定で GitHub Pages の公開元を「GitHub Actions」にしておく。</p>
+<p>本書では、このワークフローは構文を確認しただけで、実際の GitHub 上では実行していない。アクションの版（<code class="docutils literal notranslate"><span class="pre">actions/checkout&#64;v4</span></code> など）は、使う時点の最新の版に合わせてほしい。</p>
+<p>原稿でローカルの画像を使っている場合は、<a class="reference internal" href="ch06_images.html"><span class="doc">画像と背景</span></a>で述べたとおり、PDF への変換で画像が表示されない。CI で変換するのが自分たちの書いた原稿だけであれば、30 行目の PDF の変換に <code class="docutils literal notranslate"><span class="pre">--allow-local-files</span></code> を付けてよい。</p>
+</section>
+<section id="docker">
+<h2><span class="section-number">11.4. </span>Docker の利用<a class="headerlink" href="#docker" title="Link to this heading"></a></h2>
+<p>Node.js を入れたくない環境や、変換の環境を完全にそろえたい場合は、公式の Docker イメージ <code class="docutils literal notranslate"><span class="pre">marpteam/marp-cli</span></code> を使う。ブラウザも含まれているので、そのまま PDF に変換できる。</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">リスト 11.3 </span><span class="caption-text">Docker イメージによる変換（Linux・macOS のシェルの場合）</span><a class="headerlink" href="#id7" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>docker run --rm -v &quot;$PWD:/home/marp/app/&quot; -e LANG=&quot;$LANG&quot; marpteam/marp-cli slide.md --pdf
+</pre></div>
+</div>
+</div>
+<p>カレントディレクトリをコンテナの <code class="docutils literal notranslate"><span class="pre">/home/marp/app/</span></code> にマウントして変換する。Docker イメージの中ではプレビューウィンドウ（<code class="docutils literal notranslate"><span class="pre">-p</span></code>）は使えない。</p>
+<p>コンテナの中で使えるフォントは、イメージに含まれているものに限られる。日本語のフォントが期待どおりに表示されない場合は、フォントを含めた独自のイメージを作るか、テーマで Web フォントを読み込む。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">11.5. </span>エンジンの拡張<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>Marp は markdown-it の上に作られているので、markdown-it のプラグインを追加して記法を増やせる。marp-cli の設定ファイルの <code class="docutils literal notranslate"><span class="pre">engine</span></code> に関数を書くと、変換に使う Marp のインスタンスを受け取って加工できる。</p>
+<p>例として、<code class="docutils literal notranslate"><span class="pre">==text==</span></code> を <code class="docutils literal notranslate"><span class="pre">&lt;mark&gt;</span></code> 要素（蛍光ペンの印）に変換するプラグインを作る。</p>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">リスト 11.4 </span><span class="caption-text">examples/10_engine/plugins/mark.mjs</span><a class="headerlink" href="#id8" title="Link to this code"></a></div>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">// ==text== を &lt;mark&gt;text&lt;/mark&gt; に変換する markdown-it プラグイン。</span>
+<span class="linenos"> 2</span><span class="c1">// 説明のための最小の実装で、== の内側の強調やリンクは解釈しない。</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="cm">/**</span>
+<span class="linenos"> 5</span><span class="cm"> * @param {import(&#39;markdown-it&#39;).default} md markdown-it のインスタンス（Marp から使う場合は Marp 内部のもの）</span>
+<span class="linenos"> 6</span><span class="cm"> */</span>
+<span class="linenos"> 7</span><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">markPlugin</span><span class="p">(</span><span class="nx">md</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 8</span><span class="w">  </span><span class="nx">md</span><span class="p">.</span><span class="nx">inline</span><span class="p">.</span><span class="nx">ruler</span><span class="p">.</span><span class="nx">before</span><span class="p">(</span><span class="s1">&#39;emphasis&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;simple_mark&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">state</span><span class="p">,</span><span class="w"> </span><span class="nx">silent</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">state</span><span class="p">.</span><span class="nx">pos</span>
+<span class="linenos">10</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">state</span><span class="p">.</span><span class="nx">src</span><span class="p">.</span><span class="nx">startsWith</span><span class="p">(</span><span class="s1">&#39;==&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">start</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">state</span><span class="p">.</span><span class="nx">src</span><span class="p">.</span><span class="nx">indexOf</span><span class="p">(</span><span class="s1">&#39;==&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">2</span><span class="p">)</span>
+<span class="linenos">13</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">end</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nx">state</span><span class="p">.</span><span class="nx">posMax</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="w">    </span><span class="c1">// silent が true のときは「ここで一致するか」だけを答え、トークンは作らない</span>
+<span class="linenos">16</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">silent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">17</span><span class="w">      </span><span class="nx">state</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="s1">&#39;mark_open&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;mark&#39;</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span>
+<span class="linenos">18</span><span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">state</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="s1">&#39;text&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span>
+<span class="linenos">19</span><span class="w">      </span><span class="nx">text</span><span class="p">.</span><span class="nx">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">state</span><span class="p">.</span><span class="nx">src</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="nx">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="nx">end</span><span class="p">)</span>
+<span class="linenos">20</span><span class="w">      </span><span class="nx">state</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="s1">&#39;mark_close&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;mark&#39;</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1</span><span class="p">)</span>
+<span class="linenos">21</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">22</span><span class="w">    </span><span class="nx">state</span><span class="p">.</span><span class="nx">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">2</span>
+<span class="linenos">23</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span>
+<span class="linenos">24</span><span class="w">  </span><span class="p">})</span>
+<span class="linenos">25</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>markdown-it のプラグインは、markdown-it のインスタンスを引数に受け取る関数である。</p>
+<ul class="simple">
+<li><p>8 行目：インラインの規則として <code class="docutils literal notranslate"><span class="pre">simple_mark</span></code> を、強調（<code class="docutils literal notranslate"><span class="pre">emphasis</span></code>）の規則の前に追加する。</p></li>
+<li><p>10〜13 行目：現在の位置が <code class="docutils literal notranslate"><span class="pre">==</span></code> で始まり、閉じる <code class="docutils literal notranslate"><span class="pre">==</span></code> があるかを調べる。無ければ <code class="docutils literal notranslate"><span class="pre">false</span></code> を返し、ほかの規則に処理を任せる。</p></li>
+<li><p>16〜21 行目：開きタグ・文字・閉じタグの 3 つのトークンを作る。<code class="docutils literal notranslate"><span class="pre">silent</span></code> が <code class="docutils literal notranslate"><span class="pre">true</span></code> のときは、一致するかどうかだけを答える（リンクの範囲を調べるときなどに markdown-it がこの形で呼ぶ）。</p></li>
+<li><p>22 行目：読み取った位置を <code class="docutils literal notranslate"><span class="pre">==</span></code> の後ろまで進める。</p></li>
+</ul>
+<p>このプラグインを Marp に組み込む設定ファイルを示す。</p>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-number">リスト 11.5 </span><span class="caption-text">examples/10_engine/marp.config.mjs</span><a class="headerlink" href="#id9" title="Link to this code"></a></div>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1">// 自作の markdown-it プラグインを Marp に組み込む設定。</span>
+<span class="linenos">2</span><span class="c1">// marp.use() はプラグインに Marp 内部の markdown-it のインスタンスを渡すので、markdown-it を import する必要はない。</span>
+<span class="linenos">3</span><span class="k">import</span><span class="w"> </span><span class="nx">markPlugin</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;./plugins/mark.mjs&#39;</span>
+<span class="linenos">4</span>
+<span class="linenos">5</span><span class="cm">/** @type {import(&#39;@marp-team/marp-cli&#39;).Config} */</span>
+<span class="linenos">6</span><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">7</span><span class="w">  </span><span class="nx">engine</span><span class="o">:</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">marp</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">marp</span><span class="p">.</span><span class="nx">use</span><span class="p">(</span><span class="nx">markPlugin</span><span class="p">),</span>
+<span class="linenos">8</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>7 行目の <code class="docutils literal notranslate"><span class="pre">engine</span></code> に渡した関数は、Marp Core のインスタンスを <code class="docutils literal notranslate"><span class="pre">marp</span></code> として受け取る。<code class="docutils literal notranslate"><span class="pre">marp.use()</span></code> は、Marp が内部で使っている markdown-it にプラグインを適用する。原稿と変換結果を示す。</p>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-number">リスト 11.6 </span><span class="caption-text">examples/10_engine/engine_demo.md</span><a class="headerlink" href="#id10" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span><span class="gu">marp: true</span>
+<span class="linenos"> 3</span><span class="gu">---</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="gh"># 自作プラグインを使う</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sb">`==`</span> で囲んだ語は ==蛍光ペン== のように強調される。
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span>---
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="gu">## 仕組み</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="k">-</span><span class="w"> </span><span class="sb">`marp.config.mjs`</span> の <span class="sb">`engine`</span> でプラグインを読み込む
+<span class="linenos">14</span><span class="k">-</span><span class="w"> </span>プラグインが <span class="sb">`==text==`</span> を <span class="sb">`&lt;mark&gt;`</span> 要素に変換する
+<span class="linenos">15</span><span class="k">-</span><span class="w"> </span>設定ファイルが無い環境では、`==` はそのまま表示される
+</pre></div>
+</div>
+</div>
+<figure class="align-default" id="id11">
+<a class="slide-image reference internal image-reference" href="_images/engine_demo.001.png"><img alt="「蛍光ペン」という語が黄色の背景で強調されているスライド。" class="slide-image" src="_images/engine_demo.001.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.1 </span><span class="caption-text">自作プラグインで強調した語（engine_demo.md の 1 枚目）</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>プラグインが <code class="docutils literal notranslate"><span class="pre">state.push()</span></code> で作ったトークンは、Marp Core の HTML の許可リストの対象外なので、<code class="docutils literal notranslate"><span class="pre">--html</span></code> を指定しなくても表示される。許可リストが制限するのは、原稿に直接書いた HTML だけである。</p>
+<p>なお、<code class="docutils literal notranslate"><span class="pre">engine</span></code> は marp-cli の設定項目なので、VS Code 拡張のプレビューではこのプラグインは働かず、<code class="docutils literal notranslate"><span class="pre">==</span></code> はそのまま表示される。VS Code 拡張でプラグインを使う方法は本書では扱わない。</p>
+</section>
+<section id="markdown-it">
+<h2><span class="section-number">11.6. </span>markdown-it だけでプラグインを確かめる<a class="headerlink" href="#markdown-it" title="Link to this heading"></a></h2>
+<p>プラグインを開発するときは、Marp を通さずに markdown-it だけで動作を確かめると、問題の切り分けがしやすい。そのためのスクリプトを示す。</p>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">リスト 11.7 </span><span class="caption-text">examples/10_engine/preview.mjs</span><a class="headerlink" href="#id12" title="Link to this code"></a></div>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">// Marp を通さずに、markdown-it だけでプラグインの動作を確かめるスクリプト。</span>
+<span class="linenos"> 2</span><span class="c1">// 先にこのディレクトリで npm install を実行し、markdown-it を導入しておく。</span>
+<span class="linenos"> 3</span><span class="c1">//</span>
+<span class="linenos"> 4</span><span class="c1">//   npm install</span>
+<span class="linenos"> 5</span><span class="c1">//   node preview.mjs</span>
+<span class="linenos"> 6</span><span class="k">import</span><span class="w"> </span><span class="nx">MarkdownIt</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;markdown-it&#39;</span>
+<span class="linenos"> 7</span><span class="k">import</span><span class="w"> </span><span class="nx">markPlugin</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;./plugins/mark.mjs&#39;</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="kd">const</span><span class="w"> </span><span class="nx">md</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">MarkdownIt</span><span class="p">().</span><span class="nx">use</span><span class="p">(</span><span class="nx">markPlugin</span><span class="p">)</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">md</span><span class="p">.</span><span class="nx">render</span><span class="p">(</span><span class="s1">&#39;これは ==重要== な点である。&#39;</span><span class="p">))</span>
+<span class="linenos">12</span><span class="c1">// 期待する出力: &lt;p&gt;これは &lt;mark&gt;重要&lt;/mark&gt; な点である。&lt;/p&gt;</span>
+</pre></div>
+</div>
+</div>
+<p>このスクリプトは markdown-it を <code class="docutils literal notranslate"><span class="pre">import</span></code> するので、実行する前に <code class="docutils literal notranslate"><span class="pre">examples/10_engine</span></code> ディレクトリで <code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">install</span></code> を行い、<code class="docutils literal notranslate"><span class="pre">package.json</span></code> に書いた markdown-it をプロジェクトに入れておく必要がある。このスクリプトは本書のビルドでは実行していない。</p>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">リスト 11.8 </span><span class="caption-text">examples/10_engine/package.json</span><a class="headerlink" href="#id13" title="Link to this code"></a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="p">{</span>
+<span class="linenos"> 2</span><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;marp-engine-example&quot;</span><span class="p">,</span>
+<span class="linenos"> 3</span><span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="linenos"> 4</span><span class="w">  </span><span class="nt">&quot;private&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="linenos"> 5</span><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;module&quot;</span><span class="p">,</span>
+<span class="linenos"> 6</span><span class="w">  </span><span class="nt">&quot;scripts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 7</span><span class="w">    </span><span class="nt">&quot;preview&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;node preview.mjs&quot;</span><span class="p">,</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="nt">&quot;slides&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;marp --no-stdin engine_demo.md&quot;</span>
+<span class="linenos"> 9</span><span class="w">  </span><span class="p">},</span>
+<span class="linenos">10</span><span class="w">  </span><span class="nt">&quot;devDependencies&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">11</span><span class="w">    </span><span class="nt">&quot;@marp-team/marp-cli&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;4.5.1&quot;</span><span class="p">,</span>
+<span class="linenos">12</span><span class="w">    </span><span class="nt">&quot;markdown-it&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;15.0.3&quot;</span>
+<span class="linenos">13</span><span class="w">  </span><span class="p">}</span>
+<span class="linenos">14</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">install</span> <span class="pre">-g</span> <span class="pre">markdown-it</span></code> でコンピュータ全体にインストールしても、このスクリプトからは読み込めない。Node.js の ES モジュール（<code class="docutils literal notranslate"><span class="pre">import</span></code> 文）は、スクリプトの場所から上のディレクトリの <code class="docutils literal notranslate"><span class="pre">node_modules</span></code> を探すだけで、全体にインストールしたパッケージや環境変数 <code class="docutils literal notranslate"><span class="pre">NODE_PATH</span></code> は参照しないためである。本書の環境でも、全体にインストールした markdown-it 15.0.3 は <code class="docutils literal notranslate"><span class="pre">ERR_MODULE_NOT_FOUND</span></code> で読み込めないことを確認した。</p>
+<p>また、Marp CLI 4.5.1 は markdown-it 14.3.3 を同梱しており、変換にはその版が使われる。プロジェクトに入れた markdown-it とは版が異なりうるので、プラグインは markdown-it を自分で <code class="docutils literal notranslate"><span class="pre">import</span></code> せず、<code class="docutils literal notranslate"><span class="pre">mark.mjs</span></code> のように引数で受け取ったインスタンスだけを使って書く。そうすれば、markdown-it だけで確かめる場合にも、Marp に組み込む場合にも、同じプラグインがそのまま動く。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">11.7. </span>文書と原稿を共有する<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>Markdown で書いた文書の一部をスライドにしたい場合、Marp 独自の記法はほとんどが HTML コメントなので、文書として表示しても邪魔になりにくい。<code class="docutils literal notranslate"><span class="pre">headingDivider</span></code> を使えば <code class="docutils literal notranslate"><span class="pre">---</span></code> も書かずに済む。</p>
+<p>ただし、文書とスライドでは適切な分量が違う。文書の段落をそのままスライドに載せると文字が多すぎるので、スライドには要点だけを書き、詳しい説明は発表者ノートや配布資料に回すのがよい。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch10_cli.html" class="btn btn-neutral float-left" title="10. Marp CLI を使いこなす" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch12_troubleshooting.html" class="btn btn-neutral float-right" title="12. トラブルシューティングとまとめ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

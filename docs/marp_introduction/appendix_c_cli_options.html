@@ -1,0 +1,330 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付録 C marp-cli オプション一覧 &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 D 用語集" href="glossary.html" />
+    <link rel="prev" title="付録 B ディレクティブ一覧" href="appendix_b_directives.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">付録 C marp-cli オプション一覧</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">基本のオプション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">変換のオプション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">テンプレートのオプション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">ブラウザのオプション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">メタデータのオプション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#marpmarpit">Marp・Marpit のオプション</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">付録 C marp-cli オプション一覧</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="c-marp-cli">
+<h1>付録 C marp-cli オプション一覧<a class="headerlink" href="#c-marp-cli" title="Link to this heading"></a></h1>
+<p>marp-cli 4.5.1 の主なオプションの一覧である。すべてのオプションは <code class="docutils literal notranslate"><span class="pre">marp</span> <span class="pre">--help</span></code> で確認できる。設定ファイルでは、オプション名をキャメルケースにした名前で指定する（<code class="docutils literal notranslate"><span class="pre">--theme-set</span></code> なら <code class="docutils literal notranslate"><span class="pre">themeSet</span></code>）。</p>
+<section id="id1">
+<h2>基本のオプション<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">表 6 </span><span class="caption-text">基本のオプション</span><a class="headerlink" href="#id6" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>オプション</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-v</span></code>、<code class="docutils literal notranslate"><span class="pre">--version</span></code></p></td>
+<td><p>marp-cli と Marp Core の版を表示する。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-o</span></code>、<code class="docutils literal notranslate"><span class="pre">--output</span></code></p></td>
+<td><p>出力先のファイル。<code class="docutils literal notranslate"><span class="pre">-I</span></code> と一緒に使う場合はディレクトリ。拡張子から出力形式を決める。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-I</span></code>、<code class="docutils literal notranslate"><span class="pre">--input-dir</span></code></p></td>
+<td><p>指定したディレクトリ内のすべての Markdown を変換する。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-c</span></code>、<code class="docutils literal notranslate"><span class="pre">--config-file</span></code></p></td>
+<td><p>設定ファイルを指定する。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-config-file</span></code></p></td>
+<td><p>設定ファイルを読み込まない。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-P</span></code>、<code class="docutils literal notranslate"><span class="pre">--parallel</span></code></p></td>
+<td><p>同時に変換するファイルの数（既定値 5）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-w</span></code>、<code class="docutils literal notranslate"><span class="pre">--watch</span></code></p></td>
+<td><p>監視モード。変更のたびに変換し直す。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-s</span></code>、<code class="docutils literal notranslate"><span class="pre">--server</span></code></p></td>
+<td><p>サーバモード。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-p</span></code>、<code class="docutils literal notranslate"><span class="pre">--preview</span></code></p></td>
+<td><p>プレビューウィンドウを開く。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-d</span></code>、<code class="docutils literal notranslate"><span class="pre">--debug</span></code></p></td>
+<td><p>詳しいログを表示する。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-stdin</span></code></p></td>
+<td><p>標準入力から Markdown を読まない。スクリプトから使う場合に指定する（<code class="docutils literal notranslate"><span class="pre">--help</span></code> の一覧には表示されない）。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2>変換のオプション<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 7 </span><span class="caption-text">変換のオプション</span><a class="headerlink" href="#id7" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>オプション</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--pdf</span></code></p></td>
+<td><p>PDF に変換する。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--pptx</span></code></p></td>
+<td><p>PPTX に変換する。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--pptx-editable</span></code></p></td>
+<td><p>編集可能な PPTX を作る（実験的な機能。LibreOffice が必要）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--notes</span></code></p></td>
+<td><p>発表者ノートをテキストファイルに出力する。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--image</span> <span class="pre">png</span></code>、<code class="docutils literal notranslate"><span class="pre">--image</span> <span class="pre">jpeg</span></code></p></td>
+<td><p>最初のスライドを画像にする。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--images</span> <span class="pre">png</span></code>、<code class="docutils literal notranslate"><span class="pre">--images</span> <span class="pre">jpeg</span></code></p></td>
+<td><p>すべてのスライドを画像にする。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--image-scale</span></code></p></td>
+<td><p>画像の拡大率（既定値 1、PPTX では 2）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--jpeg-quality</span></code></p></td>
+<td><p>JPEG の画質（既定値 85）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--allow-local-files</span></code></p></td>
+<td><p>PDF・PPTX・画像への変換で、ローカルのファイルの読み込みを許可する（安全ではない）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--pdf-notes</span></code></p></td>
+<td><p>発表者ノートを PDF の注釈として入れる。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--pdf-outlines</span></code></p></td>
+<td><p>PDF にしおりを付ける。<code class="docutils literal notranslate"><span class="pre">--pdf-outlines.pages</span></code> と <code class="docutils literal notranslate"><span class="pre">--pdf-outlines.headings</span></code> で、ページと見出しのどちらから作るかを選べる。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>テンプレートのオプション<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">表 8 </span><span class="caption-text">テンプレートのオプション</span><a class="headerlink" href="#id8" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>オプション</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--template</span></code></p></td>
+<td><p>HTML のテンプレート（<code class="docutils literal notranslate"><span class="pre">bespoke</span></code> または <code class="docutils literal notranslate"><span class="pre">bare</span></code>、既定は <code class="docutils literal notranslate"><span class="pre">bespoke</span></code>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--bespoke.osc</span></code></p></td>
+<td><p>オンスクリーンコントローラを表示する（既定は有効）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--bespoke.progress</span></code></p></td>
+<td><p>進捗バーを表示する（既定は無効）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--bespoke.transition</span></code></p></td>
+<td><p>ページの切り替え効果を使う（既定は有効）。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2>ブラウザのオプション<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表 9 </span><span class="caption-text">ブラウザのオプション</span><a class="headerlink" href="#id9" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>オプション</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--browser</span></code></p></td>
+<td><p>変換に使うブラウザ（<code class="docutils literal notranslate"><span class="pre">auto</span></code>、<code class="docutils literal notranslate"><span class="pre">chrome</span></code>、<code class="docutils literal notranslate"><span class="pre">edge</span></code>、<code class="docutils literal notranslate"><span class="pre">firefox</span></code>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--browser-path</span></code></p></td>
+<td><p>ブラウザの実行ファイルの場所。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--browser-protocol</span></code></p></td>
+<td><p>ブラウザとの通信方式（<code class="docutils literal notranslate"><span class="pre">cdp</span></code>、<code class="docutils literal notranslate"><span class="pre">webdriver-bidi</span></code>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--browser-timeout</span></code></p></td>
+<td><p>ブラウザの操作ごとの制限時間（秒、既定値 30、0 で無制限）。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2>メタデータのオプション<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">--title</span></code>、<code class="docutils literal notranslate"><span class="pre">--description</span></code>、<code class="docutils literal notranslate"><span class="pre">--author</span></code>、<code class="docutils literal notranslate"><span class="pre">--keywords</span></code>、<code class="docutils literal notranslate"><span class="pre">--url</span></code>、<code class="docutils literal notranslate"><span class="pre">--og-image</span></code> で、出力に埋め込むメタデータを指定する。原稿の同名のディレクティブ（<code class="docutils literal notranslate"><span class="pre">--og-image</span></code> は <code class="docutils literal notranslate"><span class="pre">image</span></code>）と同じ働きをする。</p>
+</section>
+<section id="marpmarpit">
+<h2>Marp・Marpit のオプション<a class="headerlink" href="#marpmarpit" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">表 10 </span><span class="caption-text">Marp・Marpit のオプション</span><a class="headerlink" href="#id10" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>オプション</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--engine</span></code></p></td>
+<td><p>変換に使うエンジン（Marpit を元にしたもの）をモジュール名かパスで指定する。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--html</span></code></p></td>
+<td><p>すべての HTML 要素を有効にする。<code class="docutils literal notranslate"><span class="pre">--no-html</span></code> ですべて無効にする。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--theme</span></code></p></td>
+<td><p>原稿の指定にかかわらず、指定したテーマ（名前または CSS ファイル）で変換する。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--theme-set</span></code></p></td>
+<td><p>追加のテーマ CSS のファイルまたはディレクトリ。複数の値を取るので、入力ファイルより後に書く。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="appendix_b_directives.html" class="btn btn-neutral float-left" title="付録 B ディレクティブ一覧" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="glossary.html" class="btn btn-neutral float-right" title="付録 D 用語集" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

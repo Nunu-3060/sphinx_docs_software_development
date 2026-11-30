@@ -1,0 +1,260 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Marp とは &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="3. 環境構築と最初のスライド" href="ch03_setup.html" />
+    <link rel="prev" title="1. はじめに" href="ch01_introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. Marp とは</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#markdown">2.1. Markdown でスライドを書くという考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">2.2. Marp の構成要素</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.3. 他の手段との比較</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2.4. 向いている用途と向いていない用途</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2. </span>Marp とは</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="marp">
+<h1><span class="section-number">2. </span>Marp とは<a class="headerlink" href="#marp" title="Link to this heading"></a></h1>
+<section id="markdown">
+<h2><span class="section-number">2.1. </span>Markdown でスライドを書くという考え方<a class="headerlink" href="#markdown" title="Link to this heading"></a></h2>
+<p>Marp は「Markdown Presentation Ecosystem」の略で、Markdown の原稿からスライドを作るためのツール群である。PowerPoint のようにスライド上で図形や文字を配置するのではなく、テキストファイルに内容を書き、見た目はテーマ（CSS）に任せる。</p>
+<p>この方式には次の利点がある。</p>
+<ul class="simple">
+<li><p><strong>テキストで管理できる。</strong> 原稿は普通のテキストファイルなので、好みのエディタで書け、Git で差分を確認できる。</p></li>
+<li><p><strong>内容と見た目が分かれる。</strong> 書き手は内容に集中でき、見た目はテーマを差し替えるだけで統一できる。</p></li>
+<li><p><strong>再利用しやすい。</strong> 文書やメモに書いた Markdown を、ほとんどそのままスライドにできる。</p></li>
+<li><p><strong>変換を自動化できる。</strong> コマンド 1 つで HTML・PDF・PPTX・画像を作れるので、CI に組み込める。</p></li>
+</ul>
+<p>一方で、スライド上の要素を 1 つずつ好きな位置に置くような自由な配置は苦手である。配置を細かく調整したい場合は CSS を書く必要がある。</p>
+</section>
+<section id="id1">
+<h2><span class="section-number">2.2. </span>Marp の構成要素<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Marp は 1 つのアプリケーションではなく、役割の異なる複数のソフトウェアからなる（各名前の意味は<a class="reference internal" href="glossary.html"><span class="doc">付録 D 用語集</span></a>にもまとめた）。<a class="reference internal" href="#fig-ecosystem"><span class="std std-numref">図 2.1</span></a> に関係を示す。</p>
+<figure class="align-center" id="id4">
+<span id="fig-ecosystem"></span><div class="graphviz"><object data="_images/graphviz-90b546e83489cb2d9327748f5e3fb708419910a9.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph ecosystem {
+    rankdir=BT;
+    node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#ebf4ff&quot;, color=&quot;#2b6cb0&quot;, fontsize=12];
+    edge [color=&quot;#2b6cb0&quot;, arrowhead=none];
+
+    mdit [label=&quot;markdown-it\n（Markdown パーサ）&quot;, fillcolor=&quot;#f7fafc&quot;];
+    marpit [label=&quot;Marpit\n（スライド化のフレームワーク）&quot;];
+    core [label=&quot;Marp Core\n（テーマと拡張機能）&quot;];
+    cli [label=&quot;Marp CLI\n（変換ツール）&quot;];
+    vscode [label=&quot;Marp for VS Code\n（エディタ拡張）&quot;];
+
+    mdit -&gt; marpit;
+    marpit -&gt; core;
+    core -&gt; cli;
+    core -&gt; vscode;
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 2.1 </span><span class="caption-text">Marp を構成するソフトウェアの関係</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>下の層の機能は、上の層からも使える。たとえば Marpit が定めたディレクティブの文法は、Marp CLI でも Marp for VS Code でも同じように使える。</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">表 2.1 </span><span class="caption-text">Marp の構成要素</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 78.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>役割</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Marpit</p></td>
+<td><p>Markdown をスライドに変換するためのフレームワーク。スライドの区切り、ディレクティブ、画像の拡張記法、テーマ CSS の仕組みを提供する。テーマそのものは持たない。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Marp Core</p></td>
+<td><p>Marpit に、組み込みテーマ（<code class="docutils literal notranslate"><span class="pre">default</span></code>・<code class="docutils literal notranslate"><span class="pre">gaia</span></code>・<code class="docutils literal notranslate"><span class="pre">uncover</span></code>）、数式、絵文字、見出しの自動拡大、コードブロックの自動縮小、<code class="docutils literal notranslate"><span class="pre">size</span></code> ディレクティブ、安全な HTML の許可リストなどを加えたもの。</p></td>
+</tr>
+<tr class="row-even"><td><p>Marp CLI</p></td>
+<td><p>Marp Core を使って、Markdown を HTML・PDF・PPTX・画像に変換するコマンドラインツール。PDF などへの変換にはブラウザを使う。監視モード、サーバモード、設定ファイルにも対応する。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Marp for VS Code</p></td>
+<td><p>Visual Studio Code の拡張機能。Markdown のプレビューにスライドを表示し、PDF などへの書き出しもできる。</p></td>
+</tr>
+</tbody>
+</table>
+<p>機能について調べるときは、それがどの層のものかを意識するとよい。たとえば「ディレクティブの書き方」は Marpit の文書に、「数式の設定」は Marp Core の文書に、「PDF のオプション」は Marp CLI の文書に書かれている。本書でも、機能ごとにどの層が提供しているかを示す。</p>
+</section>
+<section id="id2">
+<h2><span class="section-number">2.3. </span>他の手段との比較<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>スライドを作る手段は Marp 以外にも多い。代表的なものと比べると、Marp の位置付けが分かる。</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">表 2.2 </span><span class="caption-text">スライドを作る主な手段</span><a class="headerlink" href="#id6" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 25.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>手段</p></th>
+<th class="head"><p>原稿の形式</p></th>
+<th class="head"><p>特徴</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PowerPoint、Google スライド</p></td>
+<td><p>専用の形式（GUI で編集）</p></td>
+<td><p>図形の配置やアニメーションを自由に作れる。共同編集にも強い。一方、差分の管理や自動生成は難しい。</p></td>
+</tr>
+<tr class="row-odd"><td><p>reveal.js</p></td>
+<td><p>HTML（Markdown も使える）</p></td>
+<td><p>ブラウザで動くスライドのフレームワーク。段階的な表示やアニメーションが豊富で、JavaScript で拡張できる。</p></td>
+</tr>
+<tr class="row-even"><td><p>Slidev</p></td>
+<td><p>Markdown と Vue のコンポーネント</p></td>
+<td><p>開発者向けのスライドツール。Vue のコンポーネントを埋め込め、動きのある表現が得意。実行には Node.js の開発サーバを使う。</p></td>
+</tr>
+<tr class="row-odd"><td><p>LaTeX Beamer</p></td>
+<td><p>LaTeX</p></td>
+<td><p>数式の組版に優れ、論文と同じ環境で書ける。出力は主に PDF で、学習の負担は大きい。</p></td>
+</tr>
+<tr class="row-even"><td><p>Marp</p></td>
+<td><p>Markdown（ディレクティブとテーマ CSS）</p></td>
+<td><p>普通の Markdown にほぼそのまま書け、覚えることが少ない。静的な HTML・PDF・PPTX・画像を出力する。</p></td>
+</tr>
+</tbody>
+</table>
+<p>Marp の強みは「普通の Markdown として読める原稿から、手間をかけずに整ったスライドを作れる」ことにある。原稿の中に Marp 独自の記法はわずかしか現れず、その多くは HTML コメントなので、GitHub などで Markdown として表示しても崩れにくい。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">2.4. </span>向いている用途と向いていない用途<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>Marp が向いているのは次のような用途である。</p>
+<ul class="simple">
+<li><p>技術的な発表、勉強会、社内の報告など、文字とコードと図が中心のスライド</p></li>
+<li><p>同じひな形で何度も作るスライド（定例の報告、講義資料など）</p></li>
+<li><p>Git で管理し、レビューや CI による変換を行いたいスライド</p></li>
+<li><p>文書から抜き出して作るスライド</p></li>
+</ul>
+<p>一方、次のような用途には向いていない。</p>
+<ul class="simple">
+<li><p>要素を 1 つずつ登場させるアニメーションを多用するスライド</p></li>
+<li><p>図形を自由に配置して作り込む、デザイン重視のスライド</p></li>
+<li><p>Markdown に慣れていない人と共同で編集するスライド</p></li>
+</ul>
+<p>Marp の PPTX 出力は各スライドを画像として貼り付けたものなので、受け取った人に PowerPoint で編集してもらう前提の資料にも向かない（<a class="reference internal" href="ch10_cli.html"><span class="doc">Marp CLI を使いこなす</span></a>）。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch01_introduction.html" class="btn btn-neutral float-left" title="1. はじめに" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch03_setup.html" class="btn btn-neutral float-right" title="3. 環境構築と最初のスライド" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

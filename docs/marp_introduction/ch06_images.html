@@ -1,0 +1,434 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. 画像と背景 &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="7. テーマとスタイル" href="ch07_style.html" />
+    <link rel="prev" title="5. ディレクティブ" href="ch05_directives.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. 画像と背景</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">6.1. 画像の大きさ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#css">6.2. CSS フィルタ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">6.3. 背景画像</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">6.4. 複数の背景画像</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">6.5. 分割背景</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">6.6. 背景色と文字色</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">6.7. 画像のパス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">6. </span>画像と背景</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">6. </span>画像と背景<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>Marp は Markdown の画像の記法 <code class="docutils literal notranslate"><span class="pre">![代替テキスト](パス)</span></code> を拡張し、代替テキストの位置にキーワードを書くことで、大きさ・フィルタ・背景を指定できるようにしている。この拡張は Marpit が提供する。本章のサンプル <code class="docutils literal notranslate"><span class="pre">images.md</span></code> の全体を示す。</p>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">リスト 6.1 </span><span class="caption-text">examples/04_images/images.md</span><a class="headerlink" href="#id8" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span><span class="gu">marp: true</span>
+<span class="linenos"> 3</span><span class="gu">---</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="gh"># 画像と背景</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span>![<span class="nt">w:200</span>](<span class="na">img/logo.png</span>)
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span>---
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="gu">## 大きさを指定する</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span>![<span class="nt">width:150px</span>](<span class="na">img/logo.png</span>) ![<span class="nt">w:100</span>](<span class="na">img/logo.png</span>) ![<span class="nt">h:60</span>](<span class="na">img/logo.png</span>)
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="sb">`width`</span>（<span class="sb">`w`</span>）と <span class="sb">`height`</span>（<span class="sb">`h`</span>）で大きさを変える。
+<span class="linenos">16</span>
+<span class="linenos">17</span>---
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="gu">## CSS フィルタ</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>![<span class="nt">w:150 grayscale</span>](<span class="na">img/logo.png</span>) ![<span class="nt">w:150 sepia</span>](<span class="na">img/logo.png</span>) ![<span class="nt">w:150 blur:4px</span>](<span class="na">img/logo.png</span>) ![<span class="nt">w:150 hue-rotate:180deg</span>](<span class="na">img/logo.png</span>)
+<span class="linenos">22</span>
+<span class="linenos">23</span><span class="sb">`grayscale`</span>・<span class="sb">`sepia`</span>・<span class="sb">`blur`</span>・<span class="sb">`hue-rotate`</span> などを並べて書く。
+<span class="linenos">24</span>
+<span class="linenos">25</span>---
+<span class="linenos">26</span>
+<span class="linenos">27</span>![<span class="nt">bg</span>](<span class="na">img/landscape.png</span>)
+<span class="linenos">28</span>
+<span class="linenos">29</span><span class="gh"># 背景画像</span>
+<span class="linenos">30</span>
+<span class="linenos">31</span><span class="sb">`bg`</span> を付けると背景になる
+<span class="linenos">32</span>
+<span class="linenos">33</span>---
+<span class="linenos">34</span>
+<span class="linenos">35</span>![<span class="nt">bg contain</span>](<span class="na">img/landscape.png</span>)
+<span class="linenos">36</span>
+<span class="linenos">37</span>---
+<span class="linenos">38</span>
+<span class="linenos">39</span>![<span class="nt">bg opacity:.4</span>](<span class="na">img/landscape.png</span>)
+<span class="linenos">40</span>
+<span class="linenos">41</span><span class="gu">## 背景にもフィルタを使える</span>
+<span class="linenos">42</span>
+<span class="linenos">43</span><span class="sb">`opacity`</span> で薄くすると文字が読みやすくなる。
+<span class="linenos">44</span>
+<span class="linenos">45</span>---
+<span class="linenos">46</span>
+<span class="linenos">47</span>![<span class="nt">bg</span>](<span class="na">img/landscape.png</span>)
+<span class="linenos">48</span>![<span class="nt">bg</span>](<span class="na">img/pattern.png</span>)
+<span class="linenos">49</span>
+<span class="linenos">50</span>---
+<span class="linenos">51</span>
+<span class="linenos">52</span>![<span class="nt">bg vertical</span>](<span class="na">img/landscape.png</span>)
+<span class="linenos">53</span>![<span class="nt">bg</span>](<span class="na">img/pattern.png</span>)
+<span class="linenos">54</span>
+<span class="linenos">55</span>---
+<span class="linenos">56</span>
+<span class="linenos">57</span>![<span class="nt">bg left</span>](<span class="na">img/pattern.png</span>)
+<span class="linenos">58</span>
+<span class="linenos">59</span><span class="gu">## 分割背景</span>
+<span class="linenos">60</span>
+<span class="linenos">61</span><span class="sb">`bg left`</span> で左半分を背景に使い、本文は右側に寄る。
+<span class="linenos">62</span>
+<span class="linenos">63</span>---
+<span class="linenos">64</span>
+<span class="linenos">65</span>![<span class="nt">bg right:35%</span>](<span class="na">img/landscape.png</span>)
+<span class="linenos">66</span>
+<span class="linenos">67</span><span class="gu">## 幅を指定する</span>
+<span class="linenos">68</span>
+<span class="linenos">69</span><span class="sb">`bg right:35%`</span> で右側 35% を背景にする。
+<span class="linenos">70</span>
+<span class="linenos">71</span><span class="k">-</span><span class="w"> </span>本文の領域は残りの 65% になる
+<span class="linenos">72</span><span class="k">-</span><span class="w"> </span>画像と説明を並べる構成に向く
+<span class="linenos">73</span>
+<span class="linenos">74</span>---
+<span class="linenos">75</span>
+<span class="linenos">76</span>![<span class="nt">bg right:40% 60%</span>](<span class="na">img/logo.png</span>)
+<span class="linenos">77</span>
+<span class="linenos">78</span><span class="gu">## 大きさを割合で指定する</span>
+<span class="linenos">79</span>
+<span class="linenos">80</span><span class="sb">`bg right:40% 60%`</span> は、右側 40% の領域に、その 60% の大きさで画像を置く。
+</pre></div>
+</div>
+</div>
+<p>変換結果は <a class="reference external" href="examples/04_images/images.html">HTML</a> と <a class="reference external" href="examples/04_images/images.pdf">PDF</a> で確認できる。</p>
+<section id="id2">
+<h2><span class="section-number">6.1. </span>画像の大きさ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">width</span></code> と <code class="docutils literal notranslate"><span class="pre">height</span></code> で画像の大きさを指定する。それぞれ <code class="docutils literal notranslate"><span class="pre">w</span></code> と <code class="docutils literal notranslate"><span class="pre">h</span></code> に省略できる。値に単位を付けない場合はピクセルとして扱われ、<code class="docutils literal notranslate"><span class="pre">150px</span></code> や <code class="docutils literal notranslate"><span class="pre">5em</span></code> のように CSS の単位も書ける。片方だけを指定すると、縦横比を保って拡大・縮小される（<a class="reference internal" href="#fig-images-size"><span class="std std-numref">図 6.1</span></a>）。</p>
+<figure class="align-default" id="id9">
+<span id="fig-images-size"></span><a class="slide-image reference internal image-reference" href="_images/images.002.png"><img alt="同じロゴ画像が、大・中・小の 3 つの大きさで並んでいる。" class="slide-image" src="_images/images.002.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6.1 </span><span class="caption-text">大きさの指定（13 行目）</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>キーワードは空白で区切って並べる。代替テキストとして説明を書きたい場合は、キーワード以外の語を入れればよい。たとえば <code class="docutils literal notranslate"><span class="pre">![会社のロゴ</span> <span class="pre">w:200](logo.png)</span></code> では <code class="docutils literal notranslate"><span class="pre">w:200</span></code> だけが大きさの指定として取り除かれる。</p>
+</section>
+<section id="css">
+<h2><span class="section-number">6.2. </span>CSS フィルタ<a class="headerlink" href="#css" title="Link to this heading"></a></h2>
+<p>CSS の <code class="docutils literal notranslate"><span class="pre">filter</span></code> に相当するキーワードで、画像の色や見え方を変えられる（<a class="reference internal" href="#fig-images-filter"><span class="std std-numref">図 6.2</span></a>）。値を省略すると既定値が使われる。</p>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">表 6.1 </span><span class="caption-text">画像に使えるフィルタ</span><a class="headerlink" href="#id10" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 25.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>キーワード</p></th>
+<th class="head"><p>既定値</p></th>
+<th class="head"><p>効果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blur</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10px</span></code></p></td>
+<td><p>ぼかす</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">brightness</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.5</span></code></p></td>
+<td><p>明るさを変える</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contrast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>コントラストを変える</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">drop-shadow</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">5px</span> <span class="pre">10px</span> <span class="pre">rgba(0,0,0,.4)</span></code></p></td>
+<td><p>影を付ける</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grayscale</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>白黒にする</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hue-rotate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">180deg</span></code></p></td>
+<td><p>色相を回転する</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">invert</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>色を反転する</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">opacity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.5</span></code></p></td>
+<td><p>透明にする</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">saturate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>彩度を変える</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sepia</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>セピア調にする</p></td>
+</tr>
+</tbody>
+</table>
+<p>値を指定するときは <code class="docutils literal notranslate"><span class="pre">blur:4px</span></code> のようにコロンでつなぐ。<code class="docutils literal notranslate"><span class="pre">drop-shadow</span></code> の値は <code class="docutils literal notranslate"><span class="pre">drop-shadow:0,5px,10px,rgba(0,0,0,.4)</span></code> のようにコンマで区切る。</p>
+<figure class="align-default" id="id11">
+<span id="fig-images-filter"></span><a class="slide-image reference internal image-reference" href="_images/images.003.png"><img alt="ロゴ画像に白黒、セピア、ぼかし、色相の回転を適用した 4 つの画像が並んでいる。" class="slide-image" src="_images/images.003.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6.2 </span><span class="caption-text">フィルタの適用（21 行目）</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id3">
+<h2><span class="section-number">6.3. </span>背景画像<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>キーワード <code class="docutils literal notranslate"><span class="pre">bg</span></code> を書くと、画像がスライドの背景になる（<a class="reference internal" href="#fig-images-bg"><span class="std std-numref">図 6.3</span></a>）。背景画像の記法は、スライドの中のどこに書いてもよい。</p>
+<figure class="align-default" id="id12">
+<span id="fig-images-bg"></span><a class="slide-image reference internal image-reference" href="_images/images.004.png"><img alt="風景の画像を背景にしたスライド。左上に見出しが表示されている。" class="slide-image" src="_images/images.004.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6.3 </span><span class="caption-text">背景画像（27 行目）</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>背景画像の大きさは、次のキーワードで指定する。</p>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">表 6.2 </span><span class="caption-text">背景画像の大きさのキーワード</span><a class="headerlink" href="#id13" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>キーワード</p></th>
+<th class="head"><p>効果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cover</span></code></p></td>
+<td><p>スライド全体を覆うように拡大・縮小する。はみ出した部分は切り取られる（既定）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contain</span></code>、<code class="docutils literal notranslate"><span class="pre">fit</span></code></p></td>
+<td><p>画像全体がスライドに収まるように拡大・縮小する（<code class="docutils literal notranslate"><span class="pre">fit</span></code> は <code class="docutils literal notranslate"><span class="pre">contain</span></code> の別名）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p>画像の元の大きさで表示する。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">50%</span></code> など</p></td>
+<td><p>スライドの大きさに対する割合で表示する。</p></td>
+</tr>
+</tbody>
+</table>
+<p>背景画像にもフィルタを使える。文字を重ねる場合は、<code class="docutils literal notranslate"><span class="pre">opacity</span></code> で薄くすると読みやすくなる（<a class="reference internal" href="#fig-images-opacity"><span class="std std-numref">図 6.4</span></a>）。</p>
+<figure class="align-default" id="id14">
+<span id="fig-images-opacity"></span><a class="slide-image reference internal image-reference" href="_images/images.006.png"><img alt="半透明にした風景の画像の上に、見出しと本文が重なっている。" class="slide-image" src="_images/images.006.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6.4 </span><span class="caption-text">背景を薄くして文字を重ねる（39 行目）</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><span class="section-number">6.4. </span>複数の背景画像<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">bg</span></code> の画像を複数書くと、横に並べて表示される（<a class="reference internal" href="#fig-images-multi"><span class="std std-numref">図 6.5</span></a>）。最初の画像に <code class="docutils literal notranslate"><span class="pre">vertical</span></code> を付けると、縦に並ぶ（<a class="reference internal" href="#fig-images-vertical"><span class="std std-numref">図 6.6</span></a>）。</p>
+<figure class="align-default" id="id15">
+<span id="fig-images-multi"></span><a class="slide-image reference internal image-reference" href="_images/images.007.png"><img alt="風景の画像と模様の画像が左右に並んでいる。" class="slide-image" src="_images/images.007.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6.5 </span><span class="caption-text">複数の背景を横に並べる（47〜48 行目）</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id16">
+<span id="fig-images-vertical"></span><a class="slide-image reference internal image-reference" href="_images/images.008.png"><img alt="風景の画像と模様の画像が上下に並んでいる。" class="slide-image" src="_images/images.008.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6.6 </span><span class="caption-text">縦に並べる（52〜53 行目）</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id5">
+<h2><span class="section-number">6.5. </span>分割背景<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">bg</span> <span class="pre">left</span></code> または <code class="docutils literal notranslate"><span class="pre">bg</span> <span class="pre">right</span></code> と書くと、スライドの左半分または右半分が背景画像の領域になり、本文は残りの領域に配置される（<a class="reference internal" href="#fig-images-split"><span class="std std-numref">図 6.7</span></a>）。写真と説明を並べるスライドを簡単に作れる。</p>
+<figure class="align-default" id="id17">
+<span id="fig-images-split"></span><a class="slide-image reference internal image-reference" href="_images/images.009.png"><img alt="スライドの左半分に模様の画像、右半分に見出しと本文がある。" class="slide-image" src="_images/images.009.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6.7 </span><span class="caption-text">分割背景（57 行目）</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">bg</span> <span class="pre">right:35%</span></code> のように割合を付けると、背景画像の領域の幅を変えられる（<a class="reference internal" href="#fig-images-split-width"><span class="std std-numref">図 6.8</span></a>）。さらに大きさのキーワードを組み合わせると、領域の中での画像の大きさも指定できる（<a class="reference internal" href="#fig-images-split-size"><span class="std std-numref">図 6.9</span></a>）。</p>
+<figure class="align-default" id="id18">
+<span id="fig-images-split-width"></span><a class="slide-image reference internal image-reference" href="_images/images.010.png"><img alt="スライドの右側 35% に風景の画像があり、左側に見出しと箇条書きがある。" class="slide-image" src="_images/images.010.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6.8 </span><span class="caption-text">背景の領域の幅を指定する（65 行目）</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id19">
+<span id="fig-images-split-size"></span><a class="slide-image reference internal image-reference" href="_images/images.011.png"><img alt="スライドの右側 40% の領域の中央に、ロゴ画像が小さめに表示されている。" class="slide-image" src="_images/images.011.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6.9 </span><span class="caption-text">領域の幅と画像の大きさを指定する（76 行目）</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>背景のフィルタ、複数の背景、分割背景は、Marp Core が既定で有効にしている<a class="reference internal" href="glossary.html#term-SVG"><span class="xref std std-term">インライン SVG</span></a> の仕組みを使って実現されている。Marpit を既定の設定（<code class="docutils literal notranslate"><span class="pre">inlineSVG</span></code> が無効）で使う場合や、インライン SVG を無効にした場合は、これらは使えない。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">6.6. </span>背景色と文字色<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>背景を色で塗る場合は、<a class="reference internal" href="ch05_directives.html"><span class="doc">ディレクティブ</span></a>の <code class="docutils literal notranslate"><span class="pre">backgroundColor</span></code> を使う。グラデーションにしたい場合は、<code class="docutils literal notranslate"><span class="pre">backgroundImage</span></code> に CSS のグラデーションを書く。</p>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">リスト 6.2 </span><span class="caption-text">背景色とグラデーション</span><a class="headerlink" href="#id20" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>&lt;!-- _backgroundColor: &#39;#1a365d&#39; --&gt;
+<span class="linenos"> 2</span>&lt;!-- _color: white --&gt;
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="gu">## 暗い背景のスライド</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span>---
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span>&lt;!-- _backgroundImage: &#39;linear-gradient(to bottom, <span class="ni">#ebf8ff</span>, <span class="ni">#ffffff</span>)&#39; --&gt;
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="gu">## グラデーションの背景</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">#</span></code> で始まる値は YAML ではコメントとみなされるので、引用符で囲む。</p>
+<p>古い解説記事には、<code class="docutils literal notranslate"><span class="pre">![bg](red)</span></code> のように画像の記法で背景色を指定する例があるが、本書で確認した版（Marpit 3.2.3）ではこの記法は解釈されず、<code class="docutils literal notranslate"><span class="pre">red</span></code> という名前の画像を読み込もうとする。色の指定にはディレクティブを使う。</p>
+</section>
+<section id="id7">
+<h2><span class="section-number">6.7. </span>画像のパス<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>画像のパスは、URL か、Markdown ファイルからの相対パスで書く。HTML に変換した場合は、HTML ファイルから同じ相対パスで画像を参照するので、HTML を別の場所に出力するときは画像も一緒に配置する必要がある。</p>
+<p>PDF・PPTX・画像に変換する場合、marp-cli は安全のため、既定ではローカルのファイルを読み込まない。ローカルの画像を使った原稿を <code class="docutils literal notranslate"><span class="pre">--pdf</span></code> で変換すると、次の警告が出て画像が表示されない。</p>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">リスト 6.3 </span><span class="caption-text">ローカルの画像を使ったときの警告</span><a class="headerlink" href="#id21" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>[  WARN ] Marp CLI has detected accessing to local files. They are blocked by
+<span class="linenos">2</span>          security reason. Instead we recommend using assets uploaded to online.
+<span class="linenos">3</span>          (Or you can use --allow-local-files option if you understand the
+<span class="linenos">4</span>          security risk)
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--allow-local-files</span></code> を付けるとローカルの画像を読み込めるようになる。これは、変換に使うブラウザが原稿から任意のローカルファイルを読めるようにすることを意味するので、自分で書いた原稿にだけ使う。この場合も「Insecure local file accessing is enabled」という警告が表示される。</p>
+<p>本書のサンプルの変換では、警告を出さないために、画像を<a class="reference internal" href="glossary.html#term-URI"><span class="xref std std-term">データ URI</span></a>（<code class="docutils literal notranslate"><span class="pre">data:image/png;base64,...</span></code>）として原稿に埋め込んだ一時ファイルを作り、それを変換している。データ URI は PNG・JPEG・GIF・WebP のものだけが画像として扱われ、SVG のデータ URI は使えない点に注意する。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch05_directives.html" class="btn btn-neutral float-left" title="5. ディレクティブ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch07_style.html" class="btn btn-neutral float-right" title="7. テーマとスタイル" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

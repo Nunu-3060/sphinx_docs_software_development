@@ -1,0 +1,416 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. テーマとスタイル &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="8. 独自テーマの作成" href="ch08_custom_theme.html" />
+    <link rel="prev" title="6. 画像と背景" href="ch06_images.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. テーマとスタイル</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">7.1. 組み込みテーマ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#css">7.2. 原稿の中で CSS を追加する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dom">7.3. スライドの DOM 構造</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">7.4. 段組み</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">7.5. フォントの指定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">7. </span>テーマとスタイル</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">7. </span>テーマとスタイル<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>Marp のスライドの見た目は、テーマと呼ばれる CSS で決まる。この章では、Marp Core の組み込みテーマの使い方と、原稿の中で CSS を追加して見た目を調整する方法を説明する。</p>
+<section id="id2">
+<h2><span class="section-number">7.1. </span>組み込みテーマ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>Marp Core には <code class="docutils literal notranslate"><span class="pre">default</span></code>・<code class="docutils literal notranslate"><span class="pre">gaia</span></code>・<code class="docutils literal notranslate"><span class="pre">uncover</span></code> の 3 つのテーマが組み込まれている。<code class="docutils literal notranslate"><span class="pre">theme</span></code> ディレクティブで選び、省略した場合は <code class="docutils literal notranslate"><span class="pre">default</span></code> になる。</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">表 7.1 </span><span class="caption-text">組み込みテーマ</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 52.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>テーマ</p></th>
+<th class="head"><p>特徴</p></th>
+<th class="head"><p>用意されているクラス</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">default</span></code></p></td>
+<td><p>GitHub の Markdown の表示に近い、白地の簡素なテーマ。本文は左揃えで、スライドの上下中央に配置される。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invert</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gaia</span></code></p></td>
+<td><p>クリーム色の背景に濃い青灰色の文字を使う、落ち着いた配色のテーマ。本文は上に寄せて配置される。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invert</span></code>、<code class="docutils literal notranslate"><span class="pre">lead</span></code>、<code class="docutils literal notranslate"><span class="pre">gaia</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uncover</span></code></p></td>
+<td><p>見出しも本文も中央に揃える、余白の多いテーマ。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invert</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>クラスは <code class="docutils literal notranslate"><span class="pre">class</span></code> ディレクティブで指定する。<code class="docutils literal notranslate"><span class="pre">invert</span></code> は 3 つのテーマすべてにあり、配色を明暗反転する。<code class="docutils literal notranslate"><span class="pre">gaia</span></code> テーマの <code class="docutils literal notranslate"><span class="pre">lead</span></code> は内容を上下左右の中央に寄せるクラスで、表紙や章扉に向く。<code class="docutils literal notranslate"><span class="pre">gaia</span></code> クラスは別の配色（青い背景）に切り替える。</p>
+<p><code class="docutils literal notranslate"><span class="pre">gaia</span></code> テーマのサンプルを示す。</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">リスト 7.1 </span><span class="caption-text">examples/05_style/builtin_gaia.md</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span>marp: true
+<span class="linenos"> 3</span>theme: gaia
+<span class="linenos"> 4</span><span class="gu">paginate: true</span>
+<span class="linenos"> 5</span><span class="gu">---</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span>&lt;!-- _class: lead --&gt;
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="gh"># gaia テーマ</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sb">`lead`</span> クラスで中央に寄せる
+<span class="linenos">12</span>
+<span class="linenos">13</span>---
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="gu">## 本文のスライド</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span><span class="k">-</span><span class="w"> </span>gaia は落ち着いた配色のテーマ
+<span class="linenos">18</span><span class="k">-</span><span class="w"> </span><span class="sb">`lead`</span> クラスは gaia にだけある
+<span class="linenos">19</span>
+<span class="linenos">20</span>---
+<span class="linenos">21</span>
+<span class="linenos">22</span>&lt;!-- _class: invert --&gt;
+<span class="linenos">23</span>
+<span class="linenos">24</span><span class="gu">## invert クラス</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span>配色を反転する。組み込みの 3 つのテーマすべてで使える。
+<span class="linenos">27</span>
+<span class="linenos">28</span>---
+<span class="linenos">29</span>
+<span class="linenos">30</span>&lt;!-- _class: gaia --&gt;
+<span class="linenos">31</span>
+<span class="linenos">32</span><span class="gu">## gaia クラス</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span>gaia テーマの別の配色に切り替える。
+</pre></div>
+</div>
+</div>
+<figure class="align-default" id="id7">
+<a class="slide-image reference internal image-reference" href="_images/builtin_gaia.001.png"><img alt="クリーム色の背景の中央に「gaia テーマ」という見出しがある表紙。" class="slide-image" src="_images/builtin_gaia.001.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.1 </span><span class="caption-text">gaia テーマの lead クラス（1 枚目）</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id8">
+<a class="slide-image reference internal image-reference" href="_images/builtin_gaia.002.png"><img alt="クリーム色の背景に、見出しと箇条書きが上に寄せて配置されている。" class="slide-image" src="_images/builtin_gaia.002.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.2 </span><span class="caption-text">gaia テーマの本文のスライド（2 枚目）</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id9">
+<a class="slide-image reference internal image-reference" href="_images/builtin_gaia.004.png"><img alt="青い背景に白い文字のスライド。" class="slide-image" src="_images/builtin_gaia.004.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.3 </span><span class="caption-text">gaia クラス（4 枚目）</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">uncover</span></code> テーマの例は <a class="reference external" href="examples/05_style/builtin_uncover.html">uncover の HTML</a> で確認できる（<a class="reference internal" href="#fig-uncover"><span class="std std-numref">図 7.4</span></a>）。</p>
+<figure class="align-default" id="id10">
+<span id="fig-uncover"></span><a class="slide-image reference internal image-reference" href="_images/builtin_uncover.002.png"><img alt="見出しと箇条書きが中央に揃えて配置されたスライド。" class="slide-image" src="_images/builtin_uncover.002.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.4 </span><span class="caption-text">uncover テーマの本文のスライド</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>組み込みテーマには、それぞれ <code class="docutils literal notranslate"><span class="pre">16:9</span></code> と <code class="docutils literal notranslate"><span class="pre">4:3</span></code> の大きさが定義されている（<a class="reference internal" href="ch05_directives.html"><span class="doc">ディレクティブ</span></a>の <code class="docutils literal notranslate"><span class="pre">size</span></code>）。</p>
+</section>
+<section id="css">
+<h2><span class="section-number">7.2. </span>原稿の中で CSS を追加する<a class="headerlink" href="#css" title="Link to this heading"></a></h2>
+<p>テーマの一部だけを変えたい場合は、原稿の中に CSS を書く。方法は 3 つある。</p>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表 7.2 </span><span class="caption-text">原稿の中で CSS を書く方法</span><a class="headerlink" href="#id11" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>適用範囲</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">style</span></code> ディレクティブ</p></td>
+<td><p>スライド全体。フロントマターに書くことが多い。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> 要素</p></td>
+<td><p>スライド全体（どのスライドに書いても、すべてのスライドに効く）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;style</span> <span class="pre">scoped&gt;</span></code> 要素</p></td>
+<td><p>書いたスライドだけ。</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> 要素は、<a class="reference internal" href="ch04_basics.html"><span class="doc">基本の書き方</span></a>で述べた HTML の許可リストとは別の仕組みで処理されるので、<code class="docutils literal notranslate"><span class="pre">--html</span></code> を指定しなくても使える。</p>
+<p>サンプル <code class="docutils literal notranslate"><span class="pre">style.md</span></code> で 3 つの方法を確かめる。</p>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">リスト 7.2 </span><span class="caption-text">examples/05_style/style.md</span><a class="headerlink" href="#id12" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span>marp: true
+<span class="linenos"> 3</span>theme: default
+<span class="linenos"> 4</span>paginate: true
+<span class="linenos"> 5</span>style: |
+<span class="linenos"> 6</span>  section {
+<span class="linenos"> 7</span>    font-family: &#39;Yu Gothic UI&#39;, &#39;Meiryo&#39;, sans-serif;
+<span class="linenos"> 8</span>  }
+<span class="linenos"> 9</span>  section::after {
+<span class="linenos">10</span>    content: attr(data-marpit-pagination) &#39; / &#39; attr(data-marpit-pagination-total);
+<span class="linenos">11</span><span class="gu">  }</span>
+<span class="linenos">12</span><span class="gu">---</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="gh"># スタイルを調整する</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="sb">`style`</span> ディレクティブと <span class="sb">`&lt;style&gt;`</span> 要素
+<span class="linenos">17</span>
+<span class="linenos">18</span>---
+<span class="linenos">19</span>
+<span class="linenos">20</span>&lt;style&gt;
+<span class="linenos">21</span>h2 {
+<span class="linenos">22</span>  color: <span class="ni">#2b6cb0</span>;
+<span class="linenos">23</span>  border-bottom: 4px solid <span class="ni">#2b6cb0</span>;
+<span class="linenos">24</span>}
+<span class="linenos">25</span>&lt;/style&gt;
+<span class="linenos">26</span>
+<span class="linenos">27</span><span class="gu">## `&lt;style&gt;` はスライド全体に効く</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span>この見出しの色は、すべてのスライドの見出し 2 に適用される。
+<span class="linenos">30</span>
+<span class="linenos">31</span>---
+<span class="linenos">32</span>
+<span class="linenos">33</span>&lt;style scoped&gt;
+<span class="linenos">34</span>h2 {
+<span class="linenos">35</span>  color: <span class="ni">#c05621</span>;
+<span class="linenos">36</span>  border-bottom: none;
+<span class="linenos">37</span>}
+<span class="linenos">38</span>section {
+<span class="linenos">39</span>  background: <span class="ni">#fffaf0</span>;
+<span class="linenos">40</span>}
+<span class="linenos">41</span>&lt;/style&gt;
+<span class="linenos">42</span>
+<span class="linenos">43</span><span class="gu">## `&lt;style scoped&gt;` はこのスライドだけ</span>
+<span class="linenos">44</span>
+<span class="linenos">45</span>背景と見出しの色を、このスライドだけ変える。
+<span class="linenos">46</span>
+<span class="linenos">47</span>---
+<span class="linenos">48</span>
+<span class="linenos">49</span><span class="gu">## 次のスライドでは元に戻る</span>
+<span class="linenos">50</span>
+<span class="linenos">51</span><span class="sb">`scoped`</span> の指定は前のスライドに閉じている。
+<span class="linenos">52</span>
+<span class="linenos">53</span>---
+<span class="linenos">54</span>
+<span class="linenos">55</span>&lt;style scoped&gt;
+<span class="linenos">56</span>.columns {
+<span class="linenos">57</span>  display: grid;
+<span class="linenos">58</span>  grid-template-columns: 1fr 1fr;
+<span class="linenos">59</span>  gap: 1em;
+<span class="linenos">60</span>}
+<span class="linenos">61</span>&lt;/style&gt;
+<span class="linenos">62</span>
+<span class="linenos">63</span><span class="gu">## 2 段組み</span>
+<span class="linenos">64</span>
+<span class="linenos">65</span>&lt;div class=&quot;columns&quot;&gt;
+<span class="linenos">66</span>&lt;div&gt;
+<span class="linenos">67</span>
+<span class="linenos">68</span><span class="gu">### 左の段</span>
+<span class="linenos">69</span>
+<span class="linenos">70</span><span class="k">-</span><span class="w"> </span>Markdown をそのまま書ける
+<span class="linenos">71</span><span class="k">-</span><span class="w"> </span>段の中でもリストが使える
+<span class="linenos">72</span>
+<span class="linenos">73</span>&lt;/div&gt;
+<span class="linenos">74</span>&lt;div&gt;
+<span class="linenos">75</span>
+<span class="linenos">76</span><span class="gu">### 右の段</span>
+<span class="linenos">77</span>
+<span class="linenos">78</span><span class="sb">`div`</span> の前後に空行を入れると、中身が Markdown として解釈される。
+<span class="linenos">79</span>
+<span class="linenos">80</span>&lt;/div&gt;
+<span class="linenos">81</span>&lt;/div&gt;
+</pre></div>
+</div>
+</div>
+<div class="slide-frame"><iframe src="examples/05_style/style.html" title="style.md を HTML に変換したスライド" loading="lazy"></iframe></div><p><a class="reference external" href="examples/05_style/style.html">HTML</a> と <a class="reference external" href="examples/05_style/style.pdf">PDF</a> でも確認できる。</p>
+<ul class="simple">
+<li><p>5〜11 行目：<code class="docutils literal notranslate"><span class="pre">style</span></code> ディレクティブで、全スライドのフォントとページ番号の形式を変えている。YAML の <code class="docutils literal notranslate"><span class="pre">|</span></code> を使うと、複数行の CSS をそのまま書ける。</p></li>
+<li><p>20〜25 行目：2 枚目に書いた <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> だが、すべてのスライドの見出し 2 に効く。</p></li>
+<li><p>33〜41 行目：<code class="docutils literal notranslate"><span class="pre">&lt;style</span> <span class="pre">scoped&gt;</span></code> なので、3 枚目のスライドにだけ効く（<a class="reference internal" href="#fig-style-scoped"><span class="std std-numref">図 7.5</span></a>）。4 枚目は 20〜25 行目の指定に戻る。</p></li>
+</ul>
+<figure class="align-default" id="id13">
+<span id="fig-style-scoped"></span><a class="slide-image reference internal image-reference" href="_images/style.003.png"><img alt="薄い橙色の背景に、橙色の見出しのスライド。右下に「3 / 5」と表示されている。" class="slide-image" src="_images/style.003.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.5 </span><span class="caption-text">&lt;style scoped&gt; で変えたスライド（3 枚目）</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>CSS のセレクタは、スライドの中の要素だけに効くように Marp が自動で書き換える。<code class="docutils literal notranslate"><span class="pre">h2</span></code> と書けばスライド内の見出し 2 だけが対象になり、スライドの外のページ全体には影響しない。</p>
+</section>
+<section id="dom">
+<h2><span class="section-number">7.3. </span>スライドの DOM 構造<a class="headerlink" href="#dom" title="Link to this heading"></a></h2>
+<p>CSS を書くには、スライドがどのような HTML になるかを知っておく必要がある。Marp Core が出力するスライドは、1 枚ごとに次の構造になる。</p>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">リスト 7.3 </span><span class="caption-text">1 枚のスライドの HTML（簡略化したもの）</span><a class="headerlink" href="#id14" title="Link to this code"></a></div>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="p">&lt;</span><span class="nt">svg</span> <span class="na">data-marpit-svg</span><span class="o">=</span><span class="s">&quot;&quot;</span> <span class="na">viewBox</span><span class="o">=</span><span class="s">&quot;0 0 1280 720&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 2</span>  <span class="p">&lt;</span><span class="nt">foreignObject</span> <span class="na">width</span><span class="o">=</span><span class="s">&quot;1280&quot;</span> <span class="na">height</span><span class="o">=</span><span class="s">&quot;720&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 3</span>    <span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;2&quot;</span> <span class="na">data-paginate</span><span class="o">=</span><span class="s">&quot;true&quot;</span> <span class="na">data-marpit-pagination</span><span class="o">=</span><span class="s">&quot;1&quot;</span>
+<span class="linenos"> 4</span>             <span class="na">data-marpit-pagination-total</span><span class="o">=</span><span class="s">&quot;5&quot;</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;ja&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;invert&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 5</span>      <span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>Marp 入門<span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+<span class="linenos"> 6</span>      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>見出し<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="linenos"> 7</span>      <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>本文<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 8</span>      <span class="p">&lt;</span><span class="nt">footer</span><span class="p">&gt;</span>第 5 章 ディレクティブ<span class="p">&lt;/</span><span class="nt">footer</span><span class="p">&gt;</span>
+<span class="linenos"> 9</span>    <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="linenos">10</span>  <span class="p">&lt;/</span><span class="nt">foreignObject</span><span class="p">&gt;</span>
+<span class="linenos">11</span><span class="p">&lt;/</span><span class="nt">svg</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">section</span></code> 要素が 1 枚のスライドに対応する。テーマの CSS では、<code class="docutils literal notranslate"><span class="pre">section</span></code> セレクタでスライド全体の大きさ・余白・背景・文字を指定する。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">class</span></code> ディレクティブの値は <code class="docutils literal notranslate"><span class="pre">section</span></code> 要素のクラスになる。<code class="docutils literal notranslate"><span class="pre">section.lead</span></code> のようなセレクタで、クラスごとに見た目を変えられる。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">header</span></code>・<code class="docutils literal notranslate"><span class="pre">footer</span></code> ディレクティブの値は、<code class="docutils literal notranslate"><span class="pre">section</span></code> の最初と最後に <code class="docutils literal notranslate"><span class="pre">header</span></code>・<code class="docutils literal notranslate"><span class="pre">footer</span></code> 要素として挿入される。</p></li>
+<li><p>ページ番号は <code class="docutils literal notranslate"><span class="pre">section::after</span></code> 疑似要素で表示される。<code class="docutils literal notranslate"><span class="pre">data-marpit-pagination</span></code> 属性に現在のページ番号が、<code class="docutils literal notranslate"><span class="pre">data-marpit-pagination-total</span></code> 属性に総ページ数が入るので、CSS の <code class="docutils literal notranslate"><span class="pre">attr()</span></code> で表示できる（<code class="docutils literal notranslate"><span class="pre">style.md</span></code> の 10 行目）。</p></li>
+<li><p>外側の <code class="docutils literal notranslate"><span class="pre">svg</span></code> と <code class="docutils literal notranslate"><span class="pre">foreignObject</span></code> は、スライドを画面の大きさに合わせて拡大・縮小するための仕組み（インライン SVG）である。</p></li>
+</ul>
+<p>ディレクティブで指定した値は、<code class="docutils literal notranslate"><span class="pre">data-*</span></code> 属性としても <code class="docutils literal notranslate"><span class="pre">section</span></code> に付く。たとえば <code class="docutils literal notranslate"><span class="pre">paginate:</span> <span class="pre">true</span></code> は <code class="docutils literal notranslate"><span class="pre">data-paginate=&quot;true&quot;</span></code> になるので、属性セレクタでも見た目を切り替えられる。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">7.4. </span>段組み<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>Markdown だけでは段組みを作れないが、許可リストにある <code class="docutils literal notranslate"><span class="pre">&lt;div&gt;</span></code> と <code class="docutils literal notranslate"><span class="pre">class</span></code> 属性を使えば、CSS Grid で段組みにできる。<code class="docutils literal notranslate"><span class="pre">style.md</span></code> の 55〜81 行目がその例である（<a class="reference internal" href="#fig-style-columns"><span class="std std-numref">図 7.6</span></a>）。</p>
+<figure class="align-default" id="id15">
+<span id="fig-style-columns"></span><a class="slide-image reference internal image-reference" href="_images/style.005.png"><img alt="見出しの下に「左の段」と「右の段」が左右に並んだスライド。" class="slide-image" src="_images/style.005.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.6 </span><span class="caption-text">CSS Grid による 2 段組み（5 枚目）</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;div&gt;</span></code> の開始タグの直後と終了タグの直前に空行を入れることが重要である。空行が無いと、<code class="docutils literal notranslate"><span class="pre">&lt;div&gt;</span></code> の中身は HTML の一部とみなされ、Markdown として解釈されない。</p>
+<p>段組みを何度も使う場合は、<code class="docutils literal notranslate"><span class="pre">.columns</span></code> の定義を <code class="docutils literal notranslate"><span class="pre">style</span></code> ディレクティブや独自テーマに移すと、スライドごとに書かなくて済む。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">7.5. </span>フォントの指定<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>フォントは <code class="docutils literal notranslate"><span class="pre">section</span></code> の <code class="docutils literal notranslate"><span class="pre">font-family</span></code> で指定する。組み込みテーマは主に欧文のフォントを指定しているので、日本語の文字は OS の既定のフォントで表示される。見た目をそろえたい場合は、<code class="docutils literal notranslate"><span class="pre">style.md</span></code> の 6〜8 行目のように日本語のフォントを明示する。</p>
+<p>PDF や画像に変換する場合は、変換に使うコンピュータに入っているフォントで描画される。別のコンピュータで変換すると見た目が変わることがあるので、チームで変換する場合や CI で変換する場合は、使うフォントを決めて全員の環境にそろえる。Web フォントを CSS の <code class="docutils literal notranslate"><span class="pre">&#64;import</span></code> で読み込む方法もあるが、変換時にネットワークへの接続が必要になる。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch06_images.html" class="btn btn-neutral float-left" title="6. 画像と背景" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch08_custom_theme.html" class="btn btn-neutral float-right" title="8. 独自テーマの作成" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. 環境構築と最初のスライド &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="4. 基本の書き方" href="ch04_basics.html" />
+    <link rel="prev" title="2. Marp とは" href="ch02_what_is_marp.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. 環境構築と最初のスライド</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#marp-for-vs-code">3.1. Marp for VS Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#marp-cli">3.2. marp-cli の導入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">3.3. ブラウザが必要な理由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#first-slide">3.4. 最初のスライド</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#html">3.4.1. HTML に変換する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pdfpptx">3.4.2. PDF・PPTX・画像に変換する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">3.4.3. プレビューしながら書く</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3. </span>環境構築と最初のスライド</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">3. </span>環境構築と最初のスライド<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>Marp を使う方法は主に 2 つある。エディタで原稿を書きながらプレビューするには Marp for VS Code を、変換を自動化するには Marp CLI を使う。両方を併用するのが一般的である。本書では、Marp CLI をコマンドとして使う場面では、パッケージ名（<code class="docutils literal notranslate"><span class="pre">&#64;marp-team/marp-cli</span></code>）に合わせて marp-cli と書く（コマンド名は <code class="docutils literal notranslate"><span class="pre">marp</span></code>）。</p>
+<section id="marp-for-vs-code">
+<h2><span class="section-number">3.1. </span>Marp for VS Code<a class="headerlink" href="#marp-for-vs-code" title="Link to this heading"></a></h2>
+<p>Visual Studio Code（以下 VS Code）を使っている場合は、拡張機能「Marp for VS Code」（以下 VS Code 拡張）を入れるのが最も手軽である。</p>
+<ol class="arabic simple">
+<li><p>VS Code の拡張機能ビューで「Marp for VS Code」を検索してインストールする。</p></li>
+<li><p>拡張子が <code class="docutils literal notranslate"><span class="pre">.md</span></code> のファイルを作り、先頭にフロントマター <code class="docutils literal notranslate"><span class="pre">marp:</span> <span class="pre">true</span></code> を書く（<a class="reference internal" href="#first-slide"><span class="std std-ref">最初のスライド</span></a>の原稿を参照）。</p></li>
+<li><p>Markdown のプレビューを開く（コマンドパレットの「Markdown: Open Preview to the Side」など）。</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">marp:</span> <span class="pre">true</span></code> が書かれたファイルでは、プレビューが普通の Markdown の表示からスライドの表示に切り替わる。原稿を編集すると、プレビューもすぐに更新される。</p>
+<p>PDF などに書き出すには、コマンドパレットから「Marp: Export Slide Deck...」を実行し、保存先と形式を選ぶ。PDF・PPTX・画像への書き出しにはブラウザ（Chrome、Edge、Firefox のいずれか）が必要である。</p>
+</section>
+<section id="marp-cli">
+<h2><span class="section-number">3.2. </span>marp-cli の導入<a class="headerlink" href="#marp-cli" title="Link to this heading"></a></h2>
+<p>marp-cli は Node.js のパッケージとして配布されている。Node.js（18 以上）を入れたうえで、用途に応じて次のいずれかの方法で使う。</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">リスト 3.1 </span><span class="caption-text">marp-cli を使う 3 つの方法</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span># 1. インストールせずに実行する（初回はダウンロードに時間がかかる）
+<span class="linenos">2</span>npx @marp-team/marp-cli@latest slide.md
+<span class="linenos">3</span>
+<span class="linenos">4</span># 2. コンピュータ全体にインストールする（marp コマンドが使えるようになる）
+<span class="linenos">5</span>npm install -g @marp-team/marp-cli
+<span class="linenos">6</span>
+<span class="linenos">7</span># 3. プロジェクトの開発用の依存関係としてインストールする
+<span class="linenos">8</span>npm install --save-dev @marp-team/marp-cli
+<span class="linenos">9</span>npx marp slide.md
+</pre></div>
+</div>
+</div>
+<p>試すだけなら 1 が手軽である。日常的に使うなら 2、チームで版をそろえたいなら 3 がよい。3 の方法では <code class="docutils literal notranslate"><span class="pre">package.json</span></code> に版が記録されるので、全員が同じ版の marp-cli で変換できる。</p>
+<p>このほか、Node.js を使わない単体の実行ファイルや Docker イメージも提供されている。Docker イメージの使い方は<a class="reference internal" href="ch11_practice.html"><span class="doc">実践的な運用</span></a>で説明する。</p>
+<p>導入できたら、版を確認しておく。</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">リスト 3.2 </span><span class="caption-text">版の確認</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>marp --version
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">&#64;marp-team/marp-cli</span> <span class="pre">v4.5.1</span> <span class="pre">(w/</span> <span class="pre">&#64;marp-team/marp-core</span> <span class="pre">v4.4.0)</span></code> のように、marp-cli と、同梱されている Marp Core の版が表示される。</p>
+</section>
+<section id="id2">
+<h2><span class="section-number">3.3. </span>ブラウザが必要な理由<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>marp-cli は、Markdown から HTML への変換を自分で行う。一方、PDF・PPTX・画像への変換では、生成した HTML をブラウザで開いて描画し、その結果を PDF や画像として保存する。そのため、これらの形式に変換するにはブラウザが必要である。</p>
+<p>marp-cli は、Chrome、Edge、Firefox のいずれかを自動で探して使う。見つからない場合や、特定のブラウザを使いたい場合は <code class="docutils literal notranslate"><span class="pre">--browser</span></code> と <code class="docutils literal notranslate"><span class="pre">--browser-path</span></code> で指定する（<a class="reference internal" href="ch10_cli.html"><span class="doc">Marp CLI を使いこなす</span></a>）。HTML だけを出力する場合はブラウザは不要である。</p>
+</section>
+<section id="first-slide">
+<span id="id3"></span><h2><span class="section-number">3.4. </span>最初のスライド<a class="headerlink" href="#first-slide" title="Link to this heading"></a></h2>
+<p>最初のスライドを作ってみる。次の内容で <code class="docutils literal notranslate"><span class="pre">first.md</span></code> を作る。</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">リスト 3.3 </span><span class="caption-text">examples/01_first/first.md</span><a class="headerlink" href="#id7" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span><span class="gu">marp: true</span>
+<span class="linenos"> 3</span><span class="gu">---</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="gh"># はじめての Marp</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span>Markdown でスライドを作る
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span>---
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="gu">## Marp でできること</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="k">-</span><span class="w"> </span>Markdown の文法でスライドを書く
+<span class="linenos">14</span><span class="k">-</span><span class="w"> </span>HTML・PDF・PowerPoint に変換する
+<span class="linenos">15</span><span class="k">-</span><span class="w"> </span>CSS でテーマを作る
+<span class="linenos">16</span>
+<span class="linenos">17</span>---
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="gu">## スライドを増やすには</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="sb">`---`</span> だけの行を書くと、そこで次のスライドに切り替わる。
+</pre></div>
+</div>
+</div>
+<p>1〜3 行目の <code class="docutils literal notranslate"><span class="pre">---</span></code> で囲んだ部分はフロントマターと呼ばれ、スライド全体の設定を YAML で書く。<code class="docutils literal notranslate"><span class="pre">marp:</span> <span class="pre">true</span></code> は「このファイルは Marp のスライドである」という印で、VS Code 拡張はこれを見てスライドとして表示する。marp-cli は指定されたファイルをすべて Marp の原稿として扱うため、<code class="docutils literal notranslate"><span class="pre">marp:</span> <span class="pre">true</span></code> が無くても変換できる。ただし、VS Code でも表示できるように常に書いておくのがよい。</p>
+<p>9 行目と 17 行目の <code class="docutils literal notranslate"><span class="pre">---</span></code> はスライドの区切りである。この原稿は 3 枚のスライドになる。</p>
+<section id="html">
+<h3><span class="section-number">3.4.1. </span>HTML に変換する<a class="headerlink" href="#html" title="Link to this heading"></a></h3>
+<p>ファイルを置いたディレクトリで、次のコマンドを実行する。</p>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">リスト 3.4 </span><span class="caption-text">HTML への変換</span><a class="headerlink" href="#id8" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>marp first.md
+</pre></div>
+</div>
+</div>
+<p>同じディレクトリに <code class="docutils literal notranslate"><span class="pre">first.html</span></code> ができる。ブラウザで開くと、<a class="reference internal" href="#fig-first-slides"><span class="std std-numref">図 3.1</span></a> のようなスライドが表示され、矢印キーでページを送れる。</p>
+<figure class="align-default" id="id9">
+<span id="fig-first-slides"></span><a class="slide-image reference internal image-reference" href="_images/first.001.png"><img alt="1 枚目のスライド。「はじめての Marp」という見出しと副題が表示されている。" class="slide-image" src="_images/first.001.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.1 </span><span class="caption-text">first.md の 1 枚目のスライド</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id10">
+<a class="slide-image reference internal image-reference" href="_images/first.002.png"><img alt="2 枚目のスライド。「Marp でできること」という見出しと 3 項目の箇条書きが表示されている。" class="slide-image" src="_images/first.002.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.2 </span><span class="caption-text">first.md の 2 枚目のスライド</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>変換した HTML を次に埋め込む。クリックしてから矢印キーを押すとページが切り替わる。</p>
+<div class="slide-frame"><iframe src="examples/01_first/first.html" title="first.md を HTML に変換したスライド" loading="lazy"></iframe></div></section>
+<section id="pdfpptx">
+<h3><span class="section-number">3.4.2. </span>PDF・PPTX・画像に変換する<a class="headerlink" href="#pdfpptx" title="Link to this heading"></a></h3>
+<p>ほかの形式へは、オプションか出力ファイルの拡張子で指定する。</p>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-number">リスト 3.5 </span><span class="caption-text">各形式への変換</span><a class="headerlink" href="#id11" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>marp first.md --pdf                # first.pdf を出力する
+<span class="linenos">2</span>marp first.md --pptx               # first.pptx を出力する
+<span class="linenos">3</span>marp first.md --images png         # first.001.png、first.002.png、… を出力する
+<span class="linenos">4</span>marp first.md -o slides.pdf        # 拡張子から PDF と判断する
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-o</span></code>（<code class="docutils literal notranslate"><span class="pre">--output</span></code>）で出力先を指定すると、その拡張子（<code class="docutils literal notranslate"><span class="pre">.html</span></code>・<code class="docutils literal notranslate"><span class="pre">.pdf</span></code>・<code class="docutils literal notranslate"><span class="pre">.pptx</span></code>・<code class="docutils literal notranslate"><span class="pre">.png</span></code>・<code class="docutils literal notranslate"><span class="pre">.jpg</span></code>）から形式が決まる。変換した結果は <a class="reference external" href="examples/01_first/first.html">HTML</a> と <a class="reference external" href="examples/01_first/first.pdf">PDF</a> で確認できる。</p>
+</section>
+<section id="id4">
+<h3><span class="section-number">3.4.3. </span>プレビューしながら書く<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>VS Code を使わない場合でも、marp-cli の監視モードを使えば、保存のたびに変換し直せる。</p>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">リスト 3.6 </span><span class="caption-text">監視モードとプレビューウィンドウ</span><a class="headerlink" href="#id12" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>marp -w first.md     # 保存のたびに first.html を作り直す
+<span class="linenos">2</span>marp -p first.md     # プレビュー用のウィンドウを開く（監視モードも有効になる）
+</pre></div>
+</div>
+</div>
+<p>監視モードで生成した HTML をブラウザで開いておくと、保存したときに自動で再読み込みされる。詳しくは <a class="reference internal" href="ch10_cli.html"><span class="doc">Marp CLI を使いこなす</span></a>で説明する。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch02_what_is_marp.html" class="btn btn-neutral float-left" title="2. Marp とは" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch04_basics.html" class="btn btn-neutral float-right" title="4. 基本の書き方" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

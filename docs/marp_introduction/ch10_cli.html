@@ -1,0 +1,428 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Marp CLI を使いこなす &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="11. 実践的な運用" href="ch11_practice.html" />
+    <link rel="prev" title="9. Marp Core の拡張機能" href="ch09_extensions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">10. Marp CLI を使いこなす</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">10.1. 出力形式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pptx">10.1.1. PPTX の性質</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pdf">10.1.2. PDF のオプション</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">10.2. 作業を助ける機能</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">10.2.1. 監視モード</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">10.2.2. プレビューウィンドウ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">10.2.3. サーバモード</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">10.2.4. 複数の原稿をまとめて変換する</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">10.3. 設定ファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#html">10.4. HTML 出力の機能</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">10.4.1. 段階的な表示</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">10.4.2. ページの切り替え効果</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">10.5. スクリプトから使うときの注意</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">10.6. ブラウザの指定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_directives.html">付録 B ディレクティブ一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">10. </span>Marp CLI を使いこなす</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="marp-cli">
+<h1><span class="section-number">10. </span>Marp CLI を使いこなす<a class="headerlink" href="#marp-cli" title="Link to this heading"></a></h1>
+<p>この章では、marp-cli の機能を、出力形式、作業を助ける機能、設定ファイル、HTML 出力の機能、スクリプトから使うときの注意、ブラウザの指定の順に説明する。オプションの一覧は<a class="reference internal" href="appendix_c_cli_options.html"><span class="doc">付録 C marp-cli オプション一覧</span></a>にまとめた。</p>
+<section id="id1">
+<h2><span class="section-number">10.1. </span>出力形式<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>marp-cli は、オプションか出力ファイルの拡張子で出力形式を決める。どちらも無い場合は HTML になる。</p>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 10.1 </span><span class="caption-text">出力形式</span><a class="headerlink" href="#id12" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>形式</p></th>
+<th class="head"><p>指定の方法</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HTML</p></td>
+<td><p>既定、<code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">*.html</span></code></p></td>
+<td><p>1 つの HTML ファイルにスライドがまとまる。テーマや数式も埋め込まれる。画像は相対パスのまま参照する。</p></td>
+</tr>
+<tr class="row-odd"><td><p>PDF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--pdf</span></code>、<code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">*.pdf</span></code></p></td>
+<td><p>1 枚のスライドが 1 ページになる。発表者ノートやしおりを付けられる（後述）。</p></td>
+</tr>
+<tr class="row-even"><td><p>PPTX</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--pptx</span></code>、<code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">*.pptx</span></code></p></td>
+<td><p>PowerPoint の形式。各スライドを画像として貼り付け、発表者ノートを PowerPoint のノートに入れる。</p></td>
+</tr>
+<tr class="row-odd"><td><p>画像（すべてのスライド）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--images</span> <span class="pre">png</span></code>、<code class="docutils literal notranslate"><span class="pre">--images</span> <span class="pre">jpeg</span></code></p></td>
+<td><p>スライドごとに <code class="docutils literal notranslate"><span class="pre">名前.001.png</span></code> のような連番のファイルを出力する。</p></td>
+</tr>
+<tr class="row-even"><td><p>画像（1 枚目のみ）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--image</span> <span class="pre">png</span></code>、<code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">*.png</span></code></p></td>
+<td><p>最初のスライドだけを画像にする。Web ページの OGP 画像などに使う。</p></td>
+</tr>
+<tr class="row-odd"><td><p>発表者ノート</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--notes</span></code></p></td>
+<td><p>発表者ノートだけをテキストファイルに出力する。</p></td>
+</tr>
+</tbody>
+</table>
+<p>画像の解像度は <code class="docutils literal notranslate"><span class="pre">--image-scale</span></code> で変えられる。既定値は 1（PPTX では 2）で、16:9 のスライドでは 1280 × 720 ピクセルになる。2 を指定すると 2560 × 1440 ピクセルになる。JPEG の画質は <code class="docutils literal notranslate"><span class="pre">--jpeg-quality</span></code>（既定値 85）で指定する。</p>
+<section id="pptx">
+<h3><span class="section-number">10.1.1. </span>PPTX の性質<a class="headerlink" href="#pptx" title="Link to this heading"></a></h3>
+<p>PPTX 出力では、各スライドが 1 枚の画像として貼り付けられる。見た目は HTML や PDF と同じになるが、PowerPoint で文字を直すことはできない。受け取った人が編集する必要がある場合は、PPTX ではなく原稿の Markdown を渡すほうがよい。</p>
+<p>実験的な機能として <code class="docutils literal notranslate"><span class="pre">--pptx-editable</span></code> がある。指定すると、文字や図形を編集できる PPTX を作ろうとする。この機能は LibreOffice を使って変換するため、LibreOffice が入っていない環境では使えない。また、レイアウトが崩れることがある。本書の環境には LibreOffice が無いため、動作は確認していない。</p>
+</section>
+<section id="pdf">
+<h3><span class="section-number">10.1.2. </span>PDF のオプション<a class="headerlink" href="#pdf" title="Link to this heading"></a></h3>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">表 10.2 </span><span class="caption-text">PDF のオプション</span><a class="headerlink" href="#id13" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>オプション</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--pdf-notes</span></code></p></td>
+<td><p>発表者ノートを、各ページの注釈（付箋）として PDF に入れる。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--pdf-outlines</span></code></p></td>
+<td><p>PDF にしおり（アウトライン）を付ける。既定では、ページごとの項目と見出しの項目の両方を作る。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--pdf-outlines.pages</span></code>、<code class="docutils literal notranslate"><span class="pre">--pdf-outlines.headings</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--no-pdf-outlines.pages</span></code> のように否定形で指定すると、ページごとの項目、または見出しの項目を作らない。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id2">
+<h2><span class="section-number">10.2. </span>作業を助ける機能<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3><span class="section-number">10.2.1. </span>監視モード<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">-w</span></code>（<code class="docutils literal notranslate"><span class="pre">--watch</span></code>）を付けると、marp-cli は変換したあとも終了せず、原稿やテーマの変更を監視して、保存のたびに変換し直す。HTML を出力している場合は、ブラウザで開いているページも自動で再読み込みされる。</p>
+</section>
+<section id="id4">
+<h3><span class="section-number">10.2.2. </span>プレビューウィンドウ<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">-p</span></code>（<code class="docutils literal notranslate"><span class="pre">--preview</span></code>）を付けると、変換結果を表示するウィンドウを開く。監視モードも自動で有効になるので、エディタの横にウィンドウを置いておけば、保存するたびに表示が更新される。</p>
+</section>
+<section id="id5">
+<h3><span class="section-number">10.2.3. </span>サーバモード<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">-s</span></code>（<code class="docutils literal notranslate"><span class="pre">--server</span></code>）を付けると、指定したディレクトリを Web サーバとして公開する。</p>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">リスト 10.1 </span><span class="caption-text">サーバモード</span><a class="headerlink" href="#id14" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>marp -s slides
+</pre></div>
+</div>
+</div>
+<p>ブラウザで <code class="docutils literal notranslate"><span class="pre">http://localhost:8080/</span></code> を開くと、ディレクトリ内の原稿の一覧が表示される。原稿を開くと、その場で HTML に変換されて表示される。URL の末尾に <code class="docutils literal notranslate"><span class="pre">?pdf</span></code> や <code class="docutils literal notranslate"><span class="pre">?pptx</span></code> を付けると、その形式に変換したファイルをダウンロードできる。原稿を保存するたびにファイルを出力する監視モードと違い、ブラウザで開いたときに変換するので、多くの原稿を扱う場合に向く。ポート番号は環境変数 <code class="docutils literal notranslate"><span class="pre">PORT</span></code> で変えられる。</p>
+</section>
+<section id="id6">
+<h3><span class="section-number">10.2.4. </span>複数の原稿をまとめて変換する<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">-I</span></code>（<code class="docutils literal notranslate"><span class="pre">--input-dir</span></code>）でディレクトリを指定すると、その中のすべての Markdown を変換する。出力先 <code class="docutils literal notranslate"><span class="pre">-o</span></code> はディレクトリとして扱われ、入力のディレクトリ構成が保たれる。</p>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">リスト 10.2 </span><span class="caption-text">ディレクトリ単位の変換</span><a class="headerlink" href="#id15" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>marp -I slides -o dist            # slides/*.md を dist/*.html に変換する
+<span class="linenos">2</span>marp -I slides -o dist --pdf      # PDF に変換する
+</pre></div>
+</div>
+</div>
+<p>複数のファイルは並列に変換される。同時に変換する数は <code class="docutils literal notranslate"><span class="pre">-P</span></code>（<code class="docutils literal notranslate"><span class="pre">--parallel</span></code>、既定値 5）で変えられる。</p>
+</section>
+</section>
+<section id="id7">
+<h2><span class="section-number">10.3. </span>設定ファイル<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>毎回同じオプションを書く代わりに、設定ファイルにまとめておける。marp-cli は、実行したディレクトリから次の名前のファイルを探して自動で読み込む。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">marp.config.js</span></code>、<code class="docutils literal notranslate"><span class="pre">marp.config.mjs</span></code>、<code class="docutils literal notranslate"><span class="pre">marp.config.cjs</span></code>（JavaScript）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.marprc</span></code>、<code class="docutils literal notranslate"><span class="pre">.marprc.yml</span></code>、<code class="docutils literal notranslate"><span class="pre">.marprc.json</span></code> など（YAML または JSON）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">package.json</span></code> の <code class="docutils literal notranslate"><span class="pre">marp</span></code> の項目</p></li>
+</ul>
+<p>別の場所の設定ファイルを使う場合は <code class="docutils literal notranslate"><span class="pre">-c</span></code>（<code class="docutils literal notranslate"><span class="pre">--config-file</span></code>）で指定し、設定ファイルを読ませたくない場合は <code class="docutils literal notranslate"><span class="pre">--no-config-file</span></code> を付ける。設定ファイルとコマンドラインで同じ項目を指定した場合は、コマンドラインの値が優先される。</p>
+<p>サンプルの設定ファイルを示す。項目の名前は、オプション名をキャメルケースにしたもの（<code class="docutils literal notranslate"><span class="pre">--theme-set</span></code> なら <code class="docutils literal notranslate"><span class="pre">themeSet</span></code>）である。</p>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">リスト 10.3 </span><span class="caption-text">examples/08_cli/marp.config.mjs</span><a class="headerlink" href="#id16" title="Link to this code"></a></div>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">// marp-cli の設定ファイル。このディレクトリで marp を実行すると自動で読み込まれる。</span>
+<span class="linenos"> 2</span><span class="c1">// コマンドラインで同じオプションを指定した場合は、コマンドラインの値が優先される。</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="cm">/** @type {import(&#39;@marp-team/marp-cli&#39;).Config} */</span>
+<span class="linenos"> 5</span><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 6</span><span class="w">  </span><span class="c1">// テーマ CSS を置いたディレクトリ（この設定ファイルからの相対パス）</span>
+<span class="linenos"> 7</span><span class="w">  </span><span class="nx">themeSet</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;./themes&#39;</span><span class="p">,</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="w">  </span><span class="c1">// すべての HTML 要素を使えるようにする（自分で書いた原稿だけを変換する場合に限る）</span>
+<span class="linenos">10</span><span class="w">  </span><span class="nx">html</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="w">  </span><span class="c1">// PDF に発表者ノートを注釈として入れ、しおり（アウトライン）を付ける</span>
+<span class="linenos">13</span><span class="w">  </span><span class="nx">pdfNotes</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="linenos">14</span><span class="w">  </span><span class="nx">pdfOutlines</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="w">  </span><span class="c1">// HTML 出力で、画面下部に進捗バーを表示する</span>
+<span class="linenos">17</span><span class="w">  </span><span class="nx">bespoke</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">18</span><span class="w">    </span><span class="nx">progress</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="linenos">19</span><span class="w">  </span><span class="p">},</span>
+<span class="linenos">20</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>4 行目のコメントは、エディタに設定の型を教えるためのものである。VS Code などでは、項目の名前の補完や誤りの検出が働く。7 行目の <code class="docutils literal notranslate"><span class="pre">themeSet</span></code> のような相対パスは、設定ファイルのあるディレクトリを基準に解釈される。</p>
+<p>この設定ファイルを置いたディレクトリで、原稿 <code class="docutils literal notranslate"><span class="pre">cli_demo.md</span></code> を変換する。</p>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">リスト 10.4 </span><span class="caption-text">examples/08_cli/cli_demo.md</span><a class="headerlink" href="#id17" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>---
+<span class="linenos"> 2</span>marp: true
+<span class="linenos"> 3</span>theme: my-theme
+<span class="linenos"> 4</span>paginate: true
+<span class="linenos"> 5</span>title: marp-cli の設定ファイルの例
+<span class="linenos"> 6</span>author: Nunu_3060
+<span class="linenos"> 7</span><span class="gu">transition: fade</span>
+<span class="linenos"> 8</span><span class="gu">---</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>&lt;!-- _class: title --&gt;
+<span class="linenos">11</span>&lt;!-- _paginate: skip --&gt;
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="gh"># marp-cli を使いこなす</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>設定ファイルで変換の方法をまとめる
+<span class="linenos">16</span>
+<span class="linenos">17</span>&lt;!-- 表紙。PDF ではこのノートが注釈になる。 --&gt;
+<span class="linenos">18</span>
+<span class="linenos">19</span>---
+<span class="linenos">20</span>
+<span class="linenos">21</span>&lt;!-- _transition: slide --&gt;
+<span class="linenos">22</span>
+<span class="linenos">23</span><span class="gu">## 設定ファイルの役割</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span><span class="k">-</span><span class="w"> </span>毎回同じオプションを書かずに済む
+<span class="linenos">26</span><span class="k">-</span><span class="w"> </span>チームで変換の方法をそろえられる
+<span class="linenos">27</span>
+<span class="linenos">28</span>&lt;!-- 設定ファイルは marp.config.mjs という名前で置く。 --&gt;
+<span class="linenos">29</span>
+<span class="linenos">30</span>---
+<span class="linenos">31</span>
+<span class="linenos">32</span><span class="gu">## ページの切り替え効果</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span>HTML で発表するとき、`transition` ディレクティブの効果が使われる。
+<span class="linenos">35</span>2 枚目から 3 枚目へは 2 枚目で指定した <span class="sb">`slide`</span>、1 枚目から 2 枚目へは <span class="sb">`fade`</span> で切り替わる。
+<span class="linenos">36</span>
+<span class="linenos">37</span>&lt;details&gt;
+<span class="linenos">38</span>&lt;summary&gt;補足（クリックで開く）&lt;/summary&gt;
+<span class="linenos">39</span>View Transition API に対応したブラウザで動く。
+<span class="linenos">40</span>&lt;/details&gt;
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">リスト 10.5 </span><span class="caption-text">設定ファイルを使った変換</span><a class="headerlink" href="#id18" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>marp cli_demo.md          # HTML（進捗バー付き）
+<span class="linenos">2</span>marp cli_demo.md --pdf    # PDF（発表者ノートの注釈としおり付き）
+</pre></div>
+</div>
+</div>
+<p>変換結果は <a class="reference external" href="examples/08_cli/cli_demo.html">HTML</a> と <a class="reference external" href="examples/08_cli/cli_demo.pdf">PDF</a> で確認できる。PDF を PDF ビューアで開くと、しおりと、ノートの注釈が付いていることが分かる。5〜6 行目の <code class="docutils literal notranslate"><span class="pre">title</span></code> と <code class="docutils literal notranslate"><span class="pre">author</span></code> は、HTML の <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> や PDF の文書のプロパティに使われる。</p>
+</section>
+<section id="html">
+<h2><span class="section-number">10.4. </span>HTML 出力の機能<a class="headerlink" href="#html" title="Link to this heading"></a></h2>
+<p>marp-cli の HTML 出力には、テンプレートとして <code class="docutils literal notranslate"><span class="pre">bespoke</span></code>（既定）と <code class="docutils literal notranslate"><span class="pre">bare</span></code> の 2 種類がある。<code class="docutils literal notranslate"><span class="pre">bare</span></code> はスライドを並べただけの最小限の HTML で、<code class="docutils literal notranslate"><span class="pre">bespoke</span></code> は発表に使うための機能を備えている。</p>
+<table class="docutils align-default" id="id19">
+<caption><span class="caption-number">表 10.3 </span><span class="caption-text">bespoke テンプレートの主な操作</span><a class="headerlink" href="#id19" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>機能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>矢印キー、<code class="docutils literal notranslate"><span class="pre">Space</span></code>、<code class="docutils literal notranslate"><span class="pre">PageUp</span></code>・<code class="docutils literal notranslate"><span class="pre">PageDown</span></code></p></td>
+<td><p>前後のスライドに移動する。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Home</span></code>・<code class="docutils literal notranslate"><span class="pre">End</span></code></p></td>
+<td><p>最初・最後のスライドに移動する。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">f</span></code>、<code class="docutils literal notranslate"><span class="pre">F11</span></code></p></td>
+<td><p>全画面表示にする。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p</span></code></p></td>
+<td><p>発表者ビューを別のウィンドウで開く。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">o</span></code></p></td>
+<td><p>スライドの一覧（オーバービュー）を表示する。</p></td>
+</tr>
+<tr class="row-odd"><td><p>画面下部のボタン</p></td>
+<td><p>前後への移動、全画面表示、一覧表示、発表者ビューを操作する（オンスクリーンコントローラ）。</p></td>
+</tr>
+</tbody>
+</table>
+<p>発表者ビューには、現在のスライド、次のスライド、発表者ノート、ページ番号、現在時刻、経過時間が表示される。経過時間はクリックすると 0 に戻る。ノートの文字の大きさもボタンで変えられる。発表者ビューのウィンドウを手元の画面に、元のウィンドウをプロジェクタに表示して使う。2 つのウィンドウは連動してページが切り替わる。</p>
+<p>画面下部の進捗バーは <code class="docutils literal notranslate"><span class="pre">--bespoke.progress</span></code> で表示できる（設定ファイルでは <code class="docutils literal notranslate"><span class="pre">bespoke:</span> <span class="pre">{</span> <span class="pre">progress:</span> <span class="pre">true</span> <span class="pre">}</span></code>）。オンスクリーンコントローラは <code class="docutils literal notranslate"><span class="pre">--no-bespoke.osc</span></code> で消せる。</p>
+<section id="id8">
+<h3><span class="section-number">10.4.1. </span>段階的な表示<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>箇条書きの記号に <code class="docutils literal notranslate"><span class="pre">-</span></code> ではなく <code class="docutils literal notranslate"><span class="pre">*</span></code> を使うと、HTML 出力ではその項目が 1 つずつ表示される（フラグメント）。番号付きリストでは <code class="docutils literal notranslate"><span class="pre">1.</span></code> の代わりに <code class="docutils literal notranslate"><span class="pre">1)</span></code> と書く。PDF や画像では、すべての項目が表示された状態になる。</p>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">リスト 10.6 </span><span class="caption-text">フラグメントの書き方</span><a class="headerlink" href="#id20" title="Link to this code"></a></div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">*</span><span class="w"> </span>最初に表示される項目
+<span class="linenos">2</span><span class="k">*</span><span class="w"> </span>次に表示される項目
+<span class="linenos">3</span>
+<span class="linenos">4</span>1) 番号付きリストの場合
+<span class="linenos">5</span>2) 同じく 1 つずつ表示される
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id9">
+<h3><span class="section-number">10.4.2. </span>ページの切り替え効果<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">transition</span></code> ディレクティブを使うと、HTML でページを切り替えるときに効果を付けられる。<code class="docutils literal notranslate"><span class="pre">cli_demo.md</span></code> では 7 行目で全体に <code class="docutils literal notranslate"><span class="pre">fade</span></code> を、21 行目で 2 枚目だけに <code class="docutils literal notranslate"><span class="pre">slide</span></code> を指定している。</p>
+<p>進むときは現在のスライドに指定された効果が、戻るときは戻り先のスライドに指定された効果が逆向きに使われる。つまり、2 枚目から 3 枚目に進むときも、3 枚目から 2 枚目に戻るときも、2 枚目の <code class="docutils literal notranslate"><span class="pre">slide</span></code> が使われる。</p>
+<p>組み込みの効果には <code class="docutils literal notranslate"><span class="pre">fade</span></code>、<code class="docutils literal notranslate"><span class="pre">slide</span></code>、<code class="docutils literal notranslate"><span class="pre">cover</span></code>、<code class="docutils literal notranslate"><span class="pre">push</span></code>、<code class="docutils literal notranslate"><span class="pre">reveal</span></code>、<code class="docutils literal notranslate"><span class="pre">wipe</span></code>、<code class="docutils literal notranslate"><span class="pre">zoom</span></code>、<code class="docutils literal notranslate"><span class="pre">cube</span></code>、<code class="docutils literal notranslate"><span class="pre">flip</span></code>、<code class="docutils literal notranslate"><span class="pre">iris-in</span></code> など、30 種類以上がある。<code class="docutils literal notranslate"><span class="pre">transition:</span> <span class="pre">fade</span> <span class="pre">1s</span></code> のように時間も指定できる。</p>
+<p>この機能はブラウザの <a class="reference internal" href="glossary.html#term-View-Transition-API"><span class="xref std std-term">View Transition API</span></a> を使っており、対応していないブラウザでは効果なしで切り替わる。PDF や画像の出力には影響しない。効果を一切使わない場合は <code class="docutils literal notranslate"><span class="pre">--no-bespoke.transition</span></code> を指定する。</p>
+</section>
+</section>
+<section id="id10">
+<h2><span class="section-number">10.5. </span>スクリプトから使うときの注意<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>marp-cli は、入力ファイルを指定しても、標準入力がパイプやファイルにつながっていると、標準入力からも Markdown を読もうとして待ち続ける。CI やほかのプログラムから marp-cli を呼び出すと、標準入力の状態によっては処理が止まってしまう。スクリプトから使う場合は <code class="docutils literal notranslate"><span class="pre">--no-stdin</span></code> を付けておくと確実である。</p>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">リスト 10.7 </span><span class="caption-text">スクリプトから使う場合</span><a class="headerlink" href="#id21" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>marp --no-stdin slide.md --pdf
+</pre></div>
+</div>
+</div>
+<p>本書のサンプルの変換も、Python のスクリプトから <code class="docutils literal notranslate"><span class="pre">--no-stdin</span></code> を付けて marp-cli を呼び出している。</p>
+</section>
+<section id="id11">
+<h2><span class="section-number">10.6. </span>ブラウザの指定<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<p>PDF などへの変換に使うブラウザは自動で選ばれるが、<code class="docutils literal notranslate"><span class="pre">--browser</span></code> で <code class="docutils literal notranslate"><span class="pre">chrome</span></code>・<code class="docutils literal notranslate"><span class="pre">edge</span></code>・<code class="docutils literal notranslate"><span class="pre">firefox</span></code> のいずれかを指定できる。実行ファイルの場所を直接指定する場合は <code class="docutils literal notranslate"><span class="pre">--browser-path</span></code> を使う。変換に時間がかかる大きな原稿で時間切れになる場合は、<code class="docutils literal notranslate"><span class="pre">--browser-timeout</span></code>（秒、既定値 30）を大きくする。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch09_extensions.html" class="btn btn-neutral float-left" title="9. Marp Core の拡張機能" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch11_practice.html" class="btn btn-neutral float-right" title="11. 実践的な運用" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

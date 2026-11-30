@@ -1,0 +1,333 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付録 B ディレクティブ一覧 &mdash; Marp 入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f53b5f0e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 C marp-cli オプション一覧" href="appendix_c_cli_options.html" />
+    <link rel="prev" title="付録 A サンプル一覧" href="appendix_a_examples.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Marp 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本文</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_what_is_marp.html">2. Marp とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_setup.html">3. 環境構築と最初のスライド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_basics.html">4. 基本の書き方</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_directives.html">5. ディレクティブ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_images.html">6. 画像と背景</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_style.html">7. テーマとスタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_custom_theme.html">8. 独自テーマの作成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_extensions.html">9. Marp Core の拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_cli.html">10. Marp CLI を使いこなす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_practice.html">11. 実践的な運用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_troubleshooting.html">12. トラブルシューティングとまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプル一覧</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">付録 B ディレクティブ一覧</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">グローバルディレクティブ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">ローカルディレクティブ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">画像の記法のキーワード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_cli_options.html">付録 C marp-cli オプション一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">付録 E 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Marp 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">付録 B ディレクティブ一覧</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="b">
+<h1>付録 B ディレクティブ一覧<a class="headerlink" href="#b" title="Link to this heading"></a></h1>
+<p>本書で確認した版（Marp CLI 4.5.1、Marp Core 4.4.0、Marpit 3.2.3）で使えるディレクティブの一覧である。書き方と適用範囲の規則は<a class="reference internal" href="ch05_directives.html"><span class="doc">ディレクティブ</span></a>を参照。</p>
+<section id="id1">
+<h2>グローバルディレクティブ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">表 3 </span><span class="caption-text">グローバルディレクティブ</span><a class="headerlink" href="#id4" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 15.0%" />
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>提供元</p></th>
+<th class="head"><p>値</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">theme</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>テーマの名前</p></td>
+<td><p>使うテーマ。登録されていない名前は無視され、既定のテーマになる。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">style</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>CSS</p></td>
+<td><p>テーマに追加する CSS。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">headingDivider</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>1〜6、その配列、<code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>指定した見出しの前で自動的にスライドを区切る。数値なら、その数以下の階層の見出しが対象。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lang</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>言語タグ（<code class="docutils literal notranslate"><span class="pre">ja</span></code> など）</p></td>
+<td><p>各スライドの <code class="docutils literal notranslate"><span class="pre">lang</span></code> 属性。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
+<td><p>Marp Core</p></td>
+<td><p>テーマが定義する名前（組み込みテーマでは <code class="docutils literal notranslate"><span class="pre">16:9</span></code>、<code class="docutils literal notranslate"><span class="pre">4:3</span></code>）</p></td>
+<td><p>スライドの大きさ。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">math</span></code></p></td>
+<td><p>Marp Core</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mathjax</span></code>、<code class="docutils literal notranslate"><span class="pre">katex</span></code></p></td>
+<td><p>数式のライブラリ。既定は <code class="docutils literal notranslate"><span class="pre">mathjax</span></code>。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">title</span></code></p></td>
+<td><p>Marp CLI</p></td>
+<td><p>文字列</p></td>
+<td><p>題名。HTML の <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code>、PDF の文書のプロパティに使う。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">description</span></code></p></td>
+<td><p>Marp CLI</p></td>
+<td><p>文字列</p></td>
+<td><p>説明。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">author</span></code></p></td>
+<td><p>Marp CLI</p></td>
+<td><p>文字列</p></td>
+<td><p>作者。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">keywords</span></code></p></td>
+<td><p>Marp CLI</p></td>
+<td><p>文字列（コンマ区切り）または配列</p></td>
+<td><p>キーワード。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">url</span></code></p></td>
+<td><p>Marp CLI</p></td>
+<td><p>URL</p></td>
+<td><p>正式な URL（<code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">rel=&quot;canonical&quot;&gt;</span></code>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">image</span></code></p></td>
+<td><p>Marp CLI</p></td>
+<td><p>URL</p></td>
+<td><p>Open Graph の画像（SNS で共有したときに表示される画像）。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2>ローカルディレクティブ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>名前の前に <code class="docutils literal notranslate"><span class="pre">_</span></code> を付けると、そのスライドだけに適用されるスポットディレクティブになる。</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">表 4 </span><span class="caption-text">ローカルディレクティブ</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 15.0%" />
+<col style="width: 28.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>提供元</p></th>
+<th class="head"><p>値</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paginate</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code>、<code class="docutils literal notranslate"><span class="pre">false</span></code>、<code class="docutils literal notranslate"><span class="pre">hold</span></code>、<code class="docutils literal notranslate"><span class="pre">skip</span></code></p></td>
+<td><p>ページ番号の表示と、番号を進めるかどうか（<a class="reference internal" href="ch05_directives.html"><span class="doc">ディレクティブ</span></a>の表を参照）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">header</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>文字列（Markdown を書ける）</p></td>
+<td><p>スライドの上部に表示する内容。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">footer</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>文字列（Markdown を書ける）</p></td>
+<td><p>スライドの下部に表示する内容。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">class</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>クラス名（空白区切り）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">section</span></code> 要素に付けるクラス。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">backgroundColor</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>CSS の色</p></td>
+<td><p>背景色。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">backgroundImage</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>CSS の <code class="docutils literal notranslate"><span class="pre">background-image</span></code> の値</p></td>
+<td><p>背景画像やグラデーション。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">backgroundPosition</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>CSS の <code class="docutils literal notranslate"><span class="pre">background-position</span></code> の値</p></td>
+<td><p>背景画像の位置（既定は <code class="docutils literal notranslate"><span class="pre">center</span></code>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">backgroundRepeat</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>CSS の <code class="docutils literal notranslate"><span class="pre">background-repeat</span></code> の値</p></td>
+<td><p>背景画像の繰り返し（既定は <code class="docutils literal notranslate"><span class="pre">no-repeat</span></code>）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">backgroundSize</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>CSS の <code class="docutils literal notranslate"><span class="pre">background-size</span></code> の値</p></td>
+<td><p>背景画像の大きさ（既定は <code class="docutils literal notranslate"><span class="pre">cover</span></code>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p>Marpit</p></td>
+<td><p>CSS の色</p></td>
+<td><p>文字の色。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transition</span></code></p></td>
+<td><p>Marp CLI</p></td>
+<td><p>効果の名前（と時間）</p></td>
+<td><p>HTML 出力で、このスライドから次のスライドへ切り替えるときの効果。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>画像の記法のキーワード<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>ディレクティブではないが、スライドの設定に関わる画像の記法のキーワードもまとめておく（<a class="reference internal" href="ch06_images.html"><span class="doc">画像と背景</span></a>）。</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">表 5 </span><span class="caption-text">画像の記法のキーワード</span><a class="headerlink" href="#id6" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>キーワード</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">width:値</span></code>、<code class="docutils literal notranslate"><span class="pre">w:値</span></code></p></td>
+<td><p>画像の幅。単位を省略するとピクセル。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">height:値</span></code>、<code class="docutils literal notranslate"><span class="pre">h:値</span></code></p></td>
+<td><p>画像の高さ。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blur</span></code>、<code class="docutils literal notranslate"><span class="pre">brightness</span></code>、<code class="docutils literal notranslate"><span class="pre">contrast</span></code>、<code class="docutils literal notranslate"><span class="pre">drop-shadow</span></code>、<code class="docutils literal notranslate"><span class="pre">grayscale</span></code>、<code class="docutils literal notranslate"><span class="pre">hue-rotate</span></code>、<code class="docutils literal notranslate"><span class="pre">invert</span></code>、<code class="docutils literal notranslate"><span class="pre">opacity</span></code>、<code class="docutils literal notranslate"><span class="pre">saturate</span></code>、<code class="docutils literal notranslate"><span class="pre">sepia</span></code></p></td>
+<td><p>CSS フィルタ。<code class="docutils literal notranslate"><span class="pre">blur:4px</span></code> のように値を付けられる。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bg</span></code></p></td>
+<td><p>背景画像にする。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cover</span></code>、<code class="docutils literal notranslate"><span class="pre">contain</span></code>、<code class="docutils literal notranslate"><span class="pre">fit</span></code>、<code class="docutils literal notranslate"><span class="pre">auto</span></code>、<code class="docutils literal notranslate"><span class="pre">50%</span></code> など</p></td>
+<td><p>背景画像の大きさ（<code class="docutils literal notranslate"><span class="pre">bg</span></code> と組み合わせる）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">left</span></code>、<code class="docutils literal notranslate"><span class="pre">right</span></code>、<code class="docutils literal notranslate"><span class="pre">left:30%</span></code> など</p></td>
+<td><p>分割背景（<code class="docutils literal notranslate"><span class="pre">bg</span></code> と組み合わせる）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vertical</span></code></p></td>
+<td><p>複数の背景画像を縦に並べる（最初の <code class="docutils literal notranslate"><span class="pre">bg</span></code> 画像に付ける）。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="appendix_a_examples.html" class="btn btn-neutral float-left" title="付録 A サンプル一覧" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_c_cli_options.html" class="btn btn-neutral float-right" title="付録 C marp-cli オプション一覧" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
