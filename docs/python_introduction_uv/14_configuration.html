@@ -1,0 +1,611 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>設定と運用 &mdash; Python uv 入門 1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=8f336e02" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=9323331b"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="実践：CI とコンテナ" href="15_ci_container.html" />
+    <link rel="prev" title="ワークスペース" href="13_workspaces.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Python uv 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">目次</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="00_introduction.html">はじめに</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id2">本書の目的</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id3">対象読者と前提知識</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id4">動作確認環境</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id5">本書の表記</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id6">本書の読み方</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="01_what_is_uv.html">uv とは</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id1">uv の概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id2">従来のツールの課題</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id3">従来のツールとの対応</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id4">uv の特徴</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id5">速い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id6">再現性が高い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id7">1 つのツールで完結する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id8">標準に従っている</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id9">注意点</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02_installation.html">インストールと初期設定</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id2">インストール方法の比較</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id3">スタンドアロンインストーラーで入れる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#pip">pip で入れる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id4">インストールの確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#uv">uv の更新</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id5">シェル補完の設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id6">アンインストール</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03_python_versions.html">Python のバージョン管理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#uv-2-python">uv が扱う 2 種類の Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id1">利用できる Python の一覧</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id2">Python のインストール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id3">インストールの確認と削除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id4">使う Python の探し方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#python-version">バージョンの固定（.python-version）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#requires-python">requires-python との関係</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id5">一時的に別のバージョンを使う</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04_create_project.html">プロジェクトの作成</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id2">最初のプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id3">生成されるファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id4">最初の実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id5">プロジェクトの構成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id6">プロジェクトの形式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04_create_project.html#id7">どの形式を選ぶか</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#authors">authors の自動入力に注意する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id8">その他のオプション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id9">サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05_dependencies.html">依存関係の管理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#id2">依存パッケージの追加</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#id3">バージョンの条件を指定する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#pypi">PyPI 以外から追加する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#id4">開発用の依存パッケージ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="05_dependencies.html#id5">依存グループ</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#extras">オプションの依存関係（extras）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#id6">依存パッケージの削除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#uv-tree">依存関係の確認（uv tree）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#id7">サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06_lock_and_sync.html">ロックファイルと同期</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id2">3 つのファイルの役割</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#uv-lock">uv.lock の中身</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id3">ロックファイルの更新（uv lock）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#uv-sync">環境の同期（uv sync）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#locked-frozen">--locked と --frozen の違い</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id4">依存パッケージの更新</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#requirements-txt-uv-export">requirements.txt への出力（uv export）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id5">チームでの運用</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="07_run.html">コマンドの実行</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#uv-run">uv run の基本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id2">uv run の仕組み</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id3">サンプルコードの実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#with">一時的にパッケージを追加して実行する（--with）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id4">uv run の主なオプション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id5">仮想環境を有効化する方法との比較</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#vs-code">VS Code との連携</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="08_scripts.html">単体スクリプトの実行</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#pep-723">インラインスクリプトメタデータ（PEP 723）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id2">スクリプトの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id3">スクリプトの実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id4">スクリプトのロック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id5">メタデータを書かずに実行する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#macos-linux">ファイル名だけで実行する（macOS と Linux）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id6">スクリプトかプロジェクトか</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09_tools.html">ツールの利用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#uvx">uvx でツールを実行する</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09_tools.html#id2">バージョンの指定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09_tools.html#id3">コマンド名とパッケージ名が異なる場合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#uvx-uv-run">uvx と uv run の使い分け</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#id4">ツールのインストール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#id5">ツールの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#pipx">pipx との比較</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10_dev_tools.html">開発ツールとの連携</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#id2">開発ツールを依存グループで管理する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#id3">テストの実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#id4">型検査とリンター</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#pyproject-toml">ツールの設定は pyproject.toml にまとめる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#uv">uv に組み込まれた開発支援コマンド（実験的）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="10_dev_tools.html#uv-format">uv format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="10_dev_tools.html#uv-check">uv check</a></li>
+<li class="toctree-l3"><a class="reference internal" href="10_dev_tools.html#uv-audit">uv audit</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11_pip_interface.html">pip 互換インターフェース</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#id1">pip 互換インターフェースとは</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-venv">仮想環境の作成（uv venv）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-pip-install">パッケージのインストール（uv pip install）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#id2">パッケージの確認と削除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-pip-compile">バージョンの固定（uv pip compile）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-pip-sync">環境の同期（uv pip sync）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#id3">pip との主な違い</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="12_build_publish.html">パッケージのビルドと公開</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#id2">ライブラリの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#id3">ビルドバックエンド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#uv-build">ビルド（uv build）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#uv-version">バージョンの管理（uv version）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#uv-publish">公開（uv publish）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12_build_publish.html#pypi">PyPI の認証</a></li>
+<li class="toctree-l3"><a class="reference internal" href="12_build_publish.html#testpypi">TestPyPI で試す</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="13_workspaces.html">ワークスペース</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id2">ワークスペースとは</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id3">ワークスペースの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id4">メンバーへの依存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id5">ワークスペースでの操作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id6">ワークスペースを使うべき場面</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">設定と運用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">設定ファイル</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">設定の優先順位</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">主な環境変数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">パッケージインデックス</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">特定のパッケージだけを別のインデックスから取得する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">既定のインデックスを置き換える</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">複数のインデックスの扱い</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">認証</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">キャッシュ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id11">キャッシュとドライブ（ハードリンクの警告）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id12">プロキシと証明書</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id13">ネットワークに接続しない</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="15_ci_container.html">実践：CI とコンテナ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="15_ci_container.html#web-api">サンプルの Web API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15_ci_container.html#id1">CI と本番環境での基本方針</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15_ci_container.html#github-actions">GitHub Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15_ci_container.html#docker">Docker</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="15_ci_container.html#dockerfile">Dockerfile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="15_ci_container.html#dockerignore">.dockerignore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="15_ci_container.html#docker-desktop">Docker Desktop での確認</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="16_migration.html">実践：既存プロジェクトの移行</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#id2">移行の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#requirements-txt">requirements.txt からの移行</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#pyproject-toml">手順 1：pyproject.toml を作る</a></li>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#id3">手順 2：依存パッケージを取り込む</a></li>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#id4">手順 3：動作を確認して不要なファイルを削除する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#id5">すべてのバージョンを固定した requirements.txt の場合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#poetry">Poetry からの移行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#id6">移行時のチェックリスト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#id7">チームへの導入</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_cheatsheet.html">付録 A コマンド早見表</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#python">Python の管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id1">プロジェクトの作成と依存関係</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id2">ロックと同期</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id3">実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#pip">pip 互換インターフェース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id4">ビルド・ワークスペース・その他</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id5">従来のツールとの対応</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_troubleshooting.html">付録 B トラブルシューティング</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#uv">uv コマンドが見つからない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#uv-self-update">uv self update が失敗する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#python">Python について警告やエラーが出る</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id1">依存関係を解決できない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id2">ロックファイルが古いと言われる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id3">ハードリンクの警告が出る</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#activate-ps1">Activate.ps1 を実行できない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#mypy-setup-cfg">mypy が setup.cfg を読めない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id4">パスが長すぎる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id5">キャッシュが壊れた</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#docker">Docker に接続できない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id6">社内ネットワークで証明書のエラーになる</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_examples.html">付録 C サンプルコード一覧</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id1">サンプルコードの使い方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id2">章ごとのサンプル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id3">ファイルの一覧</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch04-hello-app">ch04_hello_app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch05-wordcount">ch05_wordcount</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch08-script">ch08_script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch12-slugkit">ch12_slugkit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch13-workspace">ch13_workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch15-ci-docker">ch15_ci_docker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#id4">共通の設定ファイル</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id5">サンプルコードの検査</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_e_references.html#uv">uv の公式資料</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_e_references.html#python-pep">Python の標準仕様（PEP）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_e_references.html#id2">その他</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Python uv 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">設定と運用</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>設定と運用<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>この章では、uv の設定ファイルと環境変数、パッケージインデックスの指定、認証、キャッシュの管理、プロキシ環境での注意点など、uv を日常的に運用するうえで必要な知識を説明する。</p>
+<section id="id2">
+<h2>設定ファイル<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>uv の設定は、次の場所に書ける。</p>
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-number">表 39 </span><span class="caption-text">設定ファイルの場所</span><a class="headerlink" href="#id14" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 40.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>種類</p></th>
+<th class="head"><p>場所（Windows）</p></th>
+<th class="head"><p>適用範囲</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>プロジェクト</p></td>
+<td><p>プロジェクトの <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> の <code class="docutils literal notranslate"><span class="pre">[tool.uv]</span></code>、または <code class="docutils literal notranslate"><span class="pre">uv.toml</span></code></p></td>
+<td><p>そのプロジェクト</p></td>
+</tr>
+<tr class="row-odd"><td><p>ユーザー</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">%APPDATA%\uv\uv.toml</span></code></p></td>
+<td><p>そのユーザーのすべての作業</p></td>
+</tr>
+<tr class="row-even"><td><p>システム</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">%PROGRAMDATA%\uv\uv.toml</span></code></p></td>
+<td><p>そのパソコンのすべてのユーザー</p></td>
+</tr>
+</tbody>
+</table>
+<p>macOS と Linux では、ユーザーの設定は <code class="docutils literal notranslate"><span class="pre">~/.config/uv/uv.toml</span></code>、システムの設定は <code class="docutils literal notranslate"><span class="pre">/etc/uv/uv.toml</span></code> に置く。</p>
+<p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> では <code class="docutils literal notranslate"><span class="pre">[tool.uv]</span></code> テーブルの中に書き、<code class="docutils literal notranslate"><span class="pre">uv.toml</span></code> では先頭の <code class="docutils literal notranslate"><span class="pre">[tool.uv]</span></code> を付けずに書く。同じ設定を 2 つの書き方で示す。</p>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">コード 26 </span><span class="caption-text">pyproject.toml に書く場合</span><a class="headerlink" href="#id15" title="Link to this code"></a></div>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">[tool.uv]</span>
+<span class="linenos">2</span><span class="n">link-mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;copy&quot;</span>
+<span class="linenos">3</span><span class="n">python-preference</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;only-managed&quot;</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">コード 27 </span><span class="caption-text">uv.toml に書く場合</span><a class="headerlink" href="#id16" title="Link to this code"></a></div>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">link-mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;copy&quot;</span>
+<span class="linenos">2</span><span class="n">python-preference</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;only-managed&quot;</span>
+</pre></div>
+</div>
+</div>
+<p>同じフォルダーに <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> と <code class="docutils literal notranslate"><span class="pre">uv.toml</span></code> の両方がある場合は、<code class="docutils literal notranslate"><span class="pre">uv.toml</span></code> が優先される（<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> の <code class="docutils literal notranslate"><span class="pre">[tool.uv]</span></code> は無視される）。</p>
+<section id="id3">
+<h3>設定の優先順位<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>同じ項目が複数の場所で設定されている場合は、次の順に優先される。</p>
+<ol class="arabic simple">
+<li><p>コマンドラインのオプション（例：<code class="docutils literal notranslate"><span class="pre">--link-mode</span> <span class="pre">copy</span></code>）</p></li>
+<li><p>環境変数（例：<code class="docutils literal notranslate"><span class="pre">UV_LINK_MODE=copy</span></code>）</p></li>
+<li><p>プロジェクトの設定</p></li>
+<li><p>ユーザーの設定</p></li>
+<li><p>システムの設定</p></li>
+</ol>
+<p>チームで共有したい設定（インデックスなど）はプロジェクトの設定に、自分のパソコンだけの設定（キャッシュの場所など）はユーザーの設定や環境変数に書くとよい。</p>
+</section>
+</section>
+<section id="id4">
+<h2>主な環境変数<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id17">
+<caption><span class="caption-number">表 40 </span><span class="caption-text">uv の主な環境変数</span><a class="headerlink" href="#id17" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>環境変数</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_CACHE_DIR</span></code></p></td>
+<td><p>キャッシュの場所</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_LINK_MODE</span></code></p></td>
+<td><p>キャッシュから環境へのインストール方法（<code class="docutils literal notranslate"><span class="pre">hardlink</span></code>、<code class="docutils literal notranslate"><span class="pre">copy</span></code> など）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_PYTHON</span></code></p></td>
+<td><p>使う Python のバージョン（<code class="docutils literal notranslate"><span class="pre">--python</span></code> と同じ）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_PROJECT_ENVIRONMENT</span></code></p></td>
+<td><p>プロジェクトの仮想環境の場所（既定は <code class="docutils literal notranslate"><span class="pre">.venv</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_DEFAULT_INDEX</span></code></p></td>
+<td><p>既定のパッケージインデックス（既定は PyPI）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_INDEX</span></code></p></td>
+<td><p>追加のパッケージインデックス</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_OFFLINE</span></code></p></td>
+<td><p>ネットワークに接続しない（<code class="docutils literal notranslate"><span class="pre">--offline</span></code> と同じ）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_NO_CACHE</span></code></p></td>
+<td><p>キャッシュを使わない</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_SYSTEM_CERTS</span></code></p></td>
+<td><p>OS の証明書ストアの証明書を使う（<code class="docutils literal notranslate"><span class="pre">--system-certs</span></code> と同じ）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_LOCKED</span></code> / <code class="docutils literal notranslate"><span class="pre">UV_FROZEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--locked</span></code> / <code class="docutils literal notranslate"><span class="pre">--frozen</span></code> と同じ</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_NO_DEV</span></code></p></td>
+<td><p>開発用の依存グループを入れない（<code class="docutils literal notranslate"><span class="pre">--no-dev</span></code> と同じ）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HTTP_PROXY</span></code> / <code class="docutils literal notranslate"><span class="pre">HTTPS_PROXY</span></code> / <code class="docutils literal notranslate"><span class="pre">NO_PROXY</span></code></p></td>
+<td><p>プロキシサーバーの指定</p></td>
+</tr>
+</tbody>
+</table>
+<p>PowerShell で、そのターミナルの中だけ環境変数を設定するには <code class="docutils literal notranslate"><span class="pre">$env:UV_LINK_MODE</span> <span class="pre">=</span> <span class="pre">&quot;copy&quot;</span></code> のようにする。常に設定したい場合は、「システムの詳細設定」→「環境変数」で、ユーザーの環境変数に登録する。</p>
+</section>
+<section id="id5">
+<h2>パッケージインデックス<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>uv は、既定では PyPI（<code class="docutils literal notranslate"><span class="pre">https://pypi.org/simple</span></code>）からパッケージを取得する。社内のパッケージインデックスや、PyTorch のように独自のインデックスで配布されているパッケージを使う場合は、<code class="docutils literal notranslate"><span class="pre">[[tool.uv.index]]</span></code> でインデックスを追加する。</p>
+<section id="id6">
+<h3>特定のパッケージだけを別のインデックスから取得する<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>次の例は、PyTorch を CPU 版のインデックスから取得する設定である。</p>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">コード 28 </span><span class="caption-text">pyproject.toml（抜粋）</span><a class="headerlink" href="#id18" title="Link to this code"></a></div>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">[project]</span>
+<span class="linenos"> 2</span><span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;torch&quot;</span><span class="p">]</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="k">[[tool.uv.index]]</span>
+<span class="linenos"> 5</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;pytorch-cpu&quot;</span>
+<span class="linenos"> 6</span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://download.pytorch.org/whl/cpu&quot;</span>
+<span class="linenos"> 7</span><span class="n">explicit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="k">[tool.uv.sources]</span>
+<span class="linenos">10</span><span class="n">torch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;pytorch-cpu&quot;</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">explicit</span> <span class="pre">=</span> <span class="pre">true</span></code> を付けたインデックスは、<code class="docutils literal notranslate"><span class="pre">[tool.uv.sources]</span></code> で明示したパッケージ（ここでは torch）の取得にだけ使われる。それ以外のパッケージは、これまでどおり PyPI から取得する。</p>
+</section>
+<section id="id7">
+<h3>既定のインデックスを置き換える<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>社内のミラーサーバーなど、PyPI の代わりに使うインデックスがある場合は、<code class="docutils literal notranslate"><span class="pre">default</span> <span class="pre">=</span> <span class="pre">true</span></code> を付ける。</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">[[tool.uv.index]]</span>
+<span class="linenos">2</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;internal&quot;</span>
+<span class="linenos">3</span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://pypi.example.com/simple&quot;</span>
+<span class="linenos">4</span><span class="n">default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>複数のインデックスの扱い<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>複数のインデックスがある場合、uv は既定では、パッケージが最初に見つかったインデックスだけから候補を選ぶ（<code class="docutils literal notranslate"><span class="pre">first-index</span></code> 戦略）。pip のように全インデックスから最新のものを選ぶと、悪意のある人が社内パッケージと同じ名前のパッケージを PyPI に公開した場合に、そちらが選ばれてしまう危険がある（依存関係の混同攻撃）。uv の既定の動作は、この攻撃を防ぐ。</p>
+<p>この動作は <code class="docutils literal notranslate"><span class="pre">index-strategy</span></code> の設定（環境変数 <code class="docutils literal notranslate"><span class="pre">UV_INDEX_STRATEGY</span></code>）で変えられるが、理由が無い限り既定のままにしておく。</p>
+</section>
+</section>
+<section id="id9">
+<h2>認証<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p>認証が必要なインデックスを使う場合は、<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">auth</span> <span class="pre">login</span></code> で認証情報を登録できる。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">auth</span> <span class="n">login</span> <span class="n">pypi</span><span class="p">.</span><span class="n">example</span><span class="p">.</span><span class="n">com</span>
+<span class="linenos">2</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">auth</span> <span class="n">logout</span> <span class="n">pypi</span><span class="p">.</span><span class="n">example</span><span class="p">.</span><span class="n">com</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">auth</span> <span class="pre">login</span></code> を実行すると、ユーザー名とパスワード（またはトークン）を尋ねられる。登録した認証情報は、そのサービスにアクセスするときに自動で使われる。登録先は <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">auth</span> <span class="pre">dir</span></code> で確認できる。</p>
+<p>CI などでは、環境変数で認証情報を渡す。インデックス名が <code class="docutils literal notranslate"><span class="pre">internal</span></code> の場合は、次のようにする（インデックス名を大文字にし、<code class="docutils literal notranslate"><span class="pre">-</span></code> を <code class="docutils literal notranslate"><span class="pre">_</span></code> にした名前を使う）。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="nv">$env:UV_INDEX_INTERNAL_USERNAME</span> <span class="p">=</span> <span class="s2">&quot;user&quot;</span>
+<span class="linenos">2</span><span class="gp">PS&gt; </span><span class="nv">$env:UV_INDEX_INTERNAL_PASSWORD</span> <span class="p">=</span> <span class="s2">&quot;token&quot;</span>
+</pre></div>
+</div>
+<p>認証情報を <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> の URL に直接書いてはいけない。<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> はリポジトリに含めるため、認証情報が漏れてしまう。</p>
+</section>
+<section id="id10">
+<h2>キャッシュ<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>uv は、ダウンロードしたパッケージやビルドしたパッケージをキャッシュに保存し、すべてのプロジェクトで共有する。Windows の既定の場所は <code class="docutils literal notranslate"><span class="pre">%LOCALAPPDATA%\uv\cache</span></code> である。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">cache</span> <span class="nb">dir</span>
+<span class="linenos">2</span><span class="go">C:\Users\user\AppData\Local\uv\cache</span>
+<span class="linenos">3</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">cache</span> <span class="n">size</span> <span class="p">-</span><span class="n">-human</span>
+<span class="linenos">4</span><span class="go">warning: `uv cache size` is experimental and may change without warning. Pass `--preview-features cache-size` to disable this warning.</span>
+<span class="linenos">5</span><span class="go">289.4MiB</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id19">
+<caption><span class="caption-number">表 41 </span><span class="caption-text">キャッシュの管理</span><a class="headerlink" href="#id19" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>コマンド</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">cache</span> <span class="pre">dir</span></code></p></td>
+<td><p>キャッシュの場所を表示する</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">cache</span> <span class="pre">size</span></code></p></td>
+<td><p>キャッシュの大きさを表示する（実験的）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">cache</span> <span class="pre">clean</span></code></p></td>
+<td><p>キャッシュをすべて削除する</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">cache</span> <span class="pre">clean</span> <span class="pre">&lt;パッケージ&gt;</span></code></p></td>
+<td><p>指定したパッケージのキャッシュだけを削除する</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">cache</span> <span class="pre">prune</span></code></p></td>
+<td><p>使われていない古いキャッシュを削除する。定期的に実行しても安全である</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">cache</span> <span class="pre">prune</span> <span class="pre">--ci</span></code></p></td>
+<td><p>CI 向けに、再ダウンロードした方が速いものを削除する（<a class="reference internal" href="15_ci_container.html"><span class="doc">実践：CI とコンテナ</span></a>）</p></td>
+</tr>
+</tbody>
+</table>
+<p>キャッシュを削除しても、プロジェクトの <code class="docutils literal notranslate"><span class="pre">.venv</span></code> は壊れない（インストール方法を <code class="docutils literal notranslate"><span class="pre">symlink</span></code> にしている場合を除く）。次に必要になったときに、パッケージが再びダウンロードされるだけである。</p>
+<section id="id11">
+<h3>キャッシュとドライブ（ハードリンクの警告）<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>Windows では、uv はキャッシュから <code class="docutils literal notranslate"><span class="pre">.venv</span></code> へハードリンクでファイルを配置する。ハードリンクは同じドライブの中でしか作れないため、キャッシュ（C ドライブ）とプロジェクト（D ドライブなど）が別のドライブにあると、次の警告が出てコピーに切り替わる。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+<span class="linenos">2</span>         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+<span class="linenos">3</span>         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+</pre></div>
+</div>
+<p>コピーでも動作に問題はない。インストールが少し遅くなり、ディスクの使用量が増えるだけである。対処方法は 2 つある。</p>
+<ul class="simple">
+<li><p><strong>コピーを使うと明示する</strong>：環境変数 <code class="docutils literal notranslate"><span class="pre">UV_LINK_MODE</span></code> を <code class="docutils literal notranslate"><span class="pre">copy</span></code> にするか、ユーザーの <code class="docutils literal notranslate"><span class="pre">uv.toml</span></code> に <code class="docutils literal notranslate"><span class="pre">link-mode</span> <span class="pre">=</span> <span class="pre">&quot;copy&quot;</span></code> を書く。警告が出なくなる。</p></li>
+<li><p><strong>キャッシュをプロジェクトと同じドライブに置く</strong>：環境変数 <code class="docutils literal notranslate"><span class="pre">UV_CACHE_DIR</span></code> を <code class="docutils literal notranslate"><span class="pre">D:\uv-cache</span></code> などにする。ハードリンクが使えるようになり、速さとディスクの節約という利点を得られる。</p></li>
+</ul>
+<p>警告の文中の <code class="docutils literal notranslate"><span class="pre">export</span></code> は bash の書き方である。PowerShell では <code class="docutils literal notranslate"><span class="pre">$env:UV_LINK_MODE</span> <span class="pre">=</span> <span class="pre">&quot;copy&quot;</span></code> と書く。</p>
+<p>本書の動作確認環境もプロジェクトが D ドライブにあったため、この警告が出た。本書の出力例は、<code class="docutils literal notranslate"><span class="pre">UV_LINK_MODE</span></code> を <code class="docutils literal notranslate"><span class="pre">copy</span></code> にして取得している。</p>
+</section>
+</section>
+<section id="id12">
+<h2>プロキシと証明書<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<p>会社のネットワークなどでプロキシサーバーを経由する必要がある場合は、環境変数 <code class="docutils literal notranslate"><span class="pre">HTTPS_PROXY</span></code> にプロキシサーバーを設定する。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="nv">$env:HTTPS_PROXY</span> <span class="p">=</span> <span class="s2">&quot;http://proxy.example.com:8080&quot;</span>
+</pre></div>
+</div>
+<p>プロキシサーバーが通信の内容を検査するために独自の証明書を使っている場合は、証明書の検証でエラーになることがある。この証明書が Windows の証明書ストアに登録されていれば、<code class="docutils literal notranslate"><span class="pre">--system-certs</span></code> を付けるか、環境変数 <code class="docutils literal notranslate"><span class="pre">UV_SYSTEM_CERTS</span></code> を <code class="docutils literal notranslate"><span class="pre">1</span></code> にすると、uv が OS の証明書ストアを使うようになり、エラーが解消する。</p>
+</section>
+<section id="id13">
+<h2>ネットワークに接続しない<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">--offline</span></code> を付けると、uv はネットワークに接続せず、キャッシュにあるパッケージだけで処理する。飛行機の中など、ネットワークが使えない場所で作業する場合に使う。キャッシュに無いパッケージが必要な場合はエラーになる。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="13_workspaces.html" class="btn btn-neutral float-left" title="ワークスペース" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="15_ci_container.html" class="btn btn-neutral float-right" title="実践：CI とコンテナ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

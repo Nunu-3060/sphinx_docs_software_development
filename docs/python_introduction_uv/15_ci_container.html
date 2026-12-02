@@ -1,0 +1,766 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>実践：CI とコンテナ &mdash; Python uv 入門 1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=8f336e02" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=9323331b"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="実践：既存プロジェクトの移行" href="16_migration.html" />
+    <link rel="prev" title="設定と運用" href="14_configuration.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Python uv 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">目次</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="00_introduction.html">はじめに</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id2">本書の目的</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id3">対象読者と前提知識</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id4">動作確認環境</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id5">本書の表記</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id6">本書の読み方</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="01_what_is_uv.html">uv とは</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id1">uv の概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id2">従来のツールの課題</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id3">従来のツールとの対応</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id4">uv の特徴</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id5">速い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id6">再現性が高い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id7">1 つのツールで完結する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id8">標準に従っている</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id9">注意点</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02_installation.html">インストールと初期設定</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id2">インストール方法の比較</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id3">スタンドアロンインストーラーで入れる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#pip">pip で入れる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id4">インストールの確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#uv">uv の更新</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id5">シェル補完の設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id6">アンインストール</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03_python_versions.html">Python のバージョン管理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#uv-2-python">uv が扱う 2 種類の Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id1">利用できる Python の一覧</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id2">Python のインストール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id3">インストールの確認と削除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id4">使う Python の探し方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#python-version">バージョンの固定（.python-version）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#requires-python">requires-python との関係</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id5">一時的に別のバージョンを使う</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04_create_project.html">プロジェクトの作成</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id2">最初のプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id3">生成されるファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id4">最初の実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id5">プロジェクトの構成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id6">プロジェクトの形式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04_create_project.html#id7">どの形式を選ぶか</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#authors">authors の自動入力に注意する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id8">その他のオプション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id9">サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05_dependencies.html">依存関係の管理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#id2">依存パッケージの追加</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#id3">バージョンの条件を指定する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#pypi">PyPI 以外から追加する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#id4">開発用の依存パッケージ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="05_dependencies.html#id5">依存グループ</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#extras">オプションの依存関係（extras）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#id6">依存パッケージの削除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#uv-tree">依存関係の確認（uv tree）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_dependencies.html#id7">サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06_lock_and_sync.html">ロックファイルと同期</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id2">3 つのファイルの役割</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#uv-lock">uv.lock の中身</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id3">ロックファイルの更新（uv lock）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#uv-sync">環境の同期（uv sync）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#locked-frozen">--locked と --frozen の違い</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id4">依存パッケージの更新</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#requirements-txt-uv-export">requirements.txt への出力（uv export）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id5">チームでの運用</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="07_run.html">コマンドの実行</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#uv-run">uv run の基本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id2">uv run の仕組み</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id3">サンプルコードの実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#with">一時的にパッケージを追加して実行する（--with）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id4">uv run の主なオプション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id5">仮想環境を有効化する方法との比較</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#vs-code">VS Code との連携</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="08_scripts.html">単体スクリプトの実行</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#pep-723">インラインスクリプトメタデータ（PEP 723）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id2">スクリプトの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id3">スクリプトの実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id4">スクリプトのロック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id5">メタデータを書かずに実行する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#macos-linux">ファイル名だけで実行する（macOS と Linux）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id6">スクリプトかプロジェクトか</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09_tools.html">ツールの利用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#uvx">uvx でツールを実行する</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09_tools.html#id2">バージョンの指定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09_tools.html#id3">コマンド名とパッケージ名が異なる場合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#uvx-uv-run">uvx と uv run の使い分け</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#id4">ツールのインストール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#id5">ツールの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#pipx">pipx との比較</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10_dev_tools.html">開発ツールとの連携</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#id2">開発ツールを依存グループで管理する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#id3">テストの実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#id4">型検査とリンター</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#pyproject-toml">ツールの設定は pyproject.toml にまとめる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#uv">uv に組み込まれた開発支援コマンド（実験的）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="10_dev_tools.html#uv-format">uv format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="10_dev_tools.html#uv-check">uv check</a></li>
+<li class="toctree-l3"><a class="reference internal" href="10_dev_tools.html#uv-audit">uv audit</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11_pip_interface.html">pip 互換インターフェース</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#id1">pip 互換インターフェースとは</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-venv">仮想環境の作成（uv venv）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-pip-install">パッケージのインストール（uv pip install）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#id2">パッケージの確認と削除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-pip-compile">バージョンの固定（uv pip compile）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-pip-sync">環境の同期（uv pip sync）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#id3">pip との主な違い</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="12_build_publish.html">パッケージのビルドと公開</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#id2">ライブラリの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#id3">ビルドバックエンド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#uv-build">ビルド（uv build）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#uv-version">バージョンの管理（uv version）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#uv-publish">公開（uv publish）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12_build_publish.html#pypi">PyPI の認証</a></li>
+<li class="toctree-l3"><a class="reference internal" href="12_build_publish.html#testpypi">TestPyPI で試す</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="13_workspaces.html">ワークスペース</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id2">ワークスペースとは</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id3">ワークスペースの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id4">メンバーへの依存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id5">ワークスペースでの操作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id6">ワークスペースを使うべき場面</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="14_configuration.html">設定と運用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id2">設定ファイル</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="14_configuration.html#id3">設定の優先順位</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id4">主な環境変数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id5">パッケージインデックス</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="14_configuration.html#id6">特定のパッケージだけを別のインデックスから取得する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="14_configuration.html#id7">既定のインデックスを置き換える</a></li>
+<li class="toctree-l3"><a class="reference internal" href="14_configuration.html#id8">複数のインデックスの扱い</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id9">認証</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id10">キャッシュ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="14_configuration.html#id11">キャッシュとドライブ（ハードリンクの警告）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id12">プロキシと証明書</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id13">ネットワークに接続しない</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">実践：CI とコンテナ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#web-api">サンプルの Web API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">CI と本番環境での基本方針</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#github-actions">GitHub Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#docker">Docker</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dockerfile">Dockerfile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dockerignore">.dockerignore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#docker-desktop">Docker Desktop での確認</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="16_migration.html">実践：既存プロジェクトの移行</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#id2">移行の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#requirements-txt">requirements.txt からの移行</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#pyproject-toml">手順 1：pyproject.toml を作る</a></li>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#id3">手順 2：依存パッケージを取り込む</a></li>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#id4">手順 3：動作を確認して不要なファイルを削除する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#id5">すべてのバージョンを固定した requirements.txt の場合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#poetry">Poetry からの移行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#id6">移行時のチェックリスト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#id7">チームへの導入</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_cheatsheet.html">付録 A コマンド早見表</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#python">Python の管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id1">プロジェクトの作成と依存関係</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id2">ロックと同期</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id3">実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#pip">pip 互換インターフェース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id4">ビルド・ワークスペース・その他</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id5">従来のツールとの対応</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_troubleshooting.html">付録 B トラブルシューティング</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#uv">uv コマンドが見つからない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#uv-self-update">uv self update が失敗する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#python">Python について警告やエラーが出る</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id1">依存関係を解決できない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id2">ロックファイルが古いと言われる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id3">ハードリンクの警告が出る</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#activate-ps1">Activate.ps1 を実行できない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#mypy-setup-cfg">mypy が setup.cfg を読めない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id4">パスが長すぎる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id5">キャッシュが壊れた</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#docker">Docker に接続できない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id6">社内ネットワークで証明書のエラーになる</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_examples.html">付録 C サンプルコード一覧</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id1">サンプルコードの使い方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id2">章ごとのサンプル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id3">ファイルの一覧</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch04-hello-app">ch04_hello_app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch05-wordcount">ch05_wordcount</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch08-script">ch08_script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch12-slugkit">ch12_slugkit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch13-workspace">ch13_workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch15-ci-docker">ch15_ci_docker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#id4">共通の設定ファイル</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id5">サンプルコードの検査</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_e_references.html#uv">uv の公式資料</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_e_references.html#python-pep">Python の標準仕様（PEP）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_e_references.html#id2">その他</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Python uv 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">実践：CI とコンテナ</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ci">
+<h1>実践：CI とコンテナ<a class="headerlink" href="#ci" title="Link to this heading"></a></h1>
+<p>uv の速さと再現性は、CI（継続的インテグレーション）やコンテナで特に役立つ。この章では、GitHub Actions と Docker で uv を使う方法を、サンプルコード <code class="docutils literal notranslate"><span class="pre">examples/ch15_ci_docker</span></code> を使って説明する。</p>
+<section id="web-api">
+<h2>サンプルの Web API<a class="headerlink" href="#web-api" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">examples/ch15_ci_docker</span></code> は、FastAPI で作った小さな Web API である。<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">init</span> <span class="pre">--package</span></code> で作成し、fastapi と uvicorn を依存パッケージに、pytest、httpx2、mypy を開発用の依存グループに追加した。</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">コード 29 </span><span class="caption-text">examples/ch15_ci_docker/src/hello_api/__init__.py</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="sd">&quot;&quot;&quot;Docker イメージと CI の例に使う、小さな Web API である。</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="sd">エンドポイント:</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="sd">* GET /health … 動作確認用。{&quot;status&quot;: &quot;ok&quot;} を返す</span>
+<span class="linenos"> 6</span><span class="sd">* GET /hello/{name} … あいさつを返す</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">実行方法（このプロジェクトのフォルダーで実行する）::</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    uv run hello-api</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">ブラウザーで http://127.0.0.1:8000/hello/uv を開くと結果を確認できる。</span>
+<span class="linenos">13</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span><span class="kn">import</span><span class="w"> </span><span class="nn">uvicorn</span>
+<span class="linenos">18</span><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;hello-api&quot;</span><span class="p">)</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span><span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/health&quot;</span><span class="p">)</span>
+<span class="linenos">24</span><span class="k">def</span><span class="w"> </span><span class="nf">health</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="linenos">25</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;動作確認用のエンドポイントである。&quot;&quot;&quot;</span>
+<span class="linenos">26</span>    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;ok&quot;</span><span class="p">}</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span><span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/hello/</span><span class="si">{name}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">30</span><span class="k">def</span><span class="w"> </span><span class="nf">hello</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="linenos">31</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;名前を受け取り、あいさつを返す。&quot;&quot;&quot;</span>
+<span class="linenos">32</span>    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">}</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span>
+<span class="linenos">35</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">36</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;uvicorn で Web API を起動する。</span>
+<span class="linenos">37</span>
+<span class="linenos">38</span><span class="sd">    待ち受けるアドレスとポートは、環境変数 HOST と PORT で変更できる。</span>
+<span class="linenos">39</span><span class="sd">    Docker のコンテナ内では、外部から接続できるよう HOST=0.0.0.0 を指定する。</span>
+<span class="linenos">40</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">41</span>    <span class="n">host</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;HOST&quot;</span><span class="p">,</span> <span class="s2">&quot;127.0.0.1&quot;</span><span class="p">)</span>
+<span class="linenos">42</span>    <span class="n">port</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;PORT&quot;</span><span class="p">,</span> <span class="s2">&quot;8000&quot;</span><span class="p">))</span>
+<span class="linenos">43</span>    <span class="n">uvicorn</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">コード 30 </span><span class="caption-text">examples/ch15_ci_docker/pyproject.toml</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">[project]</span>
+<span class="linenos"> 2</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;hello-api&quot;</span>
+<span class="linenos"> 3</span><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span>
+<span class="linenos"> 4</span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Docker と CI の例に使う小さな Web API&quot;</span>
+<span class="linenos"> 5</span><span class="n">readme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;README.md&quot;</span>
+<span class="linenos"> 6</span><span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&gt;=3.14&quot;</span>
+<span class="linenos"> 7</span><span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="s2">&quot;fastapi&gt;=0.165.0&quot;</span><span class="p">,</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="s2">&quot;uvicorn&gt;=0.55.0&quot;</span><span class="p">,</span>
+<span class="linenos">10</span><span class="p">]</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="k">[project.scripts]</span>
+<span class="linenos">13</span><span class="n">hello-api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;hello_api:main&quot;</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="k">[build-system]</span>
+<span class="linenos">16</span><span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;uv_build&gt;=0.13.12,&lt;0.14.0&quot;</span><span class="p">]</span>
+<span class="linenos">17</span><span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;uv_build&quot;</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="k">[dependency-groups]</span>
+<span class="linenos">20</span><span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="linenos">21</span><span class="w">    </span><span class="s2">&quot;httpx2&gt;=2.17.0&quot;</span><span class="p">,</span>
+<span class="linenos">22</span><span class="w">    </span><span class="s2">&quot;mypy&gt;=2.4.1&quot;</span><span class="p">,</span>
+<span class="linenos">23</span><span class="w">    </span><span class="s2">&quot;pytest&gt;=9.2.0&quot;</span><span class="p">,</span>
+<span class="linenos">24</span><span class="p">]</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="k">[tool.pytest]</span>
+<span class="linenos">27</span><span class="n">testpaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;tests&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>手元では、次のように起動とテストができる。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="nb">cd </span><span class="n">examples</span><span class="p">\</span><span class="n">ch15_ci_docker</span>
+<span class="linenos">2</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">run</span> <span class="n">hello-api</span>
+<span class="linenos">3</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">run</span> <span class="n">pytest</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">hello-api</span></code> で起動した後、ブラウザーで <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8000/hello/uv</span></code> を開くと、<code class="docutils literal notranslate"><span class="pre">{&quot;message&quot;:&quot;Hello,</span> <span class="pre">uv!&quot;}</span></code> が表示される。終了するには Ctrl+C を押す。</p>
+</section>
+<section id="id1">
+<h2>CI と本番環境での基本方針<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>CI やコンテナで uv を使う場合は、次の 3 点を守る。</p>
+<ul class="simple">
+<li><p><strong>uv のバージョンを固定する</strong>：uv は更新が速いため、バージョンが変わると出力や挙動が変わることがある。手元と同じバージョンに固定する。</p></li>
+<li><p><strong>--locked を使う</strong>：<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--locked</span></code> で、<code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> が <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> と合っていない場合にエラーにする。<code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> の更新忘れを検出でき、CI がロックファイルを勝手に書き換えることもない（<a class="reference internal" href="06_lock_and_sync.html"><span class="doc">ロックファイルと同期</span></a>）。</p></li>
+<li><p><strong>キャッシュを活用する</strong>：ダウンロードしたパッケージを CI のキャッシュや Docker のキャッシュに残し、2 回目以降の実行を速くする。</p></li>
+</ul>
+</section>
+<section id="github-actions">
+<h2>GitHub Actions<a class="headerlink" href="#github-actions" title="Link to this heading"></a></h2>
+<p>GitHub Actions では、公式のアクション <code class="docutils literal notranslate"><span class="pre">astral-sh/setup-uv</span></code> で uv をインストールする。サンプルのワークフローを示す。</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">コード 31 </span><span class="caption-text">examples/ch15_ci_docker/.github/workflows/ci.yml</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># hello-api の CI（GitHub Actions）の設定である。</span>
+<span class="linenos"> 2</span><span class="c1"># 実際のリポジトリでは、リポジトリの直下の .github/workflows/ に置く。</span>
+<span class="linenos"> 3</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CI</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="nt">on</span><span class="p">:</span>
+<span class="linenos"> 6</span><span class="w">  </span><span class="nt">push</span><span class="p">:</span>
+<span class="linenos"> 7</span><span class="w">    </span><span class="nt">branches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">main</span><span class="p p-Indicator">]</span>
+<span class="linenos"> 8</span><span class="w">  </span><span class="nt">pull_request</span><span class="p">:</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="nt">jobs</span><span class="p">:</span>
+<span class="linenos">11</span><span class="w">  </span><span class="nt">test</span><span class="p">:</span>
+<span class="linenos">12</span><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test (${{ matrix.os }})</span>
+<span class="linenos">13</span><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ matrix.os }}</span>
+<span class="linenos">14</span><span class="w">    </span><span class="nt">strategy</span><span class="p">:</span>
+<span class="linenos">15</span><span class="w">      </span><span class="nt">matrix</span><span class="p">:</span>
+<span class="linenos">16</span><span class="w">        </span><span class="nt">os</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ubuntu-latest</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">windows-latest</span><span class="p p-Indicator">]</span>
+<span class="linenos">17</span><span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="linenos">18</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Check out the repository</span>
+<span class="linenos">19</span><span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v7</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Install uv</span>
+<span class="linenos">22</span><span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">astral-sh/setup-uv@v10</span>
+<span class="linenos">23</span><span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="linenos">24</span><span class="w">          </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;0.13.12&quot;</span><span class="w">   </span><span class="c1"># uv のバージョンを固定する</span>
+<span class="linenos">25</span><span class="w">          </span><span class="nt">enable-cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">   </span><span class="c1"># uv のキャッシュを GitHub Actions のキャッシュに保存する</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Install Python</span>
+<span class="linenos">28</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uv python install</span><span class="w">   </span><span class="c1"># .python-version のバージョンを入れる</span>
+<span class="linenos">29</span>
+<span class="linenos">30</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Install the project</span>
+<span class="linenos">31</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uv sync --locked</span><span class="w">    </span><span class="c1"># uv.lock が古い場合は失敗させる</span>
+<span class="linenos">32</span>
+<span class="linenos">33</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Run tests</span>
+<span class="linenos">34</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uv run pytest</span>
+<span class="linenos">35</span>
+<span class="linenos">36</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Run type checks</span>
+<span class="linenos">37</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uv run mypy --strict src tests</span>
+<span class="linenos">38</span>
+<span class="linenos">39</span><span class="w">  </span><span class="nt">docker</span><span class="p">:</span>
+<span class="linenos">40</span><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker build</span>
+<span class="linenos">41</span><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="linenos">42</span><span class="w">    </span><span class="nt">needs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test</span>
+<span class="linenos">43</span><span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="linenos">44</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Check out the repository</span>
+<span class="linenos">45</span><span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v7</span>
+<span class="linenos">46</span>
+<span class="linenos">47</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Build the image</span>
+<span class="linenos">48</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker build -t hello-api .</span>
+<span class="linenos">49</span>
+<span class="linenos">50</span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Run the image and call the API</span>
+<span class="linenos">51</span><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="linenos">52</span><span class="w">          </span><span class="no">docker run --detach --rm --name hello-api -p 8000:8000 hello-api</span>
+<span class="linenos">53</span><span class="w">          </span><span class="no">sleep 3</span>
+<span class="linenos">54</span><span class="w">          </span><span class="no">curl --fail http://127.0.0.1:8000/health</span>
+<span class="linenos">55</span><span class="w">          </span><span class="no">docker stop hello-api</span>
+</pre></div>
+</div>
+</div>
+<p>ワークフローのファイルは、実際にはリポジトリの直下の <code class="docutils literal notranslate"><span class="pre">.github/workflows/</span></code> フォルダーに置く。サンプルでは、説明のためにプロジェクトのフォルダーの中に置いている。</p>
+<p><code class="docutils literal notranslate"><span class="pre">test</span></code> ジョブ（11～37 行目）の各ステップの内容は次のとおりである。</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">表 42 </span><span class="caption-text">test ジョブのステップ</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ステップ</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Check out the repository</p></td>
+<td><p>リポジトリの内容を取得する</p></td>
+</tr>
+<tr class="row-odd"><td><p>Install uv</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">astral-sh/setup-uv</span></code> で uv をインストールする。<code class="docutils literal notranslate"><span class="pre">version</span></code> で uv のバージョンを固定し、<code class="docutils literal notranslate"><span class="pre">enable-cache</span></code> で uv のキャッシュを GitHub Actions のキャッシュに保存する</p></td>
+</tr>
+<tr class="row-even"><td><p>Install Python</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">python</span> <span class="pre">install</span></code> で、<code class="docutils literal notranslate"><span class="pre">.python-version</span></code> に書かれたバージョンの Python を入れる</p></td>
+</tr>
+<tr class="row-odd"><td><p>Install the project</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--locked</span></code> で、依存パッケージと開発用のツールを入れる</p></td>
+</tr>
+<tr class="row-even"><td><p>Run tests / Run type checks</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> でテストと型検査を行う</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">strategy.matrix</span></code> で、Ubuntu と Windows の両方でテストしている。<code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> はすべての OS に対応しているため、どちらでも同じロックファイルを使える。</p>
+<p>setup-uv の主な入力を示す。</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">表 43 </span><span class="caption-text">astral-sh/setup-uv の主な入力</span><a class="headerlink" href="#id6" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>入力</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></td>
+<td><p>インストールする uv のバージョン。省略すると、<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> などに書かれた uv の必要バージョンか、最新版を使う</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enable-cache</span></code></p></td>
+<td><p>uv のキャッシュを GitHub Actions のキャッシュに保存する。既定値は <code class="docutils literal notranslate"><span class="pre">auto</span></code>（GitHub が用意するランナーでは有効）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python-version</span></code></p></td>
+<td><p>使う Python のバージョン（環境変数 <code class="docutils literal notranslate"><span class="pre">UV_PYTHON</span></code> に設定される）。複数のバージョンでテストする場合に、matrix と組み合わせて使う</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">activate-environment</span></code></p></td>
+<td><p>仮想環境を作って有効化し、以降のステップで <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> なしでコマンドを使えるようにする</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>執筆時点では、<code class="docutils literal notranslate"><span class="pre">astral-sh/setup-uv</span></code> の最新版は v10.4.1、<code class="docutils literal notranslate"><span class="pre">actions/checkout</span></code> の最新版は v7.0.1 である。サンプルでは <code class="docutils literal notranslate"><span class="pre">&#64;v10</span></code> のようにメジャーバージョンで指定した。供給網攻撃への対策として、<code class="docutils literal notranslate"><span class="pre">&#64;</span></code> の後ろをコミットのハッシュ値にして完全に固定する方法もある。</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">docker</span></code> ジョブ（39～55 行目）は、<code class="docutils literal notranslate"><span class="pre">test</span></code> ジョブが成功した後に、Docker のイメージを作って起動し、API が応答するかを確認する。Docker のイメージについては次の節で説明する。</p>
+</section>
+<section id="docker">
+<h2>Docker<a class="headerlink" href="#docker" title="Link to this heading"></a></h2>
+<p>uv は Docker のイメージを公式に提供している。</p>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 44 </span><span class="caption-text">uv の公式イメージの例</span><a class="headerlink" href="#id7" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イメージ</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ghcr.io/astral-sh/uv:0.13.12</span></code></p></td>
+<td><p>uv の実行ファイルだけを含む最小のイメージ。他のイメージに uv をコピーするために使う</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ghcr.io/astral-sh/uv:0.13.12-python3.14-trixie-slim</span></code></p></td>
+<td><p>Debian（trixie）の slim イメージに、Python 3.14 と uv を入れたもの</p></td>
+</tr>
+</tbody>
+</table>
+<section id="dockerfile">
+<h3>Dockerfile<a class="headerlink" href="#dockerfile" title="Link to this heading"></a></h3>
+<p>サンプルの Dockerfile は、2 段階（マルチステージ）で構成している（<a class="reference internal" href="#fig-docker-stages"><span class="std std-numref">図 7</span></a>）。</p>
+<figure class="align-center" id="id8">
+<span id="fig-docker-stages"></span><div class="graphviz"><object data="_images/graphviz-74c8512e51e99cdb619f10b78da0faee45731b4b.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph stages {
+    rankdir=LR;
+    node [shape=box, style=&quot;rounded,filled&quot;, fontsize=11];
+    edge [fontsize=10, color=&quot;#666666&quot;];
+
+    subgraph cluster_builder {
+        label=&quot;builder ステージ\nuv:0.13.12-python3.14-trixie-slim&quot;;
+        fontsize=11;
+        style=&quot;rounded,dashed&quot;;
+        deps [label=&quot;1. 依存パッケージを入れる\nuv sync --no-install-project&quot;, fillcolor=&quot;#fef7e0&quot;];
+        app [label=&quot;2. アプリケーションを入れる\nuv sync&quot;, fillcolor=&quot;#fef7e0&quot;];
+        deps -&gt; app;
+    }
+
+    subgraph cluster_runtime {
+        label=&quot;実行用ステージ\npython:3.14-slim-trixie&quot;;
+        fontsize=11;
+        style=&quot;rounded&quot;;
+        venv [label=&quot;/app/.venv\n（uv は含まない）&quot;, fillcolor=&quot;#e6f4ea&quot;];
+    }
+
+    app -&gt; venv [label=&quot;/app/.venv\nだけをコピー&quot;];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 7 </span><span class="caption-text">マルチステージビルドの構成</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-number">コード 32 </span><span class="caption-text">examples/ch15_ci_docker/Dockerfile</span><a class="headerlink" href="#id9" title="Link to this code"></a></div>
+<div class="highlight-dockerfile notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c"># hello-api の Docker イメージを作る Dockerfile である。</span>
+<span class="linenos"> 2</span><span class="c">#</span>
+<span class="linenos"> 3</span><span class="c"># 作成と実行（このフォルダーで実行する）:</span>
+<span class="linenos"> 4</span><span class="c">#   docker build -t hello-api .</span>
+<span class="linenos"> 5</span><span class="c">#   docker run --rm -p 8000:8000 hello-api</span>
+<span class="linenos"> 6</span><span class="c">#</span>
+<span class="linenos"> 7</span><span class="c"># 2 段階（マルチステージ）で構成する。</span>
+<span class="linenos"> 8</span><span class="c">#   1. builder: uv を使って /app/.venv に依存パッケージとアプリケーションを入れる</span>
+<span class="linenos"> 9</span><span class="c">#   2. 実行用: uv を含まない Python のイメージに /app/.venv だけをコピーする</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="c"># ---- 1. builder ステージ ----------------------------------------------------</span>
+<span class="linenos">12</span><span class="c"># uv と Python 3.14 が入った公式イメージ。uv のバージョンを固定する</span>
+<span class="linenos">13</span><span class="k">FROM</span><span class="w"> </span><span class="s">ghcr.io/astral-sh/uv:0.13.12-python3.14-trixie-slim</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="c"># UV_COMPILE_BYTECODE: インストール時に .pyc を作り、起動を速くする</span>
+<span class="linenos">16</span><span class="c"># UV_LINK_MODE: キャッシュのマウントとは別のファイルシステムになるため、コピーでインストールする</span>
+<span class="linenos">17</span><span class="c"># UV_PYTHON_DOWNLOADS: イメージ内の Python を使い、uv に Python をダウンロードさせない</span>
+<span class="linenos">18</span><span class="c"># UV_NO_DEV: 開発用の依存グループ（dev）を入れない</span>
+<span class="linenos">19</span><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_COMPILE_BYTECODE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="linenos">20</span><span class="w">    </span><span class="nv">UV_LINK_MODE</span><span class="o">=</span>copy<span class="w"> </span><span class="se">\</span>
+<span class="linenos">21</span><span class="w">    </span><span class="nv">UV_PYTHON_DOWNLOADS</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="linenos">22</span><span class="w">    </span><span class="nv">UV_NO_DEV</span><span class="o">=</span><span class="m">1</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="c"># 依存パッケージだけを先に入れる。</span>
+<span class="linenos">27</span><span class="c"># uv.lock と pyproject.toml が変わらない限り、この層はキャッシュが再利用される</span>
+<span class="linenos">28</span><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
+<span class="linenos">29</span><span class="w">    </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>bind,source<span class="o">=</span>uv.lock,target<span class="o">=</span>uv.lock<span class="w"> </span><span class="se">\</span>
+<span class="linenos">30</span><span class="w">    </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>bind,source<span class="o">=</span>pyproject.toml,target<span class="o">=</span>pyproject.toml<span class="w"> </span><span class="se">\</span>
+<span class="linenos">31</span><span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--no-install-project<span class="w"> </span>--no-editable
+<span class="linenos">32</span>
+<span class="linenos">33</span><span class="c"># アプリケーションのソースをコピーし、アプリケーション自体を入れる。</span>
+<span class="linenos">34</span><span class="c"># --no-editable により、ソースへの参照ではなく .venv 内にコピーして入れる</span>
+<span class="linenos">35</span><span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/app
+<span class="linenos">36</span><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
+<span class="linenos">37</span><span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--no-editable
+<span class="linenos">38</span>
+<span class="linenos">39</span><span class="c"># ---- 2. 実行用ステージ ------------------------------------------------------</span>
+<span class="linenos">40</span><span class="c"># builder と同じ Debian（trixie）・同じ Python のバージョンのイメージを使う</span>
+<span class="linenos">41</span><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.14-slim-trixie</span>
+<span class="linenos">42</span>
+<span class="linenos">43</span><span class="c"># root 以外のユーザーで実行する</span>
+<span class="linenos">44</span><span class="k">RUN</span><span class="w"> </span>useradd<span class="w"> </span>--create-home<span class="w"> </span>--uid<span class="w"> </span><span class="m">1000</span><span class="w"> </span>app
+<span class="linenos">45</span><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>builder<span class="w"> </span>--chown<span class="o">=</span>app:app<span class="w"> </span>/app/.venv<span class="w"> </span>/app/.venv
+<span class="linenos">46</span><span class="k">USER</span><span class="w"> </span><span class="s">app</span>
+<span class="linenos">47</span>
+<span class="linenos">48</span><span class="c"># .venv の bin を PATH の先頭に置き、仮想環境の python とコマンドを使う</span>
+<span class="linenos">49</span><span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;/app/.venv/bin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="linenos">50</span><span class="w">    </span><span class="nv">HOST</span><span class="o">=</span><span class="m">0</span>.0.0.0<span class="w"> </span><span class="se">\</span>
+<span class="linenos">51</span><span class="w">    </span><span class="nv">PORT</span><span class="o">=</span><span class="m">8000</span>
+<span class="linenos">52</span><span class="k">EXPOSE</span><span class="w"> </span><span class="s">8000</span>
+<span class="linenos">53</span>
+<span class="linenos">54</span><span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;hello-api&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>ポイントは次のとおりである。</p>
+<ul class="simple">
+<li><p><strong>依存パッケージを先に入れる（28～31 行目）</strong>：<code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> と <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> だけをマウントして、依存パッケージを入れる。アプリケーションのソースコードを変更しても、<code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> が変わらない限りこの層はキャッシュが再利用されるため、再ビルドが速い。</p></li>
+<li><p><strong>キャッシュマウント</strong>（<code class="docutils literal notranslate"><span class="pre">--mount=type=cache</span></code>）：uv のキャッシュを Docker のビルドキャッシュに保存する。依存パッケージを変更した場合も、変更していないパッケージは再ダウンロードしない。</p></li>
+<li><p><strong>--locked</strong>：<code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> と合っていなければビルドを失敗させる。</p></li>
+<li><p><strong>--no-editable</strong>：アプリケーションを編集可能な形ではなく、<code class="docutils literal notranslate"><span class="pre">.venv</span></code> の中にコピーして入れる。ソースコードが無くても <code class="docutils literal notranslate"><span class="pre">.venv</span></code> だけで動くため、実行用ステージには <code class="docutils literal notranslate"><span class="pre">.venv</span></code> だけをコピーすればよい。</p></li>
+<li><p><strong>実行用ステージに uv を含めない</strong>：実行に uv は不要なので、Python の公式イメージに <code class="docutils literal notranslate"><span class="pre">.venv</span></code> だけをコピーする。イメージが小さくなり、攻撃の対象となるものも減る。</p></li>
+<li><p><strong>同じ Python を使う</strong>：<code class="docutils literal notranslate"><span class="pre">.venv</span></code> は作ったときの Python のパスを記録しているため、builder と実行用ステージで、Python のバージョンと置き場所（<code class="docutils literal notranslate"><span class="pre">/usr/local/bin/python3.14</span></code>）をそろえる必要がある。</p></li>
+<li><p><strong>root 以外のユーザーで実行する（43～46 行目）</strong>：コンテナが乗っ取られた場合の被害を小さくする。</p></li>
+</ul>
+</section>
+<section id="dockerignore">
+<h3>.dockerignore<a class="headerlink" href="#dockerignore" title="Link to this heading"></a></h3>
+<p>手元の <code class="docutils literal notranslate"><span class="pre">.venv</span></code> は Windows 用であり、Linux のコンテナでは使えない。<code class="docutils literal notranslate"><span class="pre">COPY</span> <span class="pre">.</span> <span class="pre">/app</span></code> で <code class="docutils literal notranslate"><span class="pre">.venv</span></code> がイメージに入らないよう、<code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code> で除外する。</p>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-number">コード 33 </span><span class="caption-text">examples/ch15_ci_docker/.dockerignore</span><a class="headerlink" href="#id10" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span># イメージに含めないファイル。特に .venv は Windows 用のため、コンテナでは使えない
+<span class="linenos">2</span>.venv/
+<span class="linenos">3</span>dist/
+<span class="linenos">4</span>__pycache__/
+<span class="linenos">5</span>.mypy_cache/
+<span class="linenos">6</span>.pytest_cache/
+<span class="linenos">7</span>.github/
+</pre></div>
+</div>
+</div>
+</section>
+<section id="docker-desktop">
+<h3>Docker Desktop での確認<a class="headerlink" href="#docker-desktop" title="Link to this heading"></a></h3>
+<p>Docker Desktop を起動してから、プロジェクトのフォルダーでイメージを作る。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="nb">cd </span><span class="n">examples</span><span class="p">\</span><span class="n">ch15_ci_docker</span>
+<span class="linenos">2</span><span class="gp">PS&gt; </span><span class="n">docker</span> <span class="n">build</span> <span class="n">-t</span> <span class="n">hello-api</span> <span class="p">.</span>
+<span class="linenos">3</span><span class="gp">PS&gt; </span><span class="n">docker</span> <span class="n">images</span> <span class="n">hello-api</span> <span class="p">-</span><span class="n">-format</span> <span class="s2">&quot;{{.Repository}} {{.Size}}&quot;</span>
+<span class="linenos">4</span><span class="go">hello-api 204MB</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">build</span></code> の出力は長いため省略した。ビルドの途中で、<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> の出力（<code class="docutils literal notranslate"><span class="pre">Installed</span> <span class="pre">...</span> <span class="pre">packages</span></code>、<code class="docutils literal notranslate"><span class="pre">Bytecode</span> <span class="pre">compiled</span> <span class="pre">...</span> <span class="pre">files</span></code> など）が表示される。</p>
+<p>コンテナを起動し、PowerShell の <code class="docutils literal notranslate"><span class="pre">Invoke-RestMethod</span></code> で API を呼び出す。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="n">docker</span> <span class="n">run</span> <span class="p">-</span><span class="n">-detach</span> <span class="p">-</span><span class="n">-rm</span> <span class="p">-</span><span class="n">-name</span> <span class="n">hello-api</span> <span class="n">-p</span> <span class="n">8000</span><span class="p">:</span><span class="n">8000</span> <span class="n">hello-api</span>
+<span class="linenos">2</span><span class="gp">PS&gt; </span><span class="nb">Invoke-RestMethod</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">8000</span><span class="p">/</span><span class="n">health</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Compress</span>
+<span class="linenos">3</span><span class="go">{&quot;status&quot;:&quot;ok&quot;}</span>
+<span class="linenos">4</span><span class="gp">PS&gt; </span><span class="nb">Invoke-RestMethod</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">8000</span><span class="p">/</span><span class="n">hello</span><span class="p">/</span><span class="n">uv</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Compress</span>
+<span class="linenos">5</span><span class="go">{&quot;message&quot;:&quot;Hello, uv!&quot;}</span>
+<span class="linenos">6</span><span class="gp">PS&gt; </span><span class="n">docker</span> <span class="n">exec</span> <span class="n">hello-api</span> <span class="n">whoami</span>
+<span class="linenos">7</span><span class="go">app</span>
+<span class="linenos">8</span><span class="gp">PS&gt; </span><span class="n">docker</span> <span class="n">stop</span> <span class="n">hello-api</span>
+</pre></div>
+</div>
+<p>API が応答し、コンテナの中のプロセスが <code class="docutils literal notranslate"><span class="pre">app</span></code> ユーザーで動いていることを確認できた。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>Docker Desktop が起動していない状態で <code class="docutils literal notranslate"><span class="pre">docker</span></code> コマンドを実行すると、<code class="docutils literal notranslate"><span class="pre">failed</span> <span class="pre">to</span> <span class="pre">connect</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">docker</span> <span class="pre">API</span></code> というエラーになる。タスクトレイに Docker のアイコンが表示され、起動が完了してから実行する。</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="14_configuration.html" class="btn btn-neutral float-left" title="設定と運用" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="16_migration.html" class="btn btn-neutral float-right" title="実践：既存プロジェクトの移行" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

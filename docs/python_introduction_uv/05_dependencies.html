@@ -1,0 +1,736 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>依存関係の管理 &mdash; Python uv 入門 1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=8f336e02" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=9323331b"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="ロックファイルと同期" href="06_lock_and_sync.html" />
+    <link rel="prev" title="プロジェクトの作成" href="04_create_project.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Python uv 入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">目次</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="00_introduction.html">はじめに</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id2">本書の目的</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id3">対象読者と前提知識</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id4">動作確認環境</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id5">本書の表記</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00_introduction.html#id6">本書の読み方</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="01_what_is_uv.html">uv とは</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id1">uv の概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id2">従来のツールの課題</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id3">従来のツールとの対応</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id4">uv の特徴</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id5">速い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id6">再現性が高い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id7">1 つのツールで完結する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01_what_is_uv.html#id8">標準に従っている</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01_what_is_uv.html#id9">注意点</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02_installation.html">インストールと初期設定</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id2">インストール方法の比較</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id3">スタンドアロンインストーラーで入れる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#pip">pip で入れる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id4">インストールの確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#uv">uv の更新</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id5">シェル補完の設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_installation.html#id6">アンインストール</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03_python_versions.html">Python のバージョン管理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#uv-2-python">uv が扱う 2 種類の Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id1">利用できる Python の一覧</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id2">Python のインストール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id3">インストールの確認と削除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id4">使う Python の探し方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#python-version">バージョンの固定（.python-version）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#requires-python">requires-python との関係</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_python_versions.html#id5">一時的に別のバージョンを使う</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04_create_project.html">プロジェクトの作成</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id2">最初のプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id3">生成されるファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id4">最初の実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id5">プロジェクトの構成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id6">プロジェクトの形式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04_create_project.html#id7">どの形式を選ぶか</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#authors">authors の自動入力に注意する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id8">その他のオプション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_create_project.html#id9">サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">依存関係の管理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">依存パッケージの追加</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">バージョンの条件を指定する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pypi">PyPI 以外から追加する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">開発用の依存パッケージ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">依存グループ</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#extras">オプションの依存関係（extras）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">依存パッケージの削除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#uv-tree">依存関係の確認（uv tree）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06_lock_and_sync.html">ロックファイルと同期</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id2">3 つのファイルの役割</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#uv-lock">uv.lock の中身</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id3">ロックファイルの更新（uv lock）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#uv-sync">環境の同期（uv sync）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#locked-frozen">--locked と --frozen の違い</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id4">依存パッケージの更新</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#requirements-txt-uv-export">requirements.txt への出力（uv export）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_lock_and_sync.html#id5">チームでの運用</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="07_run.html">コマンドの実行</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#uv-run">uv run の基本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id2">uv run の仕組み</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id3">サンプルコードの実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#with">一時的にパッケージを追加して実行する（--with）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id4">uv run の主なオプション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#id5">仮想環境を有効化する方法との比較</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_run.html#vs-code">VS Code との連携</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="08_scripts.html">単体スクリプトの実行</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#pep-723">インラインスクリプトメタデータ（PEP 723）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id2">スクリプトの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id3">スクリプトの実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id4">スクリプトのロック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id5">メタデータを書かずに実行する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#macos-linux">ファイル名だけで実行する（macOS と Linux）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08_scripts.html#id6">スクリプトかプロジェクトか</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09_tools.html">ツールの利用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#uvx">uvx でツールを実行する</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09_tools.html#id2">バージョンの指定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09_tools.html#id3">コマンド名とパッケージ名が異なる場合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#uvx-uv-run">uvx と uv run の使い分け</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#id4">ツールのインストール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#id5">ツールの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09_tools.html#pipx">pipx との比較</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10_dev_tools.html">開発ツールとの連携</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#id2">開発ツールを依存グループで管理する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#id3">テストの実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#id4">型検査とリンター</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#pyproject-toml">ツールの設定は pyproject.toml にまとめる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_dev_tools.html#uv">uv に組み込まれた開発支援コマンド（実験的）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="10_dev_tools.html#uv-format">uv format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="10_dev_tools.html#uv-check">uv check</a></li>
+<li class="toctree-l3"><a class="reference internal" href="10_dev_tools.html#uv-audit">uv audit</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11_pip_interface.html">pip 互換インターフェース</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#id1">pip 互換インターフェースとは</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-venv">仮想環境の作成（uv venv）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-pip-install">パッケージのインストール（uv pip install）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#id2">パッケージの確認と削除</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-pip-compile">バージョンの固定（uv pip compile）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#uv-pip-sync">環境の同期（uv pip sync）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_pip_interface.html#id3">pip との主な違い</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="12_build_publish.html">パッケージのビルドと公開</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#id2">ライブラリの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#id3">ビルドバックエンド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#uv-build">ビルド（uv build）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#uv-version">バージョンの管理（uv version）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_build_publish.html#uv-publish">公開（uv publish）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12_build_publish.html#pypi">PyPI の認証</a></li>
+<li class="toctree-l3"><a class="reference internal" href="12_build_publish.html#testpypi">TestPyPI で試す</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="13_workspaces.html">ワークスペース</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id2">ワークスペースとは</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id3">ワークスペースの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id4">メンバーへの依存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id5">ワークスペースでの操作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_workspaces.html#id6">ワークスペースを使うべき場面</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="14_configuration.html">設定と運用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id2">設定ファイル</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="14_configuration.html#id3">設定の優先順位</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id4">主な環境変数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id5">パッケージインデックス</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="14_configuration.html#id6">特定のパッケージだけを別のインデックスから取得する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="14_configuration.html#id7">既定のインデックスを置き換える</a></li>
+<li class="toctree-l3"><a class="reference internal" href="14_configuration.html#id8">複数のインデックスの扱い</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id9">認証</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id10">キャッシュ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="14_configuration.html#id11">キャッシュとドライブ（ハードリンクの警告）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id12">プロキシと証明書</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14_configuration.html#id13">ネットワークに接続しない</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="15_ci_container.html">実践：CI とコンテナ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="15_ci_container.html#web-api">サンプルの Web API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15_ci_container.html#id1">CI と本番環境での基本方針</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15_ci_container.html#github-actions">GitHub Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15_ci_container.html#docker">Docker</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="15_ci_container.html#dockerfile">Dockerfile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="15_ci_container.html#dockerignore">.dockerignore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="15_ci_container.html#docker-desktop">Docker Desktop での確認</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="16_migration.html">実践：既存プロジェクトの移行</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#id2">移行の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#requirements-txt">requirements.txt からの移行</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#pyproject-toml">手順 1：pyproject.toml を作る</a></li>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#id3">手順 2：依存パッケージを取り込む</a></li>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#id4">手順 3：動作を確認して不要なファイルを削除する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="16_migration.html#id5">すべてのバージョンを固定した requirements.txt の場合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#poetry">Poetry からの移行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#id6">移行時のチェックリスト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16_migration.html#id7">チームへの導入</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_cheatsheet.html">付録 A コマンド早見表</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#python">Python の管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id1">プロジェクトの作成と依存関係</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id2">ロックと同期</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id3">実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#pip">pip 互換インターフェース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id4">ビルド・ワークスペース・その他</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_a_cheatsheet.html#id5">従来のツールとの対応</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_troubleshooting.html">付録 B トラブルシューティング</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#uv">uv コマンドが見つからない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#uv-self-update">uv self update が失敗する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#python">Python について警告やエラーが出る</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id1">依存関係を解決できない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id2">ロックファイルが古いと言われる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id3">ハードリンクの警告が出る</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#activate-ps1">Activate.ps1 を実行できない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#mypy-setup-cfg">mypy が setup.cfg を読めない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id4">パスが長すぎる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id5">キャッシュが壊れた</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#docker">Docker に接続できない</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_b_troubleshooting.html#id6">社内ネットワークで証明書のエラーになる</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_examples.html">付録 C サンプルコード一覧</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id1">サンプルコードの使い方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id2">章ごとのサンプル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id3">ファイルの一覧</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch04-hello-app">ch04_hello_app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch05-wordcount">ch05_wordcount</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch08-script">ch08_script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch12-slugkit">ch12_slugkit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch13-workspace">ch13_workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#ch15-ci-docker">ch15_ci_docker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix_c_examples.html#id4">共通の設定ファイル</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_c_examples.html#id5">サンプルコードの検査</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_glossary.html">付録 D 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix_e_references.html#uv">uv の公式資料</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_e_references.html#python-pep">Python の標準仕様（PEP）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="appendix_e_references.html#id2">その他</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Python uv 入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">依存関係の管理</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>依存関係の管理<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>この章では、プロジェクトに依存パッケージを追加・削除する方法と、依存パッケージの種類（通常の依存パッケージ、開発用の依存グループ、オプションの依存関係）を説明する。</p>
+<section id="id2">
+<h2>依存パッケージの追加<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>依存パッケージは <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span></code> で追加する。前の章で作った <code class="docutils literal notranslate"><span class="pre">hello</span></code> プロジェクトに、HTTP ライブラリの requests を追加してみる。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">add</span> <span class="n">requests</span>
+<span class="linenos">2</span><span class="go">Resolved 6 packages in 282ms</span>
+<span class="linenos">3</span><span class="go">Installed 5 packages in 254ms</span>
+<span class="linenos">4</span><span class="go"> + certifi==2026.11.20</span>
+<span class="linenos">5</span><span class="go"> + charset-normalizer==3.5.3</span>
+<span class="linenos">6</span><span class="go"> + idna==3.20</span>
+<span class="linenos">7</span><span class="go"> + requests==2.34.2</span>
+<span class="linenos">8</span><span class="go"> + urllib3==2.8.0</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span></code> は、次の 3 つの処理をまとめて行う。</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> の <code class="docutils literal notranslate"><span class="pre">dependencies</span></code> に <code class="docutils literal notranslate"><span class="pre">requests</span></code> を追加する。</p></li>
+<li><p>依存関係を解決し、<code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> を更新する（requests が使う certifi などの間接的な依存パッケージも含めて、6 つのパッケージのバージョンが決まった）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> のとおりに <code class="docutils literal notranslate"><span class="pre">.venv</span></code> を更新する（5 つのパッケージが入った。残りの 1 つはプロジェクト自身である）。</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> は次のようになる。</p>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">コード 6 </span><span class="caption-text">pyproject.toml（抜粋）</span><a class="headerlink" href="#id8" title="Link to this code"></a></div>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="linenos">2</span><span class="w">    </span><span class="s2">&quot;requests&gt;=2.34.2&quot;</span><span class="p">,</span>
+<span class="linenos">3</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span></code> でバージョンを指定しなかった場合は、その時点の最新バージョン以上（<code class="docutils literal notranslate"><span class="pre">&gt;=2.34.2</span></code>）という条件が書き込まれる。<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> には「使ってよいバージョンの条件」を書き、実際に使うバージョンは <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> に記録される。この役割分担は<a class="reference internal" href="06_lock_and_sync.html"><span class="doc">ロックファイルと同期</span></a>で詳しく説明する。</p>
+<p>pip の <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> と違い、<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span></code> は <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> も更新する。そのため、何を入れたかを別途 <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> に書き写す必要はない。</p>
+<p>複数のパッケージは、<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span> <span class="pre">requests</span> <span class="pre">rich</span></code> のように並べて一度に追加できる。</p>
+</section>
+<section id="id3">
+<h2>バージョンの条件を指定する<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>バージョンの条件を指定して追加することもできる。PowerShell では <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> や <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> が特別な意味を持つため、条件は引用符で囲む。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">add</span> <span class="s2">&quot;httpx&gt;=0.28,&lt;1&quot;</span>
+<span class="linenos">2</span><span class="go">Resolved 11 packages in 40ms</span>
+<span class="linenos">3</span><span class="go">Installed 5 packages in 305ms</span>
+<span class="linenos">4</span><span class="go"> + anyio==4.16.0</span>
+<span class="linenos">5</span><span class="go"> + h11==0.16.0</span>
+<span class="linenos">6</span><span class="go"> + httpcore==1.0.9</span>
+<span class="linenos">7</span><span class="go"> + httpx==0.29.0</span>
+<span class="linenos">8</span><span class="go"> + typing-extensions==4.16.0</span>
+</pre></div>
+</div>
+<p>主な書き方を<a class="reference internal" href="#table-version-specifiers"><span class="std std-numref">表 13</span></a> に示す。これは PEP 440 で定められた書き方で、pip と同じである。</p>
+<span id="table-version-specifiers"></span><table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表 13 </span><span class="caption-text">バージョンの条件の書き方</span><a class="headerlink" href="#id9" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>書き方</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">requests</span></code></p></td>
+<td><p>任意のバージョン（<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span></code> では最新バージョン以上の条件が書き込まれる）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">requests==2.34.2</span></code></p></td>
+<td><p>2.34.2 だけ</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">requests&gt;=2.31</span></code></p></td>
+<td><p>2.31 以上</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">httpx&gt;=0.28,&lt;1</span></code></p></td>
+<td><p>0.28 以上、1 未満</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">requests~=2.31</span></code></p></td>
+<td><p>2.31 以上、3 未満（互換リリース。<code class="docutils literal notranslate"><span class="pre">&gt;=2.31,&lt;3</span></code> と同じ）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">requests!=2.32.0</span></code></p></td>
+<td><p>2.32.0 以外</p></td>
+</tr>
+</tbody>
+</table>
+<p>アプリケーションでは、<code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> でバージョンが固定されるため、<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> の条件は下限だけでも困らない。他のプロジェクトから使われるライブラリでは、利用者の環境で他のパッケージと共存できるよう、条件を厳しくしすぎないことが大切である。</p>
+</section>
+<section id="pypi">
+<h2>PyPI 以外から追加する<a class="headerlink" href="#pypi" title="Link to this heading"></a></h2>
+<p>Git のリポジトリや、手元のフォルダーにあるパッケージも追加できる。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">add</span> <span class="s2">&quot;git+https://github.com/pallets/markupsafe&quot;</span> <span class="p">-</span><span class="n">-tag</span> <span class="n">3</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">2</span>
+<span class="linenos">2</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">add</span> <span class="p">-</span><span class="n">-editable</span> <span class="p">..\</span><span class="n">slugkit</span>
+</pre></div>
+</div>
+<p>この場合、<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> は次のようになる。</p>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-number">コード 7 </span><span class="caption-text">pyproject.toml（抜粋）</span><a class="headerlink" href="#id10" title="Link to this code"></a></div>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="linenos">2</span><span class="w">    </span><span class="s2">&quot;markupsafe&quot;</span><span class="p">,</span>
+<span class="linenos">3</span><span class="w">    </span><span class="s2">&quot;slugkit&quot;</span><span class="p">,</span>
+<span class="linenos">4</span><span class="p">]</span>
+<span class="linenos">5</span>
+<span class="linenos">6</span><span class="k">[tool.uv.sources]</span>
+<span class="linenos">7</span><span class="n">markupsafe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;https://github.com/pallets/markupsafe&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;3.0.2&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="linenos">8</span><span class="n">slugkit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;../slugkit&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">editable</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dependencies</span></code> にはパッケージ名だけが書かれ、入手先は <code class="docutils literal notranslate"><span class="pre">[tool.uv.sources]</span></code> に書かれる。<code class="docutils literal notranslate"><span class="pre">[tool.uv.sources]</span></code> は uv 独自の設定で、「このパッケージはどこから入手するか」を指定する。主な指定方法を示す。</p>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表 14 </span><span class="caption-text">tool.uv.sources の主な指定方法</span><a class="headerlink" href="#id11" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>書き方</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">git</span> <span class="pre">=</span> <span class="pre">&quot;URL&quot;,</span> <span class="pre">tag</span> <span class="pre">=</span> <span class="pre">&quot;v1.0&quot;</span> <span class="pre">}</span></code></p></td>
+<td><p>Git のリポジトリのタグ。<code class="docutils literal notranslate"><span class="pre">branch</span> <span class="pre">=</span> <span class="pre">&quot;main&quot;</span></code> や <code class="docutils literal notranslate"><span class="pre">rev</span> <span class="pre">=</span> <span class="pre">&quot;コミット&quot;</span></code> も使える</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">path</span> <span class="pre">=</span> <span class="pre">&quot;../pkg&quot;</span> <span class="pre">}</span></code></p></td>
+<td><p>手元のフォルダー。<code class="docutils literal notranslate"><span class="pre">editable</span> <span class="pre">=</span> <span class="pre">true</span></code> を付けると、編集可能な形でインストールする</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">index</span> <span class="pre">=</span> <span class="pre">&quot;名前&quot;</span> <span class="pre">}</span></code></p></td>
+<td><p>特定のパッケージインデックス（<a class="reference internal" href="14_configuration.html"><span class="doc">設定と運用</span></a>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">workspace</span> <span class="pre">=</span> <span class="pre">true</span> <span class="pre">}</span></code></p></td>
+<td><p>同じワークスペースのメンバー（<a class="reference internal" href="13_workspaces.html"><span class="doc">ワークスペース</span></a>）</p></td>
+</tr>
+</tbody>
+</table>
+<p>入手先を <code class="docutils literal notranslate"><span class="pre">dependencies</span></code> と分けて書くのは、パッケージを公開したときに、利用者の環境では PyPI から入手できるようにするためである。<code class="docutils literal notranslate"><span class="pre">[tool.uv.sources]</span></code> は uv だけが読む設定で、ビルドしたパッケージのメタデータには含まれない。</p>
+</section>
+<section id="id4">
+<h2>開発用の依存パッケージ<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>pytest や mypy のように、開発中だけ使い、アプリケーションの実行には不要なパッケージがある。このようなパッケージは <code class="docutils literal notranslate"><span class="pre">--dev</span></code> を付けて追加する。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">add</span> <span class="p">-</span><span class="n">-dev</span> <span class="n">pytest</span>
+<span class="linenos">2</span><span class="go">Resolved 17 packages in 48ms</span>
+<span class="linenos">3</span><span class="go">Installed 6 packages in 1.87s</span>
+<span class="linenos">4</span><span class="go"> + colorama==0.4.6</span>
+<span class="linenos">5</span><span class="go"> + iniconfig==2.3.1</span>
+<span class="linenos">6</span><span class="go"> + packaging==26.4</span>
+<span class="linenos">7</span><span class="go"> + pluggy==1.7.0</span>
+<span class="linenos">8</span><span class="go"> + pygments==2.21.0</span>
+<span class="linenos">9</span><span class="go"> + pytest==9.2.0</span>
+</pre></div>
+</div>
+<p>開発用のパッケージは、<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> の <code class="docutils literal notranslate"><span class="pre">[dependency-groups]</span></code> の <code class="docutils literal notranslate"><span class="pre">dev</span></code> グループに書き込まれる。</p>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">コード 8 </span><span class="caption-text">pyproject.toml（抜粋）</span><a class="headerlink" href="#id12" title="Link to this code"></a></div>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">[dependency-groups]</span>
+<span class="linenos">2</span><span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="linenos">3</span><span class="w">    </span><span class="s2">&quot;pytest&gt;=9.2.0&quot;</span><span class="p">,</span>
+<span class="linenos">4</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>依存グループは PEP 735 で定められた標準の仕組みである。<code class="docutils literal notranslate"><span class="pre">dependencies</span></code> と違い、依存グループはビルドしたパッケージのメタデータに含まれない。そのため、パッケージの利用者に pytest などが入ることはない。</p>
+<section id="id5">
+<h3>依存グループ<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">dev</span></code> 以外にも、目的ごとに名前を付けたグループを作れる。<code class="docutils literal notranslate"><span class="pre">--group</span></code> でグループ名を指定する。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">add</span> <span class="p">-</span><span class="n">-group</span> <span class="n">lint</span> <span class="n">ruff</span>
+<span class="linenos">2</span><span class="go">Resolved 18 packages in 32ms</span>
+<span class="linenos">3</span><span class="go">Installed 1 package in 146ms</span>
+<span class="linenos">4</span><span class="go"> + ruff==0.17.6</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">コード 9 </span><span class="caption-text">pyproject.toml（抜粋）</span><a class="headerlink" href="#id13" title="Link to this code"></a></div>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">[dependency-groups]</span>
+<span class="linenos">2</span><span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="linenos">3</span><span class="w">    </span><span class="s2">&quot;pytest&gt;=9.2.0&quot;</span><span class="p">,</span>
+<span class="linenos">4</span><span class="p">]</span>
+<span class="linenos">5</span><span class="n">lint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="linenos">6</span><span class="w">    </span><span class="s2">&quot;ruff&gt;=0.17.6&quot;</span><span class="p">,</span>
+<span class="linenos">7</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dev</span></code> グループは特別なグループで、<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> や <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> で既定でインストールされる。それ以外のグループは、指定した場合にだけインストールされる。</p>
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-number">表 15 </span><span class="caption-text">依存グループを選ぶオプション（uv sync、uv run など）</span><a class="headerlink" href="#id14" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>オプション</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>なし</p></td>
+<td><p>既定のグループ（<code class="docutils literal notranslate"><span class="pre">dev</span></code>）を入れる</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--group</span> <span class="pre">lint</span></code></p></td>
+<td><p>既定のグループに加えて <code class="docutils literal notranslate"><span class="pre">lint</span></code> を入れる</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--only-group</span> <span class="pre">lint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lint</span></code> だけを入れる（プロジェクトの依存パッケージも入れない）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--all-groups</span></code></p></td>
+<td><p>すべてのグループを入れる</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-dev</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dev</span></code> を入れない（本番環境向け）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no-default-groups</span></code></p></td>
+<td><p>既定のグループを入れない</p></td>
+</tr>
+</tbody>
+</table>
+<p>既定で入れるグループは、<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> の <code class="docutils literal notranslate"><span class="pre">[tool.uv]</span></code> で変更できる。</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">[tool.uv]</span>
+<span class="linenos">2</span><span class="n">default-groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;dev&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;lint&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span> <span class="pre">--group</span> <span class="pre">lint</span> <span class="pre">ruff</span></code> を実行した直後は、<code class="docutils literal notranslate"><span class="pre">.venv</span></code> に ruff が入っている。しかし、その後に <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> や <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> などを実行すると、既定のグループ以外のパッケージは <code class="docutils literal notranslate"><span class="pre">.venv</span></code> から削除される。これは、uv が <code class="docutils literal notranslate"><span class="pre">.venv</span></code> を <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> と選んだグループに正確に一致させるためである（<a class="reference internal" href="06_lock_and_sync.html"><span class="doc">ロックファイルと同期</span></a>）。</p>
+</div>
+</section>
+</section>
+<section id="extras">
+<h2>オプションの依存関係（extras）<a class="headerlink" href="#extras" title="Link to this heading"></a></h2>
+<p>パッケージの利用者が、必要に応じて追加で入れられる依存パッケージを「オプションの依存関係」または「extras」と呼ぶ。<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;requests[socks]&quot;</span></code> の <code class="docutils literal notranslate"><span class="pre">[socks]</span></code> がこれにあたる。<code class="docutils literal notranslate"><span class="pre">--optional</span></code> に名前を付けて追加する。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">add</span> <span class="p">-</span><span class="n">-optional</span> <span class="n">fast</span> <span class="n">orjson</span>
+<span class="linenos">2</span><span class="go">Resolved 19 packages in 354ms</span>
+<span class="linenos">3</span><span class="go">Prepared 1 package in 114ms</span>
+<span class="linenos">4</span><span class="go">Installed 1 package in 84ms</span>
+<span class="linenos">5</span><span class="go"> + orjson==3.13.0</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">コード 10 </span><span class="caption-text">pyproject.toml（抜粋）</span><a class="headerlink" href="#id15" title="Link to this code"></a></div>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">[project.optional-dependencies]</span>
+<span class="linenos">2</span><span class="n">fast</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="linenos">3</span><span class="w">    </span><span class="s2">&quot;orjson&gt;=3.13.0&quot;</span><span class="p">,</span>
+<span class="linenos">4</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>依存グループとの違いは、利用者に見えるかどうかである。オプションの依存関係はパッケージのメタデータに含まれ、利用者が <code class="docutils literal notranslate"><span class="pre">&lt;パッケージ名&gt;[fast]</span></code> の形で選べる。依存グループは開発者のためのもので、利用者には見えない。</p>
+<p>プロジェクトでオプションの依存関係を入れるには、<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--extra</span> <span class="pre">fast</span></code> または <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--all-extras</span></code> を使う。</p>
+</section>
+<section id="id6">
+<h2>依存パッケージの削除<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>依存パッケージは <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">remove</span></code> で削除する。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">remove</span> <span class="n">httpx</span>
+<span class="linenos"> 2</span><span class="go">Resolved 14 packages in 37ms</span>
+<span class="linenos"> 3</span><span class="go">Uninstalled 7 packages in 114ms</span>
+<span class="linenos"> 4</span><span class="go"> - anyio==4.16.0</span>
+<span class="linenos"> 5</span><span class="go"> - h11==0.16.0</span>
+<span class="linenos"> 6</span><span class="go"> - httpcore==1.0.9</span>
+<span class="linenos"> 7</span><span class="go"> - httpx==0.29.0</span>
+<span class="linenos"> 8</span><span class="go"> - orjson==3.13.0</span>
+<span class="linenos"> 9</span><span class="go"> - ruff==0.17.6</span>
+<span class="linenos">10</span><span class="go"> - typing-extensions==4.16.0</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> から httpx が消え、httpx だけが使っていた anyio などの間接的な依存パッケージも <code class="docutils literal notranslate"><span class="pre">.venv</span></code> から削除される。pip の <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">uninstall</span></code> では、間接的な依存パッケージは残ってしまう。</p>
+<p>この出力では、orjson（オプションの依存関係）と ruff（<code class="docutils literal notranslate"><span class="pre">lint</span></code> グループ）も削除されている。前の節の注意で説明したとおり、選ばれていないグループとオプションの依存関係は <code class="docutils literal notranslate"><span class="pre">.venv</span></code> に残らないためである。開発用のパッケージは <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">remove</span> <span class="pre">--dev</span></code>、グループのパッケージは <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">remove</span> <span class="pre">--group</span> <span class="pre">lint</span></code> で削除する。</p>
+</section>
+<section id="uv-tree">
+<h2>依存関係の確認（uv tree）<a class="headerlink" href="#uv-tree" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">tree</span></code> は、依存関係を木構造で表示する。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">tree</span> <span class="p">-</span><span class="n">-depth</span> <span class="n">1</span>
+<span class="linenos">2</span><span class="go">Resolved 19 packages in 2ms</span>
+<span class="linenos">3</span><span class="go">hello v0.1.0</span>
+<span class="linenos">4</span><span class="go">├── httpx v0.29.0</span>
+<span class="linenos">5</span><span class="go">├── requests v2.34.2</span>
+<span class="linenos">6</span><span class="go">├── orjson v3.13.0 (extra: fast)</span>
+<span class="linenos">7</span><span class="go">└── pytest v9.2.0 (group: dev)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--depth</span></code> で表示する深さを指定できる。主なオプションを示す。</p>
+<table class="docutils align-default" id="id16">
+<caption><span class="caption-number">表 16 </span><span class="caption-text">uv tree の主なオプション</span><a class="headerlink" href="#id16" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>オプション</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--depth</span> <span class="pre">&lt;数&gt;</span></code></p></td>
+<td><p>表示する深さを指定する</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--outdated</span></code></p></td>
+<td><p>より新しいバージョンがあるパッケージに、最新バージョンを併せて表示する</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--invert</span></code></p></td>
+<td><p>逆向きの木（どのパッケージから使われているか）を表示する</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--package</span> <span class="pre">&lt;名前&gt;</span></code></p></td>
+<td><p>指定したパッケージの部分だけを表示する</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-dev</span></code></p></td>
+<td><p>開発用の依存パッケージを除いて表示する</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h2>サンプルコード<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">examples/ch05_wordcount</span></code> は、テキストファイルの単語を数えて表示するコマンドである。表の表示に rich を使い、開発用のグループに pytest、mypy、ruff を入れている。</p>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">コード 11 </span><span class="caption-text">examples/ch05_wordcount/pyproject.toml</span><a class="headerlink" href="#id17" title="Link to this code"></a></div>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">[project]</span>
+<span class="linenos"> 2</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;wordcount&quot;</span>
+<span class="linenos"> 3</span><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span>
+<span class="linenos"> 4</span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;テキストファイルの単語の出現回数を数えるコマンド&quot;</span>
+<span class="linenos"> 5</span><span class="n">readme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;README.md&quot;</span>
+<span class="linenos"> 6</span><span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&gt;=3.14&quot;</span>
+<span class="linenos"> 7</span><span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="s2">&quot;rich&gt;=15.0.0&quot;</span><span class="p">,</span>
+<span class="linenos"> 9</span><span class="p">]</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="k">[project.scripts]</span>
+<span class="linenos">12</span><span class="n">wordcount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;wordcount:main&quot;</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="k">[build-system]</span>
+<span class="linenos">15</span><span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;uv_build&gt;=0.13.12,&lt;0.14.0&quot;</span><span class="p">]</span>
+<span class="linenos">16</span><span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;uv_build&quot;</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="k">[dependency-groups]</span>
+<span class="linenos">19</span><span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="linenos">20</span><span class="w">    </span><span class="s2">&quot;mypy&gt;=2.4.1&quot;</span><span class="p">,</span>
+<span class="linenos">21</span><span class="w">    </span><span class="s2">&quot;pytest&gt;=9.2.0&quot;</span><span class="p">,</span>
+<span class="linenos">22</span><span class="w">    </span><span class="s2">&quot;ruff&gt;=0.17.6&quot;</span><span class="p">,</span>
+<span class="linenos">23</span><span class="p">]</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span><span class="k">[tool.pytest]</span>
+<span class="linenos">26</span><span class="n">testpaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;tests&quot;</span><span class="p">]</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span><span class="k">[tool.ruff]</span>
+<span class="linenos">29</span><span class="n">line-length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">[tool.pytest]</span></code> と <code class="docutils literal notranslate"><span class="pre">[tool.ruff]</span></code> は、それぞれ pytest と ruff の設定である（<a class="reference internal" href="10_dev_tools.html"><span class="doc">開発ツールとの連携</span></a>）。依存関係を表示すると、次のようになる。</p>
+<div class="highlight-ps1con notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="gp">PS&gt; </span><span class="nb">cd </span><span class="n">examples</span><span class="p">\</span><span class="n">ch05_wordcount</span>
+<span class="linenos"> 2</span><span class="gp">PS&gt; </span><span class="n">uv</span> <span class="n">tree</span>
+<span class="linenos"> 3</span><span class="go">Resolved 17 packages in 2ms</span>
+<span class="linenos"> 4</span><span class="go">wordcount v0.1.0</span>
+<span class="linenos"> 5</span><span class="go">├── rich v15.0.0</span>
+<span class="linenos"> 6</span><span class="go">│   ├── markdown-it-py v4.3.0</span>
+<span class="linenos"> 7</span><span class="go">│   │   └── mdurl v0.1.2</span>
+<span class="linenos"> 8</span><span class="go">│   └── pygments v2.21.0</span>
+<span class="linenos"> 9</span><span class="go">├── mypy v2.4.1 (group: dev)</span>
+<span class="linenos">10</span><span class="go">│   ├── ast-serialize v0.13.1</span>
+<span class="linenos">11</span><span class="go">│   ├── librt v0.17.0</span>
+<span class="linenos">12</span><span class="go">│   │   └── mypy-extensions v1.2.0</span>
+<span class="linenos">13</span><span class="go">│   ├── mypy-extensions v1.2.0</span>
+<span class="linenos">14</span><span class="go">│   ├── pathspec v1.1.1</span>
+<span class="linenos">15</span><span class="go">│   └── typing-extensions v4.16.0</span>
+<span class="linenos">16</span><span class="go">├── pytest v9.2.0 (group: dev)</span>
+<span class="linenos">17</span><span class="go">│   ├── colorama v0.4.6</span>
+<span class="linenos">18</span><span class="go">│   ├── iniconfig v2.3.1</span>
+<span class="linenos">19</span><span class="go">│   ├── packaging v26.4</span>
+<span class="linenos">20</span><span class="go">│   ├── pluggy v1.7.0</span>
+<span class="linenos">21</span><span class="go">│   └── pygments v2.21.0</span>
+<span class="linenos">22</span><span class="go">└── ruff v0.17.6 (group: dev)</span>
+</pre></div>
+</div>
+<p>実行方法は<a class="reference internal" href="07_run.html"><span class="doc">コマンドの実行</span></a>で説明する。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="04_create_project.html" class="btn btn-neutral float-left" title="プロジェクトの作成" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="06_lock_and_sync.html" class="btn btn-neutral float-right" title="ロックファイルと同期" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
